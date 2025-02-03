@@ -10,8 +10,9 @@ export default function temp() {
         <Link href='https://nodejs.org/en' target='_blank'>
           Node.js
         </Link>
-        . Dra til rotmappen til prosjektet, og skriv npm run dev for å kjøre
-        nettsiden. Nå kan man se nettsiden på{' '}
+        . Før man kan kjøre nettsiden må man installere avhengighetetene ved å
+        dra til rotmappen til prosjektet og skrive npm i. Skriv npm run dev for
+        å kjøre nettsiden, kan man se nettsiden på{' '}
         <Link href='http://localhost:3000' target='_blank'>
           localhost:3000
         </Link>
