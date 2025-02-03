@@ -59,7 +59,7 @@ export default function temp() {
         Gi elementer tailwind-klasser for å bestemme utseende deres ved å skrive
         className='{'<klassene du vil gi>'}' i startblokken til elementet.
         F.eks.{' '}
-        {"<div className='space-y-5 px-3 text-destructive underline'</p>"} vil
+        {"<div className='space-y-5 px-3 text-destructive underline'</div>"} vil
         lage en seksjon med et bestemt mellomrom i y-retning mellom elementer,{' '}
         <span className='px-3'>padding i x-retning</span>,{' '}
         <span className='text-destructive'>farget tekst</span> og{' '}
