@@ -18,7 +18,7 @@ function SubjectCard({
   favourites,
 }: SubejctCardProps) {
   return (
-    <Card className='flex h-36 w-80 justify-between p-3'>
+    <Card className='flex h-36 w-80 justify-between p-3 duration-300 hover:scale-[1.025]'>
       <div className='flex flex-col'>
         <h2>{code}</h2>
         <h3 className='leading-none'>{title}</h3>
@@ -27,8 +27,8 @@ function SubjectCard({
           <span>{notes}</span>
         </div>
       </div>
-      <div className='flex min-w-10 flex-col text-center'>
-        <Button variant='ghost' size='icon'>
+      <div className='flex min-w-8 flex-col items-center'>
+        <Button variant='ghost' size='sm-icon'>
           <StarIcon fill={favourite ? 'yellow' : 'none'} />
         </Button>
         <span>{favourites}</span>
