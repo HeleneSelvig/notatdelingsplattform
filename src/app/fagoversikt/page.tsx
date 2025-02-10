@@ -5,10 +5,11 @@ export default function SubjectPage() {
   return (
     <>
       <h1 className='text-center'>Fagoversikt</h1>
-      <div className='mx-auto mt-5 grid max-w-prose grid-cols-2 gap-5'>
+      <div className='mx-auto mt-5 grid w-3/4 grid-cols-3 justify-between gap-3'>
         {subjects.map((subject) => (
           <SubjectCard
             key={subject.id}
+            code={subject.code}
             title={subject.title}
             favourite={subject.favourite}
             notes={subject.notes}

@@ -1,8 +1,9 @@
 import { Card } from '@/components/ui/Card';
-import { StarIcon } from 'lucide-react';
+import { StarIcon, StickyNoteIcon } from 'lucide-react';
 import { Button } from '../ui/Button';
 
 type SubejctCardProps = {
+  code: string;
   title: string;
   favourite: boolean;
   notes: number;
@@ -10,23 +11,28 @@ type SubejctCardProps = {
 };
 
 function SubjectCard({
+  code,
   title,
   favourite,
   notes,
   favourites,
 }: SubejctCardProps) {
   return (
-    <Card className='h-36 w-72 p-3'>
-      <div className='flex items-center justify-between'>
-        <h2>{title}</h2>
-        <Button variant='ghost'>
-          <StarIcon
-            strokeWidth={favourite ? 0 : 2}
-            fill={favourite ? 'yellow' : 'none'}
-          />
-        </Button>
+    <Card className='flex h-36 w-80 justify-between p-3'>
+      <div className='flex flex-col'>
+        <h2>{code}</h2>
+        <h3 className='leading-none'>{title}</h3>
+        <div className='flex items-center gap-1 pt-2'>
+          <StickyNoteIcon />
+          <span>{notes}</span>
+        </div>
       </div>
-      <span>{notes}</span>
+      <div className='flex min-w-10 flex-col text-center'>
+        <Button variant='ghost' size='icon'>
+          <StarIcon fill={favourite ? 'yellow' : 'none'} />
+        </Button>
+        <span>{favourites}</span>
+      </div>
     </Card>
   );
 }
