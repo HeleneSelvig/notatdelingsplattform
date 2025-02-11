@@ -5,7 +5,6 @@ import { SubjectCard } from '@/components/fagoversikt/SubjectCard';
 import { SearchBar } from '@/components/ui/SearchBar';
 import { subjects } from '@/mock-data/subjects';
 import { useQueryState } from 'nuqs';
-import { useEffect, useState } from 'react';
 
 function SubjectsOverview() {
   const [searchTerm, setSearchTerm] = useQueryState('filter', {
@@ -13,12 +12,11 @@ function SubjectsOverview() {
   });
   const [sortBy, setSortBy] = useQueryState('sort', { defaultValue: 'none' });
   const [page, setPage] = useQueryState('page', { defaultValue: '1' });
-  const [subjectList, setSubjectList] = useState(subjects.slice(0, 12));
 
-  // Filters and sorts subjects
-  useEffect(() => {
+  // Returns list of subject to be displayed
+  function getSubjectList() {
     let subjectList = subjects;
-    // Filters out subjects not matcing search term
+    // Filter out subjects not matcing search term
     subjectList = subjectList.filter((subject) => {
       return (
         subject.code.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -49,9 +47,10 @@ function SubjectsOverview() {
       12 * (Number(page) - 1),
       12 * (Number(page) - 1) + 12,
     );
-    // Set subject list as shown subjects
-    setSubjectList(subjectList);
-  }, [searchTerm, sortBy, page]);
+    return subjectList;
+  }
+
+  const subjectList = getSubjectList();
 
   return (
     <div className='mx-auto mt-5 w-3/4'>
