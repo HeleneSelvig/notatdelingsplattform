@@ -40,7 +40,12 @@ function SubjectOverview() {
           }}
         />
       </div>
-      <SubjectDisplay searchTerm={searchTerm} sortBy={sortBy} page={page} />
+      <SubjectDisplay
+        searchTerm={searchTerm}
+        sortBy={sortBy}
+        page={page}
+        setPage={setPage}
+      />
     </div>
   );
 }

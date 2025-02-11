@@ -1,16 +1,21 @@
+import { SortCondition } from '@/components/fagoversikt/SortBy';
 import { SubjectCard } from '@/components/fagoversikt/SubjectCard';
-import { SubjectCardSkeleton } from '@/components/fagoversikt/SubjectCardSkeleton';
+import { PaginationCarousel } from '@/components/ui/PaginationCarousel';
 import { subjects } from '@/mock-data/subjects';
-import { Suspense } from 'react';
-import { SortCondition } from './SortBy';
 
 type SubjectDisplayProps = {
   searchTerm: string;
   sortBy: string;
   page: number;
+  setPage: (page: number) => void;
 };
 
-function SubjectDisplay({ searchTerm, sortBy, page }: SubjectDisplayProps) {
+function SubjectDisplay({
+  searchTerm,
+  sortBy,
+  page,
+  setPage,
+}: SubjectDisplayProps) {
   // Returns list of subject to be displayed
   function getSubjectList() {
     let subjectList = subjects;
@@ -40,29 +45,36 @@ function SubjectDisplay({ searchTerm, sortBy, page }: SubjectDisplayProps) {
           return s1.id - s2.id;
       }
     });
-    // Filter out subjects on other pages (12 subjects per page)
-    subjectList = subjectList.slice(
-      12 * (Number(page) - 1),
-      12 * (Number(page) - 1) + 12,
-    );
     return subjectList;
   }
 
   const subjectList = getSubjectList();
+  const displayedSubjects = subjectList.slice(
+    12 * (page - 1),
+    12 * (page - 1) + 12,
+  );
 
   return (
-    <div className='mx-auto mt-5 grid grid-cols-3 justify-between gap-3'>
-      {subjectList.map((subject) => (
-        <SubjectCard
-          key={subject.id}
-          code={subject.code}
-          title={subject.title}
-          favorite={subject.favorite}
-          notes={subject.notes}
-          favorites={subject.favorites}
-        />
-      ))}
-    </div>
+    <>
+      <div className='mx-auto my-5 grid grid-cols-3 justify-between gap-3'>
+        {displayedSubjects.map((subject) => (
+          <SubjectCard
+            key={subject.id}
+            code={subject.code}
+            title={subject.title}
+            favorite={subject.favorite}
+            notes={subject.notes}
+            favorites={subject.favorites}
+          />
+        ))}
+      </div>
+      <PaginationCarousel
+        className='mx-auto'
+        pages={subjectList.length / 12}
+        page={page}
+        setPage={setPage}
+      />
+    </>
   );
 }
 
