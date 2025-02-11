@@ -5,10 +5,12 @@ import { SubjectCard } from '@/components/fagoversikt/SubjectCard';
 import { SearchBar } from '@/components/ui/SearchBar';
 import { subjects } from '@/mock-data/subjects';
 import { useEffect, useState } from 'react';
+import { Pagination, PaginationContent, PaginationItem, PaginationLink } from '../ui/Pagination';
 
 function SubjectsOverview() {
   const [searchTerm, setSearchTerm] = useState('');
   const [sortBy, setSortBy] = useState('');
+  const [page, setPage] = useState(0);
   const [subjectList, setSubjectList] = useState(subjects);
 
   // Filters and sorts subjects
@@ -40,8 +42,11 @@ function SubjectsOverview() {
           return s1.id - s2.id;
       }
     });
+    // Filter out subjects on other pages (12 subjects per page)
+    subjectList = subjectList.slice(12*page, 12*page+12);
+    // Set subject list as shown subjects
     setSubjectList(subjectList);
-  }, [searchTerm, sortBy]);
+  }, [searchTerm, sortBy, page]);
 
   return (
     <div className='mx-auto mt-5 w-3/4'>
