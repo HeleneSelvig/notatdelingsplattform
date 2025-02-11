@@ -4,14 +4,16 @@ import { SortBy } from '@/components/fagoversikt/SortBy';
 import { SubjectCard } from '@/components/fagoversikt/SubjectCard';
 import { SearchBar } from '@/components/ui/SearchBar';
 import { subjects } from '@/mock-data/subjects';
+import { useQueryState } from 'nuqs';
 import { useEffect, useState } from 'react';
-import { Pagination, PaginationContent, PaginationItem, PaginationLink } from '../ui/Pagination';
 
 function SubjectsOverview() {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [sortBy, setSortBy] = useState('');
-  const [page, setPage] = useState(0);
-  const [subjectList, setSubjectList] = useState(subjects);
+  const [searchTerm, setSearchTerm] = useQueryState('filter', {
+    defaultValue: '',
+  });
+  const [sortBy, setSortBy] = useQueryState('sort', { defaultValue: 'none' });
+  const [page, setPage] = useQueryState('page', { defaultValue: '1' });
+  const [subjectList, setSubjectList] = useState(subjects.slice(0, 12));
 
   // Filters and sorts subjects
   useEffect(() => {
@@ -26,24 +28,27 @@ function SubjectsOverview() {
     // Sort list by selected condition
     subjectList = subjectList.sort((s1, s2) => {
       switch (sortBy) {
-        case 'favorites (asc)':
+        case 'favorites(asc)':
           return s1.favorites - s2.favorites;
-        case 'favorites (desc)':
+        case 'favorites(desc)':
           return s2.favorites - s1.favorites;
-        case 'notes (asc)':
+        case 'notes(asc)':
           return s1.notes - s2.notes;
-        case 'notes (desc)':
+        case 'notes(desc)':
           return s2.notes - s1.notes;
-        case 'alphabetical (asc)':
+        case 'alphabetical(asc)':
           return s1.code.localeCompare(s2.code);
-        case 'alphabetical (desc)':
+        case 'alphabetical(desc)':
           return s2.code.localeCompare(s1.code);
         default:
           return s1.id - s2.id;
       }
     });
     // Filter out subjects on other pages (12 subjects per page)
-    subjectList = subjectList.slice(12*page, 12*page+12);
+    subjectList = subjectList.slice(
+      12 * (Number(page) - 1),
+      12 * (Number(page) - 1) + 12,
+    );
     // Set subject list as shown subjects
     setSubjectList(subjectList);
   }, [searchTerm, sortBy, page]);
