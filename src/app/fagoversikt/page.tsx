@@ -1,10 +1,5 @@
-import { SubjectsOverview } from '@/components/fagoversikt/SubjectsOverview';
+import { SubjectOverview } from '@/components/fagoversikt/SubjectOverview';
 
-export default function SubjectPage() {
-  return (
-    <>
-      <h1 className='text-center'>Fagoversikt</h1>
-      <SubjectsOverview />
-    </>
-  );
+export default function SubjectsPage() {
+  return <SubjectOverview />;
 }

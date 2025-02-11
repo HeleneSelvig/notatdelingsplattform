@@ -36,14 +36,22 @@
   }
 
   h1 {
-    @apply text-4xl font-extrabold;
+    @apply text-4xl font-extrabold leading-none;
   }
 
   h2 {
-    @apply text-2xl font-bold;
+    @apply text-2xl font-bold leading-none;
   }
 
   h3 {
-    @apply text-lg;
+    @apply text-lg leading-none;
+  }
+
+  p {
+    @apply leading-tight;
+  }
+
+  span {
+    @apply leading-none;
   }
 }
