@@ -13,7 +13,7 @@
     "@fluid-tailwind/tailwind-merge": "^0.0.3",
     "@radix-ui/react-slot": "^1.1.1",
     "cva": "^1.0.0-beta.1",
-    "firebase": "^11.2.0",
+    "firebase": "^11.3.1",
     "fluid-tailwind": "^1.0.4",
     "next": "15.1.6",
     "notatdelingsplattform": "file:",
