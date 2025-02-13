@@ -49,10 +49,7 @@ function SubjectDisplay({
   }
 
   const subjectList = getSubjectList();
-  const displayedSubjects = subjectList.slice(
-    12 * (page - 1),
-    12 * (page - 1) + 12,
-  );
+  const displayedSubjects = subjectList.slice(12 * (page - 1), 12 * page);
 
   return (
     <>
@@ -70,7 +67,7 @@ function SubjectDisplay({
       </div>
       <PaginationCarousel
         className='mx-auto'
-        pages={subjectList.length / 12}
+        pages={Math.ceil(subjectList.length / 12)}
         page={page}
         setPage={setPage}
       />

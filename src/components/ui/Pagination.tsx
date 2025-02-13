@@ -1,7 +1,10 @@
-import { type ButtonProps, buttonVariants } from '@/components/ui/Button';
 import { Link } from '@/components/ui/Link';
 import { cx } from '@/lib/utils';
-import { ChevronLeft, ChevronRight, MoreHorizontal } from 'lucide-react';
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  MoreHorizontal,
+} from 'lucide-react';
 import { type ComponentPropsWithoutRef, forwardRef } from 'react';
 const Pagination = ({
   className,
@@ -59,13 +62,11 @@ const PaginationPrevious = ({
   ...props
 }: ComponentPropsWithoutRef<typeof PaginationLink>) => (
   <PaginationLink
-    aria-label='Go to previous page'
-    size='default'
+    aria-label='Gå til forrige side'
     className={cx('gap-1 pl-2.5', className)}
     {...props}
   >
-    <ChevronLeft className='h-4 w-4' />
-    <span>Previous</span>
+    <ChevronLeftIcon className='h-4 w-4' />
   </PaginationLink>
 );
 PaginationPrevious.displayName = 'PaginationPrevious';
@@ -75,13 +76,11 @@ const PaginationNext = ({
   ...props
 }: ComponentPropsWithoutRef<typeof PaginationLink>) => (
   <PaginationLink
-    aria-label='Go to next page'
-    size='default'
+    aria-label='Gå til neste side'
     className={cx('gap-1 pr-2.5', className)}
     {...props}
   >
-    <span>Next</span>
-    <ChevronRight className='h-4 w-4' />
+    <ChevronRightIcon className='h-4 w-4' />
   </PaginationLink>
 );
 PaginationNext.displayName = 'PaginationNext';
@@ -91,12 +90,11 @@ const PaginationEllipsis = ({
   ...props
 }: ComponentPropsWithoutRef<'span'>) => (
   <span
-    aria-hidden
+    aria-label='Flere sider'
     className={cx('flex h-9 w-9 items-center justify-center', className)}
     {...props}
   >
-    <MoreHorizontal className='h-4 w-4' />
-    <span className='sr-only'>More pages</span>
+    <MoreHorizontal aria-hidden className='h-4 w-4' />
   </span>
 );
 PaginationEllipsis.displayName = 'PaginationEllipsis';
