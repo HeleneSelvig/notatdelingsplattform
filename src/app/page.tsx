@@ -3,8 +3,8 @@ import { Link } from '@/components/ui/Link';
 export default function HomePage() {
   return (
     <>
-      <h1 className='text-center mb-20'>Velkommen til Notatbanken</h1>
-      <h2>Om Notatbanken:</h2>
+      <h1 className='text-center mb-20'>Velkommen til Kunnskapsbanken</h1>
+      <h2>Om Kunnskapsbanken:</h2>
       <p>Dette er en notatdelingsplattform for emner ved NTNU. Her finner du notater fra andre studenter som enten har tatt 
         eller har faget nå. Du kan selv bidra til å øke mengden notater til et emne ved å opprette egne notater. Du kan også bidra til 
         å forbedre notater som allerede ligger inne på et fag ved å kommentere eller vurdere notatene. 
