@@ -7,7 +7,6 @@
     @apply min-w-0 border-border;
   }
   :root {
-
     @layer base {
       :root {
         --background: 0 0% 100%;
@@ -31,9 +30,7 @@
         --ring: 221.2 83.2% 53.3%;
         --radius: 0.5rem;
       }
-    
     }
-    
   }
 
   body {
