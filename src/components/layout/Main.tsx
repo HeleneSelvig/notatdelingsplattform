@@ -4,7 +4,7 @@ type MainProps = {
 
 function Main({ children }: MainProps) {
   return (
-    <main className='~px-4/16 mx-auto w-full max-w-screen-2xl py-6'>
+    <main className='~px-4/16 mx-auto min-h-screen max-w-screen-2xl py-6'>
       {children}
     </main>
   );

@@ -2,6 +2,7 @@ import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { Main } from '@/components/layout/Main';
 import '@/lib/styles/globals.css';
+import { NuqsAdapter } from 'nuqs/adapters/next/app';
 
 export default function HomeLayout({
   children,
@@ -11,9 +12,11 @@ export default function HomeLayout({
   return (
     <html lang='en'>
       <body className='bg-background text-foreground antialiased'>
-        <Header />
-        <Main>{children}</Main>
-        <Footer />
+        <NuqsAdapter>
+          <Header />
+          <Main>{children}</Main>
+          <Footer />
+        </NuqsAdapter>
       </body>
     </html>
   );
