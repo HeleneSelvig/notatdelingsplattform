@@ -1,6 +1,5 @@
 import { db } from '@/lib/firebase/database';
 import {
-  type DocumentReference,
   collection,
   getDocs,
 } from 'firebase/firestore';
@@ -12,24 +11,13 @@ type Subject = {
   favorites: number;
 };
 
-type dbSubject = {
-  title: string;
-  notes: DocumentReference[];
-};
-
 async function getSubjects() {
-  const subjects = [] as Subject[];
-  const docs = await getDocs(collection(db, 'subjects'));
-  for (const doc of docs.docs) {
-    const data = doc.data() as dbSubject;
-    subjects.push({
-      code: doc.id,
-      title: data.title,
-      notes: data.notes.length,
-      favorites: 0,
-    });
+  const subjectList = [] as Subject[];
+  const subjects = await getDocs(collection(db, 'subjects'));
+  for (const subject of subjects.docs) {
+    subjectList.push(subject.data() as Subject);
   }
-  return subjects;
+  return subjectList;
 }
 
 export { type Subject, getSubjects };
