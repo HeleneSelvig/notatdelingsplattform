@@ -25,7 +25,7 @@ function SubjectDisplay({
   // Update list of subjects when database updates
   useEffect(() => {
     (async () => {
-      setAllSubjects(await getSubjects()); 
+      setAllSubjects(await getSubjects());
     })();
   }, []);
 
@@ -78,16 +78,22 @@ function SubjectDisplay({
       {subjects && displayedSubjects ? (
         <>
           <div className='mx-auto my-5 grid grid-cols-3 justify-between gap-3'>
-            {subjects.length === 0 ? (<p className='col-span-3 text-center'>Ingen fag passet søket ditt</p>) : displayedSubjects.map((subject) => (
-              <SubjectCard
-                key={subject.code}
-                code={subject.code}
-                title={subject.title}
-                favorite={false}
-                notes={subject.notes}
-                favorites={subject.favorites}
-              />
-            ))}
+            {subjects.length === 0 ? (
+              <p className='col-span-3 text-center'>
+                Ingen fag passet søket ditt
+              </p>
+            ) : (
+              displayedSubjects.map((subject) => (
+                <SubjectCard
+                  key={subject.code}
+                  code={subject.code}
+                  title={subject.title}
+                  favorite={false}
+                  notes={subject.notes}
+                  favorites={subject.favorites}
+                />
+              ))
+            )}
           </div>
           <PaginationCarousel
             className='mx-auto'
