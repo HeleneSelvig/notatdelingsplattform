@@ -3,10 +3,9 @@
 import { SortCondition } from '@/components/fagoversikt/SortBy';
 import { SubjectCard } from '@/components/fagoversikt/SubjectCard';
 import { PaginationCarousel } from '@/components/ui/PaginationCarousel';
-import { db } from '@/lib/firebase/database';
 import { type Subject, getSubjects } from '@/lib/firebase/database/subjects';
-import { collection, onSnapshot } from 'firebase/firestore';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { SubjectDisplaySkeleton } from './SubjectDisplaySkeleton';
 
 type SubjectDisplayProps = {
   searchTerm: string;
@@ -21,15 +20,18 @@ function SubjectDisplay({
   page,
   setPage,
 }: SubjectDisplayProps) {
-  const [allSubjects, setAllSubjects] = useState<Subject[]>([]);
+  const [allSubjects, setAllSubjects] = useState<Subject[] | null>(null);
 
   // Update list of subjects when database updates
-  onSnapshot(collection(db, 'subjects'), async () => {
-    setAllSubjects(await getSubjects());
-  });
+  useEffect(() => {
+    (async () => {
+      setAllSubjects(await getSubjects()); 
+    })();
+  }, []);
 
   // Sets filtered and sorted list of subjects
   function getSubjectList() {
+    if (!allSubjects) return null;
     let subjects = allSubjects;
     // Filter out subjects not matcing search term
     subjects = subjects.filter((subject) => {
@@ -61,28 +63,42 @@ function SubjectDisplay({
   }
 
   const subjects = getSubjectList();
-  const displayedSubjects = subjects.slice(12 * (page - 1), 12 * page);
+  const displayedSubjects = subjects?.slice(12 * (page - 1), 12 * page);
+
+  const pages = subjects ? Math.ceil(subjects.length / 12) : 0;
+  if (page < 1 && pages > 0) {
+    setPage(1);
+  }
+  if (page > pages) {
+    setPage(pages);
+  }
 
   return (
     <>
-      <div className='mx-auto my-5 grid grid-cols-3 justify-between gap-3'>
-        {displayedSubjects.map((subject) => (
-          <SubjectCard
-            key={subject.code}
-            code={subject.code}
-            title={subject.title}
-            favorite={false}
-            notes={subject.notes}
-            favorites={subject.favorites}
+      {subjects && displayedSubjects ? (
+        <>
+          <div className='mx-auto my-5 grid grid-cols-3 justify-between gap-3'>
+            {subjects.length === 0 ? (<p className='col-span-3 text-center'>Ingen fag passet søket ditt</p>) : displayedSubjects.map((subject) => (
+              <SubjectCard
+                key={subject.code}
+                code={subject.code}
+                title={subject.title}
+                favorite={false}
+                notes={subject.notes}
+                favorites={subject.favorites}
+              />
+            ))}
+          </div>
+          <PaginationCarousel
+            className='mx-auto'
+            pages={pages}
+            page={page}
+            setPage={setPage}
           />
-        ))}
-      </div>
-      <PaginationCarousel
-        className='mx-auto'
-        pages={Math.ceil(subjects.length / 12)}
-        page={page}
-        setPage={setPage}
-      />
+        </>
+      ) : (
+        <SubjectDisplaySkeleton />
+      )}
     </>
   );
 }

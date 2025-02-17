@@ -1,8 +1,5 @@
 import { db } from '@/lib/firebase/database';
-import {
-  collection,
-  getDocs,
-} from 'firebase/firestore';
+import { collection, getDocs } from 'firebase/firestore';
 
 type Subject = {
   code: string;
