@@ -26,17 +26,17 @@ function Header() {
         <NavigationMenu className='flex flex-[0_0_30%] mr-5'>
           <NavigationMenuList className='flex flex-grow items-center justify-between'>
             <NavigationMenuItem className='text-center'>
-              <Link href='/fagoversikt' variant='secondary'>
+              <Link href='/fagoversikt' variant='default' className='hover:bg-accent'>
                 <NavigationMenuLink className='pl-2 pr-2'>Fagoversikt</NavigationMenuLink>
               </Link>
             </NavigationMenuItem>
             <NavigationMenuItem className='text-center'>
-              <Link href='/fagoversikt' variant='secondary'>
+              <Link href='/fagoversikt' variant='default' className='hover:bg-accent'>
                 <NavigationMenuLink className='pl-2 pr-2'>Min side</NavigationMenuLink>
               </Link>
             </NavigationMenuItem>
             <NavigationMenuItem className='text-center'>
-              <Link href='/fagoversikt' variant='secondary'>
+              <Link href='/fagoversikt' variant='default' className='hover:bg-accent'>
                 <NavigationMenuLink className='pl-2 pr-2'>Favoritter</NavigationMenuLink>
               </Link>
             </NavigationMenuItem>
