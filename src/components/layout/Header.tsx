@@ -31,12 +31,12 @@ function Header() {
               </Link>
             </NavigationMenuItem>
             <NavigationMenuItem className='text-center'>
-              <Link href='/fagoversikt' variant='default' className='hover:bg-accent'>
+              <Link href='/konto' variant='default' className='hover:bg-accent'>
                 <NavigationMenuLink className='pl-2 pr-2'>Min side</NavigationMenuLink>
               </Link>
             </NavigationMenuItem>
             <NavigationMenuItem className='text-center'>
-              <Link href='/fagoversikt' variant='default' className='hover:bg-accent'>
+              <Link href='/favoritter' variant='default' className='hover:bg-accent'>
                 <NavigationMenuLink className='pl-2 pr-2'>Favoritter</NavigationMenuLink>
               </Link>
             </NavigationMenuItem>
