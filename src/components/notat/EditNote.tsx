@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import { Textarea } from '@/components/ui/Textarea';
-import { type Note, getNote } from '@/lib/firebase/database/note';
+import { type Note, getNote, setNote } from '@/lib/firebase/database/note';
 import { useEffect, useState } from 'react';
 
 type EditNoteProps = {
@@ -100,9 +100,24 @@ function EditNote({ id }: EditNoteProps) {
       <div className='flex flex-col justify-between'>
         <div className='flex flex-col gap-3'>
           <span>Fag: {subjectCode}</span>
-          <span>Sist endret: {timestamp ? timestamp.toLocaleString() : '-'}</span>
+          <span>
+            Sist endret: {timestamp ? timestamp.toLocaleString() : '-'}
+          </span>
         </div>
-        <Button>Lagre notat</Button>
+        <Button
+          onClick={() => {
+            timestamp &&
+              setNote({
+                id: id,
+                title: title,
+                content: content,
+                subjectCode: subjectCode,
+                timestamp: timestamp,
+              });
+          }}
+        >
+          Lagre notat
+        </Button>
       </div>
     </div>
   );
