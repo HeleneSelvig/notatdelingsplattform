@@ -18,7 +18,6 @@ type dbNote = {
 async function getNote({ id }: { id: string }) {
   const note = await getDoc(doc(db, 'notes', id));
   const data = note.data() as dbNote;
-  console.log(data.subjectCode, data.timestamp);
   return {
     title: data.title,
     content: data.content,
@@ -32,14 +31,21 @@ type SetNoteProps = {
   title: string;
   content: string;
   subjectCode: string;
+  timestamp: Date;
 };
 
-async function setNote({ id, title, content, subjectCode }: SetNoteProps) {
+async function setNote({
+  id,
+  title,
+  content,
+  subjectCode,
+  timestamp,
+}: SetNoteProps) {
   setDoc(doc(db, 'notes', id), {
     title: title,
     content: content,
     subjectCode: subjectCode,
-    timestamp: Timestamp.now(),
+    timestamp: Timestamp.fromDate(timestamp),
   });
 }
 

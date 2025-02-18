@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import { Textarea } from '@/components/ui/Textarea';
-import { getNote } from '@/lib/firebase/database/note';
+import { type Note, getNote } from '@/lib/firebase/database/note';
 import { useEffect, useState } from 'react';
 
 type EditNoteProps = {
@@ -12,23 +12,66 @@ type EditNoteProps = {
 };
 
 function EditNote({ id }: EditNoteProps) {
+  const [dbNote, setDbNote] = useState<Note | null>(null);
+
+  // Fetch note from db
+  useEffect(() => {
+    (async () => {
+      setDbNote(await getNote({ id }));
+    })();
+  }, [id]);
+
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [subjectCode, setSubjectCode] = useState('');
   const [timestamp, setTimestamp] = useState<Date | null>(null);
 
+  // Set fields to the newest version of the note
   useEffect(() => {
-    (async () => {
-      const note = await getNote({ id });
-      console.log(note.timestamp);
+    const localJsonNote = localStorage.getItem(`note-${id}`);
+    const localNote = localJsonNote
+      ? (JSON.parse(localJsonNote) as Note)
+      : null;
+    // Correctly format date
+    if (localNote) {
+      localNote.timestamp = new Date(localNote.timestamp);
+    }
+
+    // Sets note as newest of stored notes
+    const note =
+      localNote && dbNote
+        ? localNote.timestamp > dbNote.timestamp
+          ? localNote
+          : dbNote
+        : localNote || dbNote || null;
+    // Sets fields to note fields if note is newer than current fields
+    if (note && (!timestamp || timestamp < note.timestamp)) {
       setTitle(note.title);
       setContent(note.content);
       setSubjectCode(note.subjectCode);
       setTimestamp(note.timestamp);
+    }
+  }, [id, timestamp, dbNote]);
 
-      localStorage.setItem(`note-${id}`, JSON.stringify(note));
-    })();
-  }, [id]);
+  // Set timestamp and localNote on update
+  useEffect(() => {
+    // Doesn't update if there's no note in db
+    if (!dbNote) {
+      return;
+    }
+
+    const timestamp = new Date();
+    setTimestamp(timestamp);
+    localStorage.setItem(
+      `note-${id}`,
+      JSON.stringify({
+        title: title,
+        content: content,
+        subjectCode: subjectCode,
+        timestamp: timestamp,
+      } as Note),
+    );
+  }, [id, dbNote, title, content, subjectCode]);
 
   return (
     <div className='flex gap-5'>
@@ -57,11 +100,7 @@ function EditNote({ id }: EditNoteProps) {
       <div className='flex flex-col justify-between'>
         <div className='flex flex-col gap-3'>
           <span>Fag: {subjectCode}</span>
-          {timestamp ? (
-            <span>Sist endret: {timestamp.toLocaleString()}</span>
-          ) : (
-            <p>d</p>
-          )}
+          <span>Sist endret: {timestamp ? timestamp.toLocaleString() : '-'}</span>
         </div>
         <Button>Lagre notat</Button>
       </div>
