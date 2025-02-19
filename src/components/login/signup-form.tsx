@@ -1,7 +1,5 @@
 'use client';
 
-import { useState } from 'react';
-import { cx } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
 import {
   Card,
@@ -13,7 +11,9 @@ import {
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import { signupEmailPassword } from '@/lib/firebase/auth';
+import { cx } from '@/lib/utils';
 import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 
 export function SignupForm({
   className,

@@ -1,20 +1,20 @@
 import {
   createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
   onAuthStateChanged,
-} from "firebase/auth";
-import { auth } from "./index";
+  signInWithEmailAndPassword,
+} from 'firebase/auth';
+import { auth } from './index';
 
 export const loginEmailPassword = async (email: string, password: string) => {
   try {
     const userCredentials = await signInWithEmailAndPassword(
       auth,
       email,
-      password
+      password,
     );
     console.log(userCredentials.user);
   } catch (error) {
-    console.error("Login failed:", error);
+    console.error('Login failed:', error);
   }
 };
 
@@ -23,11 +23,11 @@ export const signupEmailPassword = async (email: string, password: string) => {
     const userCredentials = await createUserWithEmailAndPassword(
       auth,
       email,
-      password
+      password,
     );
     console.log(userCredentials.user);
   } catch (error) {
-    console.error("Login failed:", error);
+    console.error('Login failed:', error);
   }
 };
 
@@ -42,7 +42,7 @@ onAuthStateChanged(auth, (user) => {
     const uid = user.uid;
   } else {
     // User is signed out
-    console.log("User is signed out");
+    console.log('User is signed out');
   }
 });
 
