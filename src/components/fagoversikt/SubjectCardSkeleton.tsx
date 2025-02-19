@@ -5,7 +5,7 @@ import { StarIcon, StickyNoteIcon } from 'lucide-react';
 
 function SubjectCardSkeleton() {
   return (
-    <Card className='flex h-36 w-80 justify-between p-3 duration-300 hover:scale-[1.025]'>
+    <Card className='flex h-36 justify-between p-3 duration-300 hover:scale-[1.025]'>
       <div className='flex flex-col gap-1'>
         <Skeleton className='h-6 w-28' />
         <Skeleton className='h-[18px] w-44' />
