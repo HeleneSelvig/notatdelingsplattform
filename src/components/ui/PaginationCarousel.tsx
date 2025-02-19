@@ -42,7 +42,7 @@ function PaginationCarousel({
           <PaginationItem>
             <PaginationLink
               className={cx(
-                page === 1 &&
+                ((page === 0 && pages === 0) || page === 1) &&
                   'cursor-not-allowed opacity-50 hover:bg-transparent',
               )}
               tabIndex={page === 1 ? -1 : 0}
@@ -55,7 +55,7 @@ function PaginationCarousel({
           <PaginationItem>
             <PaginationPrevious
               className={cx(
-                page === 1 &&
+                ((page === 0 && pages === 0) || page === 1) &&
                   'cursor-not-allowed select-none opacity-50 hover:bg-transparent',
               )}
               tabIndex={page === 1 ? -1 : 0}
@@ -147,7 +147,7 @@ function PaginationCarousel({
         </PaginationContent>
       </Pagination>
       <span className='text-muted-foreground text-sm'>
-        {pages} side{pages > 1 && 'r'}
+        {pages} side{pages !== 1 && 'r'}
       </span>
     </div>
   );
