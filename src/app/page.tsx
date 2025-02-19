@@ -1,9 +1,15 @@
+'use client';
+
+import { useUser } from '@/components/providers/UserContext';
 import { Link } from '@/components/ui/Link';
 
 export default function HomePage() {
+  const user = useUser();
+
   return (
     <>
       <h1 className='mb-20 text-center'>Velkommen til Kunnskapsbanken</h1>
+      <p>{user ? `Logged in as: ${user.email}` : 'Not logged in'}</p>
       <h2>Om Kunnskapsbanken:</h2>
       <p>
         Dette er en notatdelingsplattform for emner ved NTNU. Her finner du
@@ -54,15 +60,6 @@ export default function HomePage() {
         vises som{' '}
         <Link href='/viktige-greier'>localhost:3000/viktige-greier</Link> i
         søkefeltet.
-      </p>
-      <p>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
-        veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
-        commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-        velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
-        occaecat cupidatat non proident, sunt in culpa qui officia deserunt
-        mollit anim id est laborum.
       </p>
     </>
   );
