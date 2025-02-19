@@ -3,7 +3,11 @@ import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
 } from 'firebase/auth';
-import { auth } from './index';
+import { getAuth } from 'firebase/auth';
+import { app } from '.';
+
+// Initialize Firebase Authentication and get a reference to the service
+const auth = getAuth(app);
 
 export const loginEmailPassword = async (email: string, password: string) => {
   try {

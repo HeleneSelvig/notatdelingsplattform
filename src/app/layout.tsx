@@ -1,7 +1,7 @@
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { Main } from '@/components/layout/Main';
-import { UserProvider } from '@/components/login/UserContext';
+import { UserProvider } from '@/components/providers/UserContext';
 import '@/lib/styles/globals.css';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
 
