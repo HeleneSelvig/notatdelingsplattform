@@ -1,0 +1,98 @@
+'use client';
+
+import { NoteCard } from '@/components/notater/NoteCard';
+import { SortCondition } from '@/components/notater/SortNotesBy';
+import { PaginationCarousel } from '@/components/ui/PaginationCarousel';
+import { type Note, getNotes } from '@/lib/firebase/database/notes';
+import { useEffect, useState } from 'react';
+import { NoteDisplaySkeleton } from './NoteDisplaySkeleton';
+
+type NoteDisplayProps = {
+  code: string;
+  searchTerm: string;
+  sortBy: string;
+  page: number;
+  setPage: (page: number) => void;
+};
+
+function NoteDisplay({
+  code,
+  searchTerm,
+  sortBy,
+  page,
+  setPage,
+}: NoteDisplayProps) {
+  const [allNotes, setAllNotes] = useState<Note[] | null>(null);
+
+  useEffect(() => {
+    (async () => {
+      code && setAllNotes(await getNotes({ subjectCode: code }));
+    })();
+  }, [code]);
+
+  // Sets filtered and sorted list of subjects
+  function getNoteList() {
+    if (!allNotes) return null;
+    let noteList = allNotes;
+    // Filter out subjects not matcing search term
+    noteList = noteList.filter((note) => {
+      return (
+        note.content.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        note.title.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+    });
+    // Sort list by selected condition
+    noteList = noteList.sort((n1, n2) => {
+      switch (sortBy) {
+        case SortCondition.AlphabeticalAsc:
+          return n1.subjectCode.localeCompare(n2.subjectCode);
+        case SortCondition.AlphabeticalDesc:
+          return n2.subjectCode.localeCompare(n1.subjectCode);
+        default:
+          return 0;
+      }
+    });
+    return noteList;
+  }
+
+  const notes = getNoteList();
+  const displayedNotes = notes?.slice(12 * (page - 1), 12 * page);
+
+  const pages = notes ? Math.ceil(notes.length / 12) : 0;
+
+  return (
+    <>
+      {notes && displayedNotes ? (
+        <>
+          <div className='mx-auto my-5 grid grid-cols-3 justify-between gap-3'>
+            {notes.length === 0 ? (
+              <p className='col-span-3 text-center'>
+                Det finnes ingen notater for {code}
+              </p>
+            ) : (
+              displayedNotes.map((notat) => (
+                <NoteCard
+                  key={notat.id}
+                  title={notat.title}
+                  content={notat.content}
+                  favorite={false}
+                  rating={0}
+                />
+              ))
+            )}
+          </div>
+          <PaginationCarousel
+            className='mx-auto'
+            pages={pages}
+            page={page}
+            setPage={setPage}
+          />
+        </>
+      ) : (
+        <NoteDisplaySkeleton />
+      )}
+    </>
+  );
+}
+
+export { NoteDisplay };

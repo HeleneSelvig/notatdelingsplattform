@@ -1,3 +1,4 @@
+import { UserProvider } from '@/components/providers/UserContext';
 import '@/lib/styles/globals.css';
 
 export default function RootLayout({
@@ -8,7 +9,9 @@ export default function RootLayout({
   return (
     <html lang='no'>
       <body className='bg-background text-foreground antialiased'>
-        {children}
+        <UserProvider>
+          {children}
+        </UserProvider>
       </body>
     </html>
   );

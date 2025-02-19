@@ -1,7 +1,43 @@
+import { Button } from '@/components/ui/Button';
+import { Link } from '@/components/ui/Link';
+import { Menu } from 'lucide-react';
+
 function Header() {
   return (
-    <header className='~xs/md:~px-2/8 ~xs/md:~py-1/3 sticky top-0 mx-auto flex w-full max-w-screen-2xl items-center justify-between border-b backdrop-blur supports-[backdrop-filter]:bg-background/60'>
-      <span>Header</span>
+    <header className='~xs/md:~pl-2/8 ~xs/md:~pr-1/8 ~xs/md:~py-1/3 sticky top-0 mx-auto mb-10 flex w-full max-w-screen-2xl items-center justify-center border-b bg-primary'>
+      <div className='flex w-full max-w-screen-2x1 flex-row items-center justify-around pl-[10%]'>
+        <span className='flex h-20 flex-[0_0_60%] items-center justify-center pl-60 font-arial text-4xl text-primary-foreground'>
+          Notatbanken
+        </span>
+        <nav className='mr-5 flex flex-[0_0_30%]'>
+          <Link
+            href='/fagoversikt'
+            variant='nav'
+            className='pr-2 pl-2 hover:bg-accent'
+          >
+            Fagoversikt
+          </Link>
+          <Link
+            href='/konto'
+            variant='nav'
+            className='pr-2 pl-2 hover:bg-accent'
+          >
+            Min side
+          </Link>
+          <Link
+            href='/favoritter'
+            variant='nav'
+            className='pr-2 pl-2 hover:bg-accent'
+          >
+            Favoritter
+          </Link>
+        </nav>
+        <div className='ml-auto flex h-20 flex-[0_0_10%] items-center'>
+          <Link href='/login' variant='secondary' size='default'>
+            Innlogging
+          </Link>
+        </div>
+      </div>
     </header>
   );
 }
