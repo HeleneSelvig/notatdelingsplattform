@@ -10,7 +10,7 @@ function Header() {
           Kunnskapsknuten
         </span>
         <div className='ml-auto flex h-20 items-center'>
-          <Link href='/' variant='secondary' size='default'>
+          <Link href='/login' variant='secondary' size='default'>
             Innlogging
           </Link>
         </div>

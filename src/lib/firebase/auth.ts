@@ -1,6 +1,7 @@
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
+  onAuthStateChanged,
 } from "firebase/auth";
 import { auth } from "./index";
 
@@ -29,3 +30,20 @@ export const signupEmailPassword = async (email: string, password: string) => {
     console.error("Login failed:", error);
   }
 };
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    // User is signed in, see docs for a list of available properties
+    // https://firebase.google.com/docs/reference/js/auth.user
+    const email = user.email;
+    // The user's ID, unique to the Firebase project. Do NOT use
+    // this value to authenticate with your backend server, if
+    // you have one. Use User.getToken() instead.
+    const uid = user.uid;
+  } else {
+    // User is signed out
+    console.log("User is signed out");
+  }
+});
+
+export { onAuthStateChanged, auth };

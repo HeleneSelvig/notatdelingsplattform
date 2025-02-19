@@ -1,26 +1,15 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { onAuthStateChanged } from 'firebase/auth';
-import type { User } from 'firebase/auth';
-import { auth } from '@/lib/firebase'; // Adjust the import path as needed
+import { useUser } from '@/components/login/UserContext';
 import { Link } from '@/components/ui/Link';
 
 export default function HomePage() {
-  const [user, setUser] = useState<User | null>(null);
-
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      return setUser(currentUser);
-    });
-
-    // Cleanup subscription on unmount
-    return () => unsubscribe();
-  }, []);
+  const user = useUser();
 
   return (
     <>
       <h1 className='mb-20 text-center'>Velkommen til Kunnskapsbanken</h1>
+      <p>{user ? `Logged in as: ${user.email}` : 'Not logged in'}</p>
       <h2>Om Kunnskapsbanken:</h2>
       <p>
         Dette er en notatdelingsplattform for emner ved NTNU. Her finner du
@@ -72,7 +61,6 @@ export default function HomePage() {
         <Link href='/viktige-greier'>localhost:3000/viktige-greier</Link> i
         søkefeltet.
       </p>
-      <p>{user ? `Logged in as: ${user.email}` : 'Not logged in'}</p>
     </>
   );
 }
