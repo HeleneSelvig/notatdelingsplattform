@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/Pagination';
 import { cx } from '@/lib/utils';
 import { ChevronsLeftIcon, ChevronsRightIcon } from 'lucide-react';
+import { useEffect } from 'react';
 
 type PaginationCarouselProps = {
   className?: string;
@@ -30,6 +31,17 @@ function PaginationCarousel({
       setPage(pageNum);
     }
   }
+
+  // Verify that page is valid
+  useEffect(() => {
+    if (pages === 0) {
+      setPage(0);
+    } else if (page < 1) {
+      setPage(1);
+    } else if (page > pages) {
+      setPage(pages);
+    }
+  }, [page, pages, setPage]);
 
   // Just a lot of repeated code, probably a better way to do this
   // Will show << < ... 3 4 [5] 6 7 ... > >> with page 5 selected with 9+ pages

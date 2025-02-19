@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/Label';
 import { Textarea } from '@/components/ui/Textarea';
 import { type Note, getNote, setNote } from '@/lib/firebase/database/note';
 import { useEffect, useState } from 'react';
+import { SelectSubject } from './SelectSubject';
 
 type EditNoteProps = {
   id: string;
@@ -99,7 +100,13 @@ function EditNote({ id }: EditNoteProps) {
       </div>
       <div className='flex flex-col justify-between'>
         <div className='flex flex-col gap-3'>
-          <span>Fag: {subjectCode}</span>
+          <div className='flex items-center gap-3'>
+            <span>Fag:</span>
+            <SelectSubject
+              value={subjectCode}
+              onValueChange={(value) => setSubjectCode(value)}
+            />
+          </div>
           <span>
             Sist endret: {timestamp ? timestamp.toLocaleString() : '-'}
           </span>
@@ -107,6 +114,7 @@ function EditNote({ id }: EditNoteProps) {
         <Button
           onClick={() => {
             timestamp &&
+              dbNote &&
               setNote({
                 id: id,
                 title: title,

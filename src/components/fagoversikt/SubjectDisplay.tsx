@@ -64,18 +64,7 @@ function SubjectDisplay({
 
   const subjects = getSubjectList();
   const displayedSubjects = subjects?.slice(12 * (page - 1), 12 * page);
-
   const pages = subjects ? Math.ceil(subjects.length / 12) : 0;
-
-  useEffect(() => {
-    if (pages === 0) {
-      setPage(0);
-    } else if (page < 1) {
-      setPage(1);
-    } else if (page > pages) {
-      setPage(pages);
-    }
-  }, [page, pages, setPage]);
 
   return (
     <>
