@@ -1,18 +1,17 @@
 'use client';
 
+import { cx } from '@/lib/utils';
 import * as LabelPrimitive from '@radix-ui/react-label';
 import { type VariantProps, cva } from 'cva';
-import * as React from 'react';
-
-import { cx } from '@/lib/utils';
+import { ComponentPropsWithoutRef, ComponentRef, forwardRef } from 'react';
 
 const labelVariants = cva({
   base: 'font-medium text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
 });
 
-const Label = React.forwardRef<
-  React.ElementRef<typeof LabelPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root> &
+const Label = forwardRef<
+  ComponentRef<typeof LabelPrimitive.Root>,
+  ComponentPropsWithoutRef<typeof LabelPrimitive.Root> &
     VariantProps<typeof labelVariants>
 >(({ className, ...props }, ref) => (
   <LabelPrimitive.Root

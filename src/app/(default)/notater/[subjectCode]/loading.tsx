@@ -1,5 +1,5 @@
-import { SortBy } from '@/components/notaterFag/SortBy';
-import { SubjectDisplaySkeleton } from '@/components/notaterFag/SubjectDisplaySkeleton';
+import { SortNotesBy } from '@/components/notater/SortNotesBy';
+import { NoteDisplaySkeleton } from '@/components/notater/NoteDisplaySkeleton';
 import { SearchBar } from '@/components/ui/SearchBar';
 
 export default function SubjectsLoading() {
@@ -7,9 +7,9 @@ export default function SubjectsLoading() {
     <div className='mx-auto mt-5 w-3/4'>
       <div className='mx-auto flex w-3/4 gap-3'>
         <SearchBar placeholder='Søk etter notat ...' />
-        <SortBy />
+        <SortNotesBy />
       </div>
-      <SubjectDisplaySkeleton />
+      <NoteDisplaySkeleton />
     </div>
   );
 }

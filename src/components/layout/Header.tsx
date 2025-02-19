@@ -33,7 +33,7 @@ function Header() {
           </Link>
         </nav>
         <div className='ml-auto flex h-20 flex-[0_0_10%] items-center'>
-          <Link href='/' variant='secondary' size='default'>
+          <Link href='/login' variant='secondary' size='default'>
             Innlogging
           </Link>
         </div>

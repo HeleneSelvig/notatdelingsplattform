@@ -19,12 +19,12 @@ enum SortCondition {
   RatingDesc = 'rating-synkende',
 }
 
-type SortByProps = {
+type SortNotesByProps = {
   value?: SortCondition;
   onValueChange?: (value: SortCondition) => void;
 } & ComponentPropsWithoutRef<typeof Select>;
 
-function SortBy({ value, onValueChange, ...props }: SortByProps) {
+function SortNotesBy({ value, onValueChange, ...props }: SortNotesByProps) {
   return (
     <Select
       value={value}
@@ -85,4 +85,4 @@ function SortBy({ value, onValueChange, ...props }: SortByProps) {
   );
 }
 
-export { SortBy, SortCondition };
+export { SortNotesBy, SortCondition };

@@ -1,7 +1,7 @@
 'use client';
 
-import { SortBy, SortCondition } from '@/components/notaterFag/SortBy';
-import { SubjectDisplay } from '@/components/notaterFag/SubjectDisplay';
+import { SortNotesBy, SortCondition } from '@/components/notater/SortNotesBy';
+import { NoteDisplay } from '@/components/notater/NoteDisplay';
 import { SearchBar } from '@/components/ui/SearchBar';
 import {
   parseAsInteger,
@@ -10,11 +10,11 @@ import {
   useQueryState,
 } from 'nuqs';
 
-type NotesOverviewProps = {
+type NoteOverviewProps = {
   code: string;
 };
 
-function NotesOverview({ code }: NotesOverviewProps) {
+function NoteOverview({ code }: NoteOverviewProps) {
   const [searchTerm, setSearchTerm] = useQueryState(
     'søk',
     parseAsString.withDefault(''),
@@ -37,14 +37,14 @@ function NotesOverview({ code }: NotesOverviewProps) {
             setSearchTerm(event.target.value);
           }}
         />
-        <SortBy
+        <SortNotesBy
           value={sortBy}
           onValueChange={(value: SortCondition) => {
             setSortBy(value);
           }}
         />
       </div>
-      <SubjectDisplay
+      <NoteDisplay
         code={code}
         searchTerm={searchTerm}
         sortBy={sortBy}
@@ -55,4 +55,4 @@ function NotesOverview({ code }: NotesOverviewProps) {
   );
 }
 
-export { NotesOverview };
+export { NoteOverview };

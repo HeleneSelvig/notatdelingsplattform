@@ -1,12 +1,13 @@
 'use client';
 
-import { NotatCard } from '@/components/notaterFag/NotatCard';
-import { SortCondition } from '@/components/notaterFag/SortBy';
+import { NoteCard } from '@/components/notater/NoteCard';
+import { SortCondition } from '@/components/notater/SortNotesBy';
 import { PaginationCarousel } from '@/components/ui/PaginationCarousel';
 import { type Note, getNotes } from '@/lib/firebase/database/notes';
 import { useEffect, useState } from 'react';
+import { NoteDisplaySkeleton } from './NoteDisplaySkeleton';
 
-type SubjectDisplayProps = {
+type NoteDisplayProps = {
   code: string;
   searchTerm: string;
   sortBy: string;
@@ -14,13 +15,13 @@ type SubjectDisplayProps = {
   setPage: (page: number) => void;
 };
 
-function SubjectDisplay({
+function NoteDisplay({
   code,
   searchTerm,
   sortBy,
   page,
   setPage,
-}: SubjectDisplayProps) {
+}: NoteDisplayProps) {
   const [allNotes, setAllNotes] = useState<Note[] | null>(null);
 
   useEffect(() => {
@@ -30,51 +31,50 @@ function SubjectDisplay({
   }, [code]);
 
   // Sets filtered and sorted list of subjects
-  function getNotatList() {
+  function getNoteList() {
     if (!allNotes) return null;
-    let notatListe = allNotes;
+    let noteList = allNotes;
     // Filter out subjects not matcing search term
-    notatListe = notatListe.filter((notat) => {
+    noteList = noteList.filter((note) => {
       return (
-        notat.content.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        notat.title.toLowerCase().includes(searchTerm.toLowerCase())
+        note.content.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        note.title.toLowerCase().includes(searchTerm.toLowerCase())
       );
     });
     // Sort list by selected condition
-    notatListe = notatListe.sort((s1, s2) => {
+    noteList = noteList.sort((n1, n2) => {
       switch (sortBy) {
         case SortCondition.AlphabeticalAsc:
-          return s1.subjectCode.localeCompare(s2.subjectCode);
+          return n1.subjectCode.localeCompare(n2.subjectCode);
         case SortCondition.AlphabeticalDesc:
-          return s2.subjectCode.localeCompare(s1.subjectCode);
+          return n2.subjectCode.localeCompare(n1.subjectCode);
         default:
           return 0;
       }
     });
-    return notatListe;
+    return noteList;
   }
 
-  const notatListe = getNotatList();
-  const displayedNotes = notatListe?.slice(12 * (page - 1), 12 * page);
+  const notes = getNoteList();
+  const displayedNotes = notes?.slice(12 * (page - 1), 12 * page);
 
-  const pages = notatListe ? Math.ceil(notatListe.length / 12) : 0;
+  const pages = notes ? Math.ceil(notes.length / 12) : 0;
 
   return (
     <>
-      {notatListe && displayedNotes ? (
+      {notes && displayedNotes ? (
         <>
-          {' '}
           <div className='mx-auto my-5 grid grid-cols-3 justify-between gap-3'>
-            {notatListe.length === 0 ? (
+            {notes.length === 0 ? (
               <p className='col-span-3 text-center'>
-                Finnes ingen notater til {code}
+                Det finnes ingen notater for {code}
               </p>
             ) : (
               displayedNotes.map((notat) => (
-                <NotatCard
+                <NoteCard
                   key={notat.id}
                   title={notat.title}
-                  description={notat.content}
+                  content={notat.content}
                   favorite={false}
                   rating={0}
                 />
@@ -89,10 +89,10 @@ function SubjectDisplay({
           />
         </>
       ) : (
-        <></>
+        <NoteDisplaySkeleton />
       )}
     </>
   );
 }
 
-export { SubjectDisplay };
+export { NoteDisplay };
