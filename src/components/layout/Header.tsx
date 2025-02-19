@@ -21,40 +21,29 @@ function Header() {
         <span className='flex h-20 flex-[0_0_60%] items-center justify-center pl-60 font-arial text-4xl text-primary-foreground'>
           Notatbanken
         </span>
-        <NavigationMenu className='mr-5 flex flex-[0_0_30%]'>
-          <NavigationMenuList className='flex flex-grow items-center justify-between'>
-            <NavigationMenuItem className='text-center'>
-              <Link
-                href='/fagoversikt'
-                variant='default'
-                className='hover:bg-accent'
-              >
-                <NavigationMenuLink className='pr-2 pl-2'>
-                  Fagoversikt
-                </NavigationMenuLink>
-              </Link>
-            </NavigationMenuItem>
-            <NavigationMenuItem className='text-center'>
-              <Link href='/konto' variant='default' className='hover:bg-accent'>
-                <NavigationMenuLink className='pr-2 pl-2'>
-                  Min side
-                </NavigationMenuLink>
-              </Link>
-            </NavigationMenuItem>
-            <NavigationMenuItem className='text-center'>
-              <Link
-                href='/favoritter'
-                variant='default'
-                className='hover:bg-accent'
-              >
-                <NavigationMenuLink className='pr-2 pl-2'>
-                  Favoritter
-                </NavigationMenuLink>
-              </Link>
-            </NavigationMenuItem>
-          </NavigationMenuList>
-        </NavigationMenu>
-
+        <nav variant='nav' className='mr-5 flex flex-[0_0_30%]'>
+          <Link
+            href='/fagoversikt'
+            variant='default'
+            className='pr-2 pl-2 hover:bg-accent'
+          >
+            Fagoversikt
+          </Link>
+          <Link
+            href='/konto'
+            variant='default'
+            className='pr-2 pl-2 hover:bg-accent'
+          >
+            Min side
+          </Link>
+          <Link
+            href='/favoritter'
+            variant='default'
+            className='pr-2 pl-2 hover:bg-accent'
+          >
+            Favoritter
+          </Link>
+        </nav>
         <div className='ml-auto flex h-20 flex-[0_0_10%] items-center'>
           <Link href='/' variant='secondary' size='default'>
             Innlogging
