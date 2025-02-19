@@ -1,6 +1,23 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { onAuthStateChanged } from 'firebase/auth';
+import type { User } from 'firebase/auth';
+import { auth } from '@/lib/firebase'; // Adjust the import path as needed
 import { Link } from '@/components/ui/Link';
 
 export default function HomePage() {
+  const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      return setUser(currentUser);
+    });
+
+    // Cleanup subscription on unmount
+    return () => unsubscribe();
+  }, []);
+
   return (
     <>
       <h1>Hjemmeside</h1>
@@ -12,6 +29,7 @@ export default function HomePage() {
         <Link href='/viktige-greier'>localhost:3000/viktige-greier</Link> i
         søkefeltet.
       </p>
+      <p>{user ? `Logged in as: ${user.email}` : 'Not logged in'}</p>
     </>
   );
 }
