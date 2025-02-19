@@ -9,24 +9,24 @@ function Header() {
         <span className='flex h-20 flex-[0_0_60%] items-center justify-center pl-60 font-arial text-4xl text-primary-foreground'>
           Notatbanken
         </span>
-        <nav variant='nav' className='mr-5 flex flex-[0_0_30%]'>
+        <nav className='mr-5 flex flex-[0_0_30%]'>
           <Link
             href='/fagoversikt'
-            variant='default'
+            variant='nav'
             className='pr-2 pl-2 hover:bg-accent'
           >
             Fagoversikt
           </Link>
           <Link
             href='/konto'
-            variant='default'
+            variant='nav'
             className='pr-2 pl-2 hover:bg-accent'
           >
             Min side
           </Link>
           <Link
             href='/favoritter'
-            variant='default'
+            variant='nav'
             className='pr-2 pl-2 hover:bg-accent'
           >
             Favoritter
