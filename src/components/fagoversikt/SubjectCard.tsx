@@ -18,7 +18,7 @@ function SubjectCard({
   favorites,
 }: SubejctCardProps) {
   return (
-    <Card className='flex h-36 w-80 justify-between p-3 duration-300 hover:scale-[1.025]'>
+    <Card className='flex h-36 justify-between p-3 duration-300 hover:scale-[1.025]'>
       <div className='flex flex-col gap-1'>
         <h2>{code}</h2>
         <h3>{title}</h3>
