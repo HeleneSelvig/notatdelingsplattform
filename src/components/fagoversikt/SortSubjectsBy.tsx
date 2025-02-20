@@ -24,7 +24,11 @@ type SortSubjectsByProps = {
   onValueChange?: (value: SortCondition) => void;
 } & ComponentPropsWithoutRef<typeof Select>;
 
-function SortSubjectsBy({ value, onValueChange, ...props }: SortSubjectsByProps) {
+function SortSubjectsBy({
+  value,
+  onValueChange,
+  ...props
+}: SortSubjectsByProps) {
   return (
     <Select
       value={value}

@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { StarIcon } from 'lucide-react';
 import { Link } from '@/components/ui/Link';
+import { StarIcon } from 'lucide-react';
 
 type notatCardProps = {
   id: string;
@@ -13,7 +13,11 @@ type notatCardProps = {
 
 function NoteCard({ id, title, content, favorite, rating }: notatCardProps) {
   return (
-    <Link href={`/notat/${id}`} variant='none' className='block whitespace-normal'>
+    <Link
+      href={`/notat/${id}`}
+      variant='none'
+      className='block whitespace-normal'
+    >
       <Card className='flex h-36 justify-between p-3 duration-300 hover:scale-[1.025]'>
         <div className='flex flex-col gap-1'>
           <h2>{title}</h2>

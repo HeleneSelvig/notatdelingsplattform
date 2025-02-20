@@ -9,9 +9,7 @@ export default function RootLayout({
   return (
     <html lang='no'>
       <body className='bg-background text-foreground antialiased'>
-        <UserProvider>
-          {children}
-        </UserProvider>
+        <UserProvider>{children}</UserProvider>
       </body>
     </html>
   );

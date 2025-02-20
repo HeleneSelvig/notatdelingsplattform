@@ -3,7 +3,10 @@ type SubjectsLayoutProps = {
   children: React.ReactNode;
 };
 
-export default async function SubjectsLayout({ params, children }: SubjectsLayoutProps) {
+export default async function SubjectsLayout({
+  params,
+  children,
+}: SubjectsLayoutProps) {
   const { subjectCode } = await params;
   return (
     <>

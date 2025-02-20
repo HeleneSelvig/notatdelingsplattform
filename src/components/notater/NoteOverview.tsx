@@ -1,17 +1,17 @@
 'use client';
 
-import { SortNotesBy, SortCondition } from '@/components/notater/SortNotesBy';
 import { NoteDisplay } from '@/components/notater/NoteDisplay';
+import { SortCondition, SortNotesBy } from '@/components/notater/SortNotesBy';
+import { Button } from '@/components/ui/Button';
 import { SearchBar } from '@/components/ui/SearchBar';
+import { createNote } from '@/lib/firebase/database/note';
+import { useRouter } from 'next/navigation';
 import {
   parseAsInteger,
   parseAsString,
   parseAsStringEnum,
   useQueryState,
 } from 'nuqs';
-import { Button } from '@/components/ui/Button';
-import { useRouter } from 'next/navigation';
-import { createNote } from '@/lib/firebase/database/note';
 
 type NoteOverviewProps = {
   subjectCode: string;
@@ -35,7 +35,7 @@ function NoteOverview({ subjectCode }: NoteOverviewProps) {
   return (
     <div className='mx-auto mt-5 w-3/4'>
       <div className='flex justify-between'>
-        <div className='w-3/4 flex gap-3'>
+        <div className='flex w-3/4 gap-3'>
           <SearchBar
             placeholder='Søk etter notater ...'
             value={searchTerm}
@@ -50,7 +50,13 @@ function NoteOverview({ subjectCode }: NoteOverviewProps) {
             }}
           />
         </div>
-        <Button onClick={async () => {router.push(`/notat/${await createNote({ subjectCode: subjectCode })}`)}}>
+        <Button
+          onClick={async () => {
+            router.push(
+              `/notat/${await createNote({ subjectCode: subjectCode })}`,
+            );
+          }}
+        >
           Opprett notat
         </Button>
       </div>

@@ -67,7 +67,9 @@ function NoteDisplay({
           <div className='mx-auto my-5 grid grid-cols-3 justify-between gap-3'>
             {notes.length === 0 ? (
               <p className='col-span-3 text-center'>
-                {allNotes.length === 0 ? `Det finnes ingen notater for ${subjectCode}` : `Ingen av notatene for ${subjectCode} passet søket ditt`}
+                {allNotes.length === 0
+                  ? `Det finnes ingen notater for ${subjectCode}`
+                  : `Ingen av notatene for ${subjectCode} passet søket ditt`}
               </p>
             ) : (
               displayedNotes.map((notat) => (

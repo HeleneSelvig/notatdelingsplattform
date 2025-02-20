@@ -2,7 +2,7 @@ import { Link } from '@/components/ui/Link';
 
 function Footer() {
   return (
-    <footer className='px-8 py-3 mx-auto flex w-full max-w-screen-2xl items-center justify-center border-t bg-primary'>
+    <footer className='mx-auto flex w-full max-w-screen-2xl items-center justify-center border-t bg-primary px-8 py-3'>
       <div className='flex w-full max-w-screen-2x1 flex-row items-center justify-between pl-[10%]'>
         <div className='flex items-center'>
           <Link

@@ -2,9 +2,9 @@ import { Link } from '@/components/ui/Link';
 
 function Header() {
   return (
-    <header className='px-8 py-3 sticky top-0 mx-auto flex max-w-screen-2xl items-center justify-center border-b bg-primary'>
+    <header className='sticky top-0 mx-auto flex max-w-screen-2xl items-center justify-center border-b bg-primary px-8 py-3'>
       <div className='flex w-full max-w-screen-2x1 flex-row items-center justify-around pl-[10%]'>
-        <Link href='/' variant='none' className='pl-60 flex-[0_0_60%] text-4xl'>
+        <Link href='/' variant='none' className='flex-[0_0_60%] pl-60 text-4xl'>
           Notatbanken
         </Link>
         <nav className='mr-5 flex flex-[0_0_30%]'>
@@ -30,7 +30,12 @@ function Header() {
             Favoritter
           </Link>
         </nav>
-        <Link href='/login' variant='secondary' size='default' className='ml-auto flex flex-[0_0_10%] items-center'>
+        <Link
+          href='/login'
+          variant='secondary'
+          size='default'
+          className='ml-auto flex flex-[0_0_10%] items-center'
+        >
           Innlogging
         </Link>
       </div>

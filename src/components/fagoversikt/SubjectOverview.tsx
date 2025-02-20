@@ -1,6 +1,9 @@
 'use client';
 
-import { SortSubjectsBy, SortCondition } from '@/components/fagoversikt/SortSubjectsBy';
+import {
+  SortCondition,
+  SortSubjectsBy,
+} from '@/components/fagoversikt/SortSubjectsBy';
 import { SubjectDisplay } from '@/components/fagoversikt/SubjectDisplay';
 import { SearchBar } from '@/components/ui/SearchBar';
 import {

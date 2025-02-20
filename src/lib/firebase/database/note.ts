@@ -95,7 +95,12 @@ type createNoteProps = {
 };
 
 async function createNote({ subjectCode }: createNoteProps) {
-  const docRef = await addDoc(collection(db, 'notes'), {title: '', content: '', subjectCode: subjectCode, timestamp: Timestamp.fromDate(new Date())} as dbNote );
+  const docRef = await addDoc(collection(db, 'notes'), {
+    title: '',
+    content: '',
+    subjectCode: subjectCode,
+    timestamp: Timestamp.fromDate(new Date()),
+  } as dbNote);
   // Increment amount of notes in subject
   const subject = await getDocs(
     query(collection(db, 'subjects'), where('code', '==', subjectCode)),

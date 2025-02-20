@@ -1,9 +1,9 @@
-'use client'
+'use client';
 
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { StarIcon, StickyNoteIcon } from 'lucide-react';
 import { Link } from '@/components/ui/Link';
+import { StarIcon, StickyNoteIcon } from 'lucide-react';
 
 type SubejctCardProps = {
   code: string;
@@ -21,7 +21,11 @@ function SubjectCard({
   favorites,
 }: SubejctCardProps) {
   return (
-    <Link href={`/notater/${code}`} variant='none' className='block whitespace-normal'>
+    <Link
+      href={`/notater/${code}`}
+      variant='none'
+      className='block whitespace-normal'
+    >
       <Card className='flex h-36 justify-between p-3 duration-300 hover:scale-[1.025]'>
         <div className='flex flex-col gap-1'>
           <h2>{code}</h2>
