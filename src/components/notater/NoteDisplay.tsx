@@ -1,0 +1,110 @@
+'use client';
+
+import { NoteCard } from '@/components/notater/NoteCard';
+import { SortCondition } from '@/components/notater/SortNotesBy';
+import { PaginationCarousel } from '@/components/ui/PaginationCarousel';
+import { type Notes, getNotes } from '@/lib/firebase/database/notes';
+import { type User, getUserData } from '@/lib/firebase/database/user';
+import { useUser } from '@/lib/providers/UserContext';
+import { useEffect, useState } from 'react';
+import { NoteDisplaySkeleton } from './NoteDisplaySkeleton';
+
+type NoteDisplayProps = {
+  subjectCode: string;
+  searchTerm: string;
+  sortBy: string;
+  page: number;
+  setPage: (page: number) => void;
+};
+
+function NoteDisplay({
+  subjectCode,
+  searchTerm,
+  sortBy,
+  page,
+  setPage,
+}: NoteDisplayProps) {
+  const user = useUser();
+  const [userData, setUserData] = useState<User | null>(null);
+
+  useEffect(() => {
+    (async () => {
+      user && setUserData(await getUserData({ uid: user.uid }));
+    })();
+  });
+
+  const [allNotes, setAllNotes] = useState<Notes | null>(null);
+
+  useEffect(() => {
+    (async () => {
+      subjectCode && setAllNotes(await getNotes({ subjectCode: subjectCode }));
+    })();
+  }, [subjectCode]);
+
+  // Sets filtered and sorted list of subjects
+  function getNoteList() {
+    if (!allNotes) return null;
+    let noteList = allNotes;
+    // Filter out subjects not matcing search term
+    noteList = noteList.filter((note) => {
+      return (
+        note.title.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+    });
+    // Sort list by selected condition
+    noteList = noteList.sort((n1, n2) => {
+      switch (sortBy) {
+        case SortCondition.AlphabeticalAsc:
+          return n1.subjectCode.localeCompare(n2.subjectCode);
+        case SortCondition.AlphabeticalDesc:
+          return n2.subjectCode.localeCompare(n1.subjectCode);
+        default:
+          return 0;
+      }
+    });
+    return noteList;
+  }
+
+  const notes = getNoteList();
+  const displayedNotes = notes?.slice(12 * (page - 1), 12 * page);
+  const pages = notes ? Math.ceil(notes.length / 12) : 0;
+
+  return (
+    <>
+      {allNotes && notes && displayedNotes ? (
+        <>
+          <div className='mx-auto my-5 grid grid-cols-3 justify-between gap-3'>
+            {notes.length === 0 ? (
+              <p className='col-span-3 text-center'>
+                {allNotes.length === 0
+                  ? `Det finnes ingen notater for ${subjectCode}`
+                  : `Ingen av notatene for ${subjectCode} passet søket ditt`}
+              </p>
+            ) : (
+              displayedNotes.map((note) => (
+                <NoteCard
+                  key={note.id}
+                  id={note.id}
+                  title={note.title}
+                  favorite={userData?.favoriteNotes.includes(note.id) || false}
+                  favorites={note.favorites}
+                  rating={0}
+                />
+              ))
+            )}
+          </div>
+          <PaginationCarousel
+            className='mx-auto'
+            pages={pages}
+            page={page}
+            setPage={setPage}
+          />
+        </>
+      ) : (
+        <NoteDisplaySkeleton />
+      )}
+    </>
+  );
+}
+
+export { NoteDisplay };

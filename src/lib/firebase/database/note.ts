@@ -1,0 +1,141 @@
+import { db } from '@/lib/firebase/database';
+import type { Subject } from '@/lib/firebase/database/subjects';
+import {
+  Timestamp,
+  addDoc,
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  query,
+  updateDoc,
+  where,
+  writeBatch,
+} from 'firebase/firestore';
+import type { User } from './user';
+
+type Note = {
+  title: string;
+  content: string;
+  subjectCode: string;
+  favorites: number;
+  timestamp: Date;
+};
+
+type dbNote = {
+  title: string;
+  content: string;
+  subjectCode: string;
+  favorites: number;
+  timestamp: Timestamp;
+};
+
+async function getNote({ id }: { id: string }) {
+  const note = await getDoc(doc(db, 'notes', id));
+  const data = note.data() as dbNote;
+  return {
+    title: data.title,
+    content: data.content,
+    subjectCode: data.subjectCode,
+    favorites: data.favorites,
+    timestamp: data.timestamp.toDate(),
+  } as Note;
+}
+
+type SetNoteProps = Note & {
+  id: string;
+};
+
+async function setNote({
+  id,
+  title,
+  content,
+  subjectCode,
+  favorites,
+  timestamp,
+}: SetNoteProps) {
+  const noteRef = doc(db, 'notes', id);
+  const prevNoteData = (await getDoc(noteRef)).data() as Note;
+  const batch = writeBatch(db);
+
+  batch.set(noteRef, {
+    title: title,
+    content: content,
+    subjectCode: subjectCode,
+    favorites: favorites,
+    timestamp: Timestamp.fromDate(timestamp),
+  } as dbNote);
+
+  if (subjectCode !== prevNoteData.subjectCode) {
+    // Increment amount of notes in new subject
+    const subject = await getDocs(
+      query(collection(db, 'subjects'), where('code', '==', subjectCode)),
+    );
+    if (!subject.empty) {
+      const data = subject.docs[0].data() as Subject;
+      batch.update(subject.docs[0].ref, { notes: data.notes + 1 });
+    }
+    // Decrement amount of notes in old subject
+    const prevSubject = await getDocs(
+      query(
+        collection(db, 'subjects'),
+        where('code', '==', prevNoteData.subjectCode),
+      ),
+    );
+    if (!prevSubject.empty) {
+      const data = prevSubject.docs[0].data() as Subject;
+      batch.update(prevSubject.docs[0].ref, { notes: data.notes - 1 });
+    }
+  }
+
+  await batch.commit();
+}
+
+type createNoteProps = {
+  subjectCode: string;
+};
+
+async function createNote({ subjectCode }: createNoteProps) {
+  const docRef = await addDoc(collection(db, 'notes'), {
+    title: '',
+    content: '',
+    subjectCode: subjectCode,
+    favorites: 0,
+    timestamp: Timestamp.fromDate(new Date()),
+  } as dbNote);
+  // Increment amount of notes in subject
+  const subject = await getDocs(
+    query(collection(db, 'subjects'), where('code', '==', subjectCode)),
+  );
+  if (!subject.empty) {
+    const data = subject.docs[0].data() as Subject;
+    await updateDoc(subject.docs[0].ref, { notes: data.notes + 1 });
+  }
+  return docRef.id;
+}
+
+type favoriteNoteProps = {
+  id: string;
+  uid: string;
+  favorite: boolean;
+};
+
+async function favoriteNote({ id, uid, favorite }: favoriteNoteProps) {
+  const noteRef = doc(db, 'notes', id);
+  const noteData = (await getDoc(noteRef)).data() as Note;
+  await updateDoc(noteRef, {
+    favorites: favorite ? noteData.favorites + 1 : noteData.favorites - 1,
+  });
+
+  const userRef = doc(db, 'users', uid);
+  const userData = (await getDoc(userRef)).data() as User;
+  const favoriteNotes = userData.favoriteNotes;
+  if (favorite) {
+    favoriteNotes.push(id);
+  } else {
+    favoriteNotes.splice(favoriteNotes.indexOf(id), 1);
+  }
+  await updateDoc(userRef, { favoriteNotes: favoriteNotes });
+}
+
+export { type Note, type dbNote, getNote, setNote, createNote, favoriteNote };
