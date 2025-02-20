@@ -4,6 +4,8 @@ import { NoteCard } from '@/components/notater/NoteCard';
 import { SortCondition } from '@/components/notater/SortNotesBy';
 import { PaginationCarousel } from '@/components/ui/PaginationCarousel';
 import { type Notes, getNotes } from '@/lib/firebase/database/notes';
+import { type User, getUserData } from '@/lib/firebase/database/user';
+import { useUser } from '@/lib/providers/UserContext';
 import { useEffect, useState } from 'react';
 import { NoteDisplaySkeleton } from './NoteDisplaySkeleton';
 
@@ -22,6 +24,15 @@ function NoteDisplay({
   page,
   setPage,
 }: NoteDisplayProps) {
+  const user = useUser();
+  const [userData, setUserData] = useState<User | null>(null);
+
+  useEffect(() => {
+    (async () => {
+      user && setUserData(await getUserData({ uid: user.uid }));
+    })();
+  });
+
   const [allNotes, setAllNotes] = useState<Notes | null>(null);
 
   useEffect(() => {
@@ -37,7 +48,6 @@ function NoteDisplay({
     // Filter out subjects not matcing search term
     noteList = noteList.filter((note) => {
       return (
-        note.content.toLowerCase().includes(searchTerm.toLowerCase()) ||
         note.title.toLowerCase().includes(searchTerm.toLowerCase())
       );
     });
@@ -57,7 +67,6 @@ function NoteDisplay({
 
   const notes = getNoteList();
   const displayedNotes = notes?.slice(12 * (page - 1), 12 * page);
-
   const pages = notes ? Math.ceil(notes.length / 12) : 0;
 
   return (
@@ -72,13 +81,13 @@ function NoteDisplay({
                   : `Ingen av notatene for ${subjectCode} passet søket ditt`}
               </p>
             ) : (
-              displayedNotes.map((notat) => (
+              displayedNotes.map((note) => (
                 <NoteCard
-                  key={notat.id}
-                  id={notat.id}
-                  title={notat.title}
-                  content={notat.content}
-                  favorite={false}
+                  key={note.id}
+                  id={note.id}
+                  title={note.title}
+                  favorite={userData?.favoriteNotes.includes(note.id) || false}
+                  favorites={note.favorites}
                   rating={0}
                 />
               ))
