@@ -1,8 +1,11 @@
 'use client';
 
-import { SortNotesBy, SortCondition } from '@/components/notater/SortNotesBy';
 import { NoteDisplay } from '@/components/notater/NoteDisplay';
+import { SortCondition, SortNotesBy } from '@/components/notater/SortNotesBy';
+import { Button } from '@/components/ui/Button';
 import { SearchBar } from '@/components/ui/SearchBar';
+import { createNote } from '@/lib/firebase/database/note';
+import { useRouter } from 'next/navigation';
 import {
   parseAsInteger,
   parseAsString,
@@ -11,10 +14,12 @@ import {
 } from 'nuqs';
 
 type NoteOverviewProps = {
-  code: string;
+  subjectCode: string;
 };
 
-function NoteOverview({ code }: NoteOverviewProps) {
+function NoteOverview({ subjectCode }: NoteOverviewProps) {
+  const router = useRouter();
+
   const [searchTerm, setSearchTerm] = useQueryState(
     'søk',
     parseAsString.withDefault(''),
@@ -29,23 +34,34 @@ function NoteOverview({ code }: NoteOverviewProps) {
 
   return (
     <div className='mx-auto mt-5 w-3/4'>
-      <div className='mx-auto flex w-3/4 gap-3'>
-        <SearchBar
-          placeholder='Søk etter notater ...'
-          value={searchTerm}
-          onChange={(event) => {
-            setSearchTerm(event.target.value);
+      <div className='flex justify-between'>
+        <div className='flex w-3/4 gap-3'>
+          <SearchBar
+            placeholder='Søk etter notater ...'
+            value={searchTerm}
+            onChange={(event) => {
+              setSearchTerm(event.target.value);
+            }}
+          />
+          <SortNotesBy
+            value={sortBy}
+            onValueChange={(value: SortCondition) => {
+              setSortBy(value);
+            }}
+          />
+        </div>
+        <Button
+          onClick={async () => {
+            router.push(
+              `/notat/${await createNote({ subjectCode: subjectCode })}`,
+            );
           }}
-        />
-        <SortNotesBy
-          value={sortBy}
-          onValueChange={(value: SortCondition) => {
-            setSortBy(value);
-          }}
-        />
+        >
+          Opprett notat
+        </Button>
       </div>
       <NoteDisplay
-        code={code}
+        subjectCode={subjectCode}
         searchTerm={searchTerm}
         sortBy={sortBy}
         page={page}

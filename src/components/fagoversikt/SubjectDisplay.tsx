@@ -1,6 +1,6 @@
 'use client';
 
-import { SortCondition } from '@/components/fagoversikt/SortBy';
+import { SortCondition } from '@/components/fagoversikt/SortSubjectsBy';
 import { SubjectCard } from '@/components/fagoversikt/SubjectCard';
 import { PaginationCarousel } from '@/components/ui/PaginationCarousel';
 import { type Subject, getSubjects } from '@/lib/firebase/database/subjects';
@@ -64,14 +64,7 @@ function SubjectDisplay({
 
   const subjects = getSubjectList();
   const displayedSubjects = subjects?.slice(12 * (page - 1), 12 * page);
-
   const pages = subjects ? Math.ceil(subjects.length / 12) : 0;
-  if (page < 1 && pages > 0) {
-    setPage(1);
-  }
-  if (page > pages) {
-    setPage(pages);
-  }
 
   return (
     <>

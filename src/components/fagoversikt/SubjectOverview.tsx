@@ -1,6 +1,9 @@
 'use client';
 
-import { SortBy, SortCondition } from '@/components/fagoversikt/SortBy';
+import {
+  SortCondition,
+  SortSubjectsBy,
+} from '@/components/fagoversikt/SortSubjectsBy';
 import { SubjectDisplay } from '@/components/fagoversikt/SubjectDisplay';
 import { SearchBar } from '@/components/ui/SearchBar';
 import {
@@ -33,7 +36,7 @@ function SubjectOverview() {
             setSearchTerm(event.target.value);
           }}
         />
-        <SortBy
+        <SortSubjectsBy
           value={sortBy}
           onValueChange={(value: SortCondition) => {
             setSortBy(value);

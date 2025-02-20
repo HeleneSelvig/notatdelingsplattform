@@ -1,5 +1,8 @@
+'use client';
+
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { Link } from '@/components/ui/Link';
 import { StarIcon, StickyNoteIcon } from 'lucide-react';
 
 type SubejctCardProps = {
@@ -18,22 +21,28 @@ function SubjectCard({
   favorites,
 }: SubejctCardProps) {
   return (
-    <Card className='flex h-36 justify-between p-3 duration-300 hover:scale-[1.025]'>
-      <div className='flex flex-col gap-1'>
-        <h2>{code}</h2>
-        <h3>{title}</h3>
-        <div className='mt-1 flex items-center gap-1'>
-          <StickyNoteIcon />
-          <span>{notes}</span>
+    <Link
+      href={`/notater/${code}`}
+      variant='none'
+      className='block whitespace-normal'
+    >
+      <Card className='flex h-36 justify-between p-3 duration-300 hover:scale-[1.025]'>
+        <div className='flex flex-col gap-1'>
+          <h2>{code}</h2>
+          <h3>{title}</h3>
+          <div className='mt-1 flex items-center gap-1'>
+            <StickyNoteIcon />
+            <span>{notes}</span>
+          </div>
         </div>
-      </div>
-      <div className='flex min-w-8 flex-col items-center'>
-        <Button variant='ghost' size='sm-icon'>
-          <StarIcon fill={favorite ? 'yellow' : 'none'} />
-        </Button>
-        <span>{favorites}</span>
-      </div>
-    </Card>
+        <div className='flex min-w-8 flex-col items-center'>
+          <Button variant='ghost' size='sm-icon'>
+            <StarIcon fill={favorite ? 'yellow' : 'none'} />
+          </Button>
+          <span>{favorites}</span>
+        </div>
+      </Card>
+    </Link>
   );
 }
 

@@ -19,12 +19,16 @@ enum SortCondition {
   AlphabeticalDesc = 'alfabetisk-omvendt',
 }
 
-type SortByProps = {
+type SortSubjectsByProps = {
   value?: SortCondition;
   onValueChange?: (value: SortCondition) => void;
 } & ComponentPropsWithoutRef<typeof Select>;
 
-function SortBy({ value, onValueChange, ...props }: SortByProps) {
+function SortSubjectsBy({
+  value,
+  onValueChange,
+  ...props
+}: SortSubjectsByProps) {
   return (
     <Select
       value={value}
@@ -84,4 +88,4 @@ function SortBy({ value, onValueChange, ...props }: SortByProps) {
   );
 }
 
-export { SortBy, SortCondition };
+export { SortSubjectsBy, SortCondition };
