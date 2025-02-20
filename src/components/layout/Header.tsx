@@ -1,19 +1,38 @@
-import { Button } from '@/components/ui/Button';
 import { Link } from '@/components/ui/Link';
-import { Menu } from 'lucide-react';
 
 function Header() {
   return (
-    <header className='~xs/md:~pl-2/8 ~xs/md:~pr-1/8 ~xs/md:~py-1/3 sticky top-0 mx-auto mb-10 flex w-full max-w-screen-2xl items-center justify-center border-b bg-primary'>
+    <header className='px-8 py-3 sticky top-0 mx-auto flex max-w-screen-2xl items-center justify-center border-b bg-primary'>
       <div className='flex w-full max-w-screen-2x1 flex-row items-center justify-around pl-[10%]'>
-        <span className='flex h-20 flex-grow items-center justify-center font-arial text-4xl text-primary-foreground'>
-          Kunnskapsknuten
-        </span>
-        <div className='ml-auto flex h-20 items-center'>
-          <Link href='/' variant='secondary' size='default'>
-            Innlogging
+        <Link href='/' variant='none' className='pl-60 flex-[0_0_60%] text-4xl'>
+          Notatbanken
+        </Link>
+        <nav className='mr-5 flex flex-[0_0_30%]'>
+          <Link
+            href='/fagoversikt'
+            variant='nav'
+            className='pr-2 pl-2 hover:bg-accent'
+          >
+            Fagoversikt
           </Link>
-        </div>
+          <Link
+            href='/konto'
+            variant='nav'
+            className='pr-2 pl-2 hover:bg-accent'
+          >
+            Min side
+          </Link>
+          <Link
+            href='/favoritter'
+            variant='nav'
+            className='pr-2 pl-2 hover:bg-accent'
+          >
+            Favoritter
+          </Link>
+        </nav>
+        <Link href='/login' variant='secondary' size='default' className='ml-auto flex flex-[0_0_10%] items-center'>
+          Innlogging
+        </Link>
       </div>
     </header>
   );

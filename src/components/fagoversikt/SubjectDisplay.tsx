@@ -1,6 +1,6 @@
 'use client';
 
-import { SortCondition } from '@/components/fagoversikt/SortBy';
+import { SortCondition } from '@/components/fagoversikt/SortSubjectsBy';
 import { SubjectCard } from '@/components/fagoversikt/SubjectCard';
 import { PaginationCarousel } from '@/components/ui/PaginationCarousel';
 import { type Subject, getSubjects } from '@/lib/firebase/database/subjects';

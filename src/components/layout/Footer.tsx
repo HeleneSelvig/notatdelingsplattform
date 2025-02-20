@@ -1,9 +1,8 @@
-import { Button } from '@/components/ui/Button';
 import { Link } from '@/components/ui/Link';
 
 function Footer() {
   return (
-    <footer className='~xs/md:~px-4/8 ~xs/md:~py-1/3 mx-auto flex w-full max-w-screen-2xl items-center justify-center border-t bg-primary'>
+    <footer className='px-8 py-3 mx-auto flex w-full max-w-screen-2xl items-center justify-center border-t bg-primary'>
       <div className='flex w-full max-w-screen-2x1 flex-row items-center justify-between pl-[10%]'>
         <div className='flex items-center'>
           <Link
@@ -24,11 +23,6 @@ function Footer() {
             eksempel@epost.no
           </Link>
         </span>
-        <div className='flex items-center'>
-          <Link href='/' variant='secondary' size='default'>
-            Legg til notat
-          </Link>
-        </div>
       </div>
     </footer>
   );

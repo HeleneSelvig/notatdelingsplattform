@@ -13,18 +13,18 @@ enum SortCondition {
   None = 'ingen',
   FavoritesAsc = 'favoritter-økende',
   FavoritesDesc = 'favoritter-synkende',
-  NotesAsc = 'notater-økende',
-  NotesDesc = 'notater-synkende',
   AlphabeticalAsc = 'alfabetisk',
   AlphabeticalDesc = 'alfabetisk-omvendt',
+  RatingAsc = 'rating-økende',
+  RatingDesc = 'rating-synkende',
 }
 
-type SortByProps = {
+type SortNotesByProps = {
   value?: SortCondition;
   onValueChange?: (value: SortCondition) => void;
 } & ComponentPropsWithoutRef<typeof Select>;
 
-function SortBy({ value, onValueChange, ...props }: SortByProps) {
+function SortNotesBy({ value, onValueChange, ...props }: SortNotesByProps) {
   return (
     <Select
       value={value}
@@ -33,7 +33,7 @@ function SortBy({ value, onValueChange, ...props }: SortByProps) {
       defaultValue={SortCondition.None}
     >
       <SelectTrigger className='w-36'>
-        <SelectValue defaultValue='none' />
+        <SelectValue defaultValue={SortCondition.None} />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
@@ -56,22 +56,23 @@ function SortBy({ value, onValueChange, ...props }: SortByProps) {
               </div>
             }
           </SelectItem>
-          <SelectItem value={SortCondition.NotesDesc}>
+          <SelectItem value={SortCondition.RatingDesc}>
             {
               <div className='flex items-center gap-1'>
-                <span>Notater</span>
+                <span>Rating</span>
                 <MoveDownIcon className='size-4' />
               </div>
             }
           </SelectItem>
-          <SelectItem value={SortCondition.NotesAsc}>
+          <SelectItem value={SortCondition.RatingAsc}>
             {
               <div className='flex items-center gap-1'>
-                <span>Notater</span>
+                <span>Rating</span>
                 <MoveUpIcon className='size-4' />
               </div>
             }
           </SelectItem>
+
           <SelectItem value={SortCondition.AlphabeticalAsc}>
             {<span>A ... Z</span>}
           </SelectItem>
@@ -84,4 +85,4 @@ function SortBy({ value, onValueChange, ...props }: SortByProps) {
   );
 }
 
-export { SortBy, SortCondition };
+export { SortNotesBy, SortCondition };
