@@ -2,11 +2,13 @@ import { db } from '@/lib/firebase/database';
 import type { Subject } from '@/lib/firebase/database/subjects';
 import {
   Timestamp,
+  addDoc,
   collection,
   doc,
   getDoc,
   getDocs,
   query,
+  updateDoc,
   where,
   writeBatch,
 } from 'firebase/firestore';
@@ -61,7 +63,7 @@ async function setNote({
     content: content,
     subjectCode: subjectCode,
     timestamp: Timestamp.fromDate(timestamp),
-  });
+  } as dbNote);
 
   if (subjectCode !== prevNoteData.subjectCode) {
     // Increment amount of notes in new subject
@@ -88,4 +90,21 @@ async function setNote({
   await batch.commit();
 }
 
-export { type Note, getNote, setNote };
+type createNoteProps = {
+  subjectCode: string;
+};
+
+async function createNote({ subjectCode }: createNoteProps) {
+  const docRef = await addDoc(collection(db, 'notes'), {title: '', content: '', subjectCode: subjectCode, timestamp: Timestamp.fromDate(new Date())} as dbNote );
+  // Increment amount of notes in subject
+  const subject = await getDocs(
+    query(collection(db, 'subjects'), where('code', '==', subjectCode)),
+  );
+  if (!subject.empty) {
+    const data = subject.docs[0].data() as Subject;
+    updateDoc(subject.docs[0].ref, { notes: data.notes + 1 });
+  }
+  return docRef.id;
+}
+
+export { type Note, type dbNote, getNote, setNote, createNote };

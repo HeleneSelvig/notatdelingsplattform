@@ -9,12 +9,17 @@ import {
   parseAsStringEnum,
   useQueryState,
 } from 'nuqs';
+import { Button } from '@/components/ui/Button';
+import { useRouter } from 'next/navigation';
+import { createNote } from '@/lib/firebase/database/note';
 
 type NoteOverviewProps = {
-  code: string;
+  subjectCode: string;
 };
 
-function NoteOverview({ code }: NoteOverviewProps) {
+function NoteOverview({ subjectCode }: NoteOverviewProps) {
+  const router = useRouter();
+
   const [searchTerm, setSearchTerm] = useQueryState(
     'søk',
     parseAsString.withDefault(''),
@@ -29,23 +34,28 @@ function NoteOverview({ code }: NoteOverviewProps) {
 
   return (
     <div className='mx-auto mt-5 w-3/4'>
-      <div className='mx-auto flex w-3/4 gap-3'>
-        <SearchBar
-          placeholder='Søk etter notater ...'
-          value={searchTerm}
-          onChange={(event) => {
-            setSearchTerm(event.target.value);
-          }}
-        />
-        <SortNotesBy
-          value={sortBy}
-          onValueChange={(value: SortCondition) => {
-            setSortBy(value);
-          }}
-        />
+      <div className='flex justify-between'>
+        <div className='w-3/4 flex gap-3'>
+          <SearchBar
+            placeholder='Søk etter notater ...'
+            value={searchTerm}
+            onChange={(event) => {
+              setSearchTerm(event.target.value);
+            }}
+          />
+          <SortNotesBy
+            value={sortBy}
+            onValueChange={(value: SortCondition) => {
+              setSortBy(value);
+            }}
+          />
+        </div>
+        <Button onClick={async () => {router.push(`/notat/${await createNote({ subjectCode: subjectCode })}`)}}>
+          Opprett notat
+        </Button>
       </div>
       <NoteDisplay
-        code={code}
+        subjectCode={subjectCode}
         searchTerm={searchTerm}
         sortBy={sortBy}
         page={page}

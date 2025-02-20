@@ -1,33 +1,22 @@
 import { db } from '@/lib/firebase/database';
 import {
-  type Timestamp,
   collection,
   getDocs,
   query,
   where,
 } from 'firebase/firestore';
+import { type Note, type dbNote } from '@/lib/firebase/database/note';
 
-type Note = {
+type Notes = (Note & {
   id: string;
-  subjectCode: string;
-  title: string;
-  content: string;
-  timestamp: Date;
-};
-
-type dbNote = {
-  subjectCode: string;
-  title: string;
-  content: string;
-  timestamp: Timestamp;
-};
+})[];
 
 type getNotesProps = {
   subjectCode: string;
 };
 
 async function getNotes({ subjectCode }: getNotesProps) {
-  const noteList = [] as Note[];
+  const noteList = [] as Notes;
   const notes = await getDocs(
     query(collection(db, 'notes'), where('subjectCode', '==', subjectCode)),
   );
@@ -45,4 +34,4 @@ async function getNotes({ subjectCode }: getNotesProps) {
   return noteList;
 }
 
-export { type Note, getNotes };
+export { type Notes, getNotes };

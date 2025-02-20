@@ -6,5 +6,5 @@ type SubjectPageProps = {
 
 export default async function SubjectPage({ params }: SubjectPageProps) {
   const { subjectCode } = await params;
-  return <NoteOverview code={subjectCode} />;
+  return <NoteOverview subjectCode={subjectCode} />;
 }

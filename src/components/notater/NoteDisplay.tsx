@@ -3,12 +3,12 @@
 import { NoteCard } from '@/components/notater/NoteCard';
 import { SortCondition } from '@/components/notater/SortNotesBy';
 import { PaginationCarousel } from '@/components/ui/PaginationCarousel';
-import { type Note, getNotes } from '@/lib/firebase/database/notes';
+import { type Notes, getNotes } from '@/lib/firebase/database/notes';
 import { useEffect, useState } from 'react';
 import { NoteDisplaySkeleton } from './NoteDisplaySkeleton';
 
 type NoteDisplayProps = {
-  code: string;
+  subjectCode: string;
   searchTerm: string;
   sortBy: string;
   page: number;
@@ -16,19 +16,19 @@ type NoteDisplayProps = {
 };
 
 function NoteDisplay({
-  code,
+  subjectCode,
   searchTerm,
   sortBy,
   page,
   setPage,
 }: NoteDisplayProps) {
-  const [allNotes, setAllNotes] = useState<Note[] | null>(null);
+  const [allNotes, setAllNotes] = useState<Notes | null>(null);
 
   useEffect(() => {
     (async () => {
-      code && setAllNotes(await getNotes({ subjectCode: code }));
+      subjectCode && setAllNotes(await getNotes({ subjectCode: subjectCode }));
     })();
-  }, [code]);
+  }, [subjectCode]);
 
   // Sets filtered and sorted list of subjects
   function getNoteList() {
@@ -67,7 +67,7 @@ function NoteDisplay({
           <div className='mx-auto my-5 grid grid-cols-3 justify-between gap-3'>
             {notes.length === 0 ? (
               <p className='col-span-3 text-center'>
-                {allNotes.length === 0 ? `Det finnes ingen notater for ${code}` : `Ingen av notatene for ${code} passet søket ditt`}
+                {allNotes.length === 0 ? `Det finnes ingen notater for ${subjectCode}` : `Ingen av notatene for ${subjectCode} passet søket ditt`}
               </p>
             ) : (
               displayedNotes.map((notat) => (
