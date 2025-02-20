@@ -48,7 +48,6 @@ function NoteDisplay({
     // Filter out subjects not matcing search term
     noteList = noteList.filter((note) => {
       return (
-        note.content.toLowerCase().includes(searchTerm.toLowerCase()) ||
         note.title.toLowerCase().includes(searchTerm.toLowerCase())
       );
     });
@@ -87,7 +86,6 @@ function NoteDisplay({
                   key={note.id}
                   id={note.id}
                   title={note.title}
-                  content={note.content}
                   favorite={userData?.favoriteNotes.includes(note.id) || false}
                   favorites={note.favorites}
                   rating={0}
