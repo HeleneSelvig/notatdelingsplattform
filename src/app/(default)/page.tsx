@@ -1,7 +1,7 @@
 'use client';
 
-import { useUser } from '@/components/providers/UserContext';
 import { Link } from '@/components/ui/Link';
+import { useUser } from '@/lib/providers/UserContext';
 
 export default function HomePage() {
   const user = useUser();

@@ -1,4 +1,4 @@
-import { UserProvider } from '@/components/providers/UserContext';
+import { UserProvider } from '@/lib/providers/UserContext';
 import '@/lib/styles/globals.css';
 
 export default function RootLayout({
