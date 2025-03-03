@@ -26,6 +26,8 @@ function EditNote({ id }: EditNoteProps) {
   const [content, setContent] = useState('');
   const [subjectCode, setSubjectCode] = useState('');
   const [timestamp, setTimestamp] = useState<Date | null>(null);
+  const [rating, setRating] = useState<number | ''>(0);
+
 
   // Set fields to the newest version of the note
   useEffect(() => {
@@ -51,6 +53,7 @@ function EditNote({ id }: EditNoteProps) {
       setContent(note.content);
       setSubjectCode(note.subjectCode);
       setTimestamp(note.timestamp);
+      setRating(Number(note.rating) || 0);
     }
   }, [id, timestamp, dbNote]);
 
@@ -70,9 +73,10 @@ function EditNote({ id }: EditNoteProps) {
         content: content,
         subjectCode: subjectCode,
         timestamp: timestamp,
+        rating: rating,
       } as Note),
     );
-  }, [id, dbNote, title, content, subjectCode]);
+  }, [id, dbNote, title, content, subjectCode, rating]);
 
   return (
     <div className='flex gap-5'>
@@ -110,6 +114,9 @@ function EditNote({ id }: EditNoteProps) {
           <span>
             Sist endret: {timestamp ? timestamp.toLocaleString() : '-'}
           </span>
+          <span>
+            Vurdering: {rating ? rating: '-'}
+          </span>
         </div>
         <Button
           onClick={() => {
@@ -122,6 +129,7 @@ function EditNote({ id }: EditNoteProps) {
                 subjectCode: subjectCode,
                 favorites: dbNote.favorites,
                 timestamp: timestamp,
+                rating: rating,
               });
           }}
         >
