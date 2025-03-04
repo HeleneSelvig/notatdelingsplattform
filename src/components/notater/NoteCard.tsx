@@ -7,7 +7,6 @@ import { favoriteNote } from '@/lib/firebase/database/note';
 import { useUser } from '@/lib/providers/UserContext';
 import { StarIcon } from 'lucide-react';
 import { useState } from 'react';
-import { useState } from 'react';
 
 type notatCardProps = {
   id: string;
@@ -18,13 +17,10 @@ type notatCardProps = {
 };
 
 function NoteCard({ id, title, favorite, favorites, rating }: notatCardProps) {
-function NoteCard({ id, title, favorite, favorites, rating }: notatCardProps) {
   const user = useUser();
 
   const [isFavorite, setIsFavorite] = useState(favorite);
-  const [amountFavorites, setAmountFavorites] = useState(favorites);
 
-  const [isFavorite, setIsFavorite] = useState(favorite);
   const [amountFavorites, setAmountFavorites] = useState(favorites);
 
   return (
@@ -44,7 +40,6 @@ function NoteCard({ id, title, favorite, favorites, rating }: notatCardProps) {
         href={`/notat/${id}`}
         variant='none'
         className='block h-full w-full whitespace-normal'
-      >
         <div className='flex flex-col gap-1'>
           <h2>{title}</h2>
           <h3>[Beskrivelse]</h3>
