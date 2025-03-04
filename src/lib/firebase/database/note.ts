@@ -129,13 +129,18 @@ async function favoriteNote({ id, uid, favorite }: favoriteNoteProps) {
 
   const userRef = doc(db, 'users', uid);
   const userData = (await getDoc(userRef)).data() as User;
-  const favoriteNotes = userData.favoriteNotes;
+
+  const favoriteNotes = Array.isArray(userData.favoriteNotes) ? [...userData.favoriteNotes] : [];
+
   if (favorite) {
     favoriteNotes.push(id);
   } else {
-    favoriteNotes.splice(favoriteNotes.indexOf(id), 1);
+    const index = favoriteNotes.indexOf(id);
+    if (index > -1) {
+      favoriteNotes.splice(index, 1);
+    }
   }
-  await updateDoc(userRef, { favoriteNotes: favoriteNotes });
+  await updateDoc(userRef, { favoriteNotes });
 }
 
 export { type Note, type dbNote, getNote, setNote, createNote, favoriteNote };
