@@ -42,7 +42,7 @@ async function getNote({ id }: { id: string }) {
   } as Note;
 }
 
-type SetNoteProps = Note & {
+type SetNoteProps = Omit<Note, 'favorites'> & {
   id: string;
 };
 
@@ -51,7 +51,6 @@ async function setNote({
   title,
   content,
   subjectCode,
-  favorites,
   timestamp,
 }: SetNoteProps) {
   const noteRef = doc(db, 'notes', id);
@@ -62,7 +61,7 @@ async function setNote({
     title: title,
     content: content,
     subjectCode: subjectCode,
-    favorites: favorites,
+    favorites: prevNoteData.favorites,
     timestamp: Timestamp.fromDate(timestamp),
   } as dbNote);
 
@@ -117,30 +116,26 @@ async function createNote({ subjectCode }: createNoteProps) {
 type favoriteNoteProps = {
   id: string;
   uid: string;
-  favorite: boolean;
 };
 
-async function favoriteNote({ id, uid, favorite }: favoriteNoteProps) {
+async function favoriteNote({ id, uid }: favoriteNoteProps) {
+  const userRef = doc(db, 'users', uid);
+  const userData = (await getDoc(userRef)).data() as User;
+  const favoriteNotes = userData.favoriteNotes;
+  const setFavorite = !favoriteNotes.includes(id);
+  if (setFavorite) {
+    favoriteNotes.push(id);
+  } else {
+    favoriteNotes.splice(favoriteNotes.indexOf(id), 1);
+  }
+
   const noteRef = doc(db, 'notes', id);
   const noteData = (await getDoc(noteRef)).data() as Note;
   await updateDoc(noteRef, {
-    favorites: favorite ? noteData.favorites + 1 : noteData.favorites - 1,
+    favorites: setFavorite ? noteData.favorites + 1 : noteData.favorites - 1,
   });
 
-  const userRef = doc(db, 'users', uid);
-  const userData = (await getDoc(userRef)).data() as User;
-
-  const favoriteNotes = Array.isArray(userData.favoriteNotes) ? [...userData.favoriteNotes] : [];
-
-  if (favorite) {
-    favoriteNotes.push(id);
-  } else {
-    const index = favoriteNotes.indexOf(id);
-    if (index > -1) {
-      favoriteNotes.splice(index, 1);
-    }
-  }
-  await updateDoc(userRef, { favoriteNotes });
+  await updateDoc(userRef, { favoriteNotes: favoriteNotes });
 }
 
 export { type Note, type dbNote, getNote, setNote, createNote, favoriteNote };
