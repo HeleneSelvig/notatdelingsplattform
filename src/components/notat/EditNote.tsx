@@ -26,7 +26,7 @@ function EditNote({ id }: EditNoteProps) {
   const [content, setContent] = useState('');
   const [subjectCode, setSubjectCode] = useState('');
   const [timestamp, setTimestamp] = useState<Date | null>(null);
-  const [rating, setRating] = useState<number | ''>(0);
+  const [rating, setRating] = useState(0);
 
 
   // Set fields to the newest version of the note
@@ -127,9 +127,7 @@ function EditNote({ id }: EditNoteProps) {
                 title: title,
                 content: content,
                 subjectCode: subjectCode,
-                favorites: dbNote.favorites,
                 timestamp: timestamp,
-                rating: rating,
               });
           }}
         >

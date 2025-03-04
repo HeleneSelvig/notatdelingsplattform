@@ -41,7 +41,7 @@ async function getNote({ id }: { id: string }) {
     subjectCode: data.subjectCode,
     favorites: data.favorites,
     timestamp: data.timestamp.toDate(),
-    rating: Number(data.rating) || 0,
+    rating: data.rating,
   } as Note;
 }
 
@@ -54,9 +54,7 @@ async function setNote({
   title,
   content,
   subjectCode,
-  favorites,
   timestamp,
-  rating,
 }: SetNoteProps) {
   const noteRef = doc(db, 'notes', id);
   const prevNoteData = (await getDoc(noteRef)).data() as Note;
@@ -66,9 +64,9 @@ async function setNote({
     title: title,
     content: content,
     subjectCode: subjectCode,
-    favorites: favorites,
+    favorites: prevNoteData.favorites,
     timestamp: Timestamp.fromDate(timestamp),
-    rating: rating,
+    rating: prevNoteData.rating,
   } as dbNote);
 
   if (subjectCode !== prevNoteData.subjectCode) {
