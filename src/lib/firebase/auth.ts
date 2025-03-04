@@ -36,9 +36,7 @@ export const signupEmailPassword = async (email: string, password: string) => {
     // Adding user to Firestore Database
     const userDocRef = doc(db, 'users', user.uid);
     await setDoc(userDocRef, {
-      uid: user.uid,
-      email: user.email,
-      createdAt: new Date().toISOString(),
+      favoriteNotes: []
     });
 
     console.log(userCredentials.user);
