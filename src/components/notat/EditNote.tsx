@@ -120,7 +120,6 @@ function EditNote({ id }: EditNoteProps) {
                 title: title,
                 content: content,
                 subjectCode: subjectCode,
-                favorites: dbNote.favorites,
                 timestamp: timestamp,
               });
           }}
