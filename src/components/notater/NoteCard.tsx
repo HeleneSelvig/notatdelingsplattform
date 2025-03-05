@@ -19,8 +19,11 @@ type notatCardProps = {
 function NoteCard({ id, title, favorite, favorites, rating }: notatCardProps) {
   const user = useUser();
   const [isFavorite, setIsFavorite] = useState(favorite);
-  const [TotalRating, setTotalRating] = useState(rating);
+  const [totalRating, setTotalRating] = useState<number | null>(null);
+  console.log("Rating er: ", rating)
+  console.log("Totalrating er: ", totalRating)
   const [amountFavorites, setAmountFavorites] = useState(favorites);
+
   return (
     <Card className='flex h-36 justify-between p-3 duration-300 hover:scale-[1.025]'>
       <Link
@@ -32,7 +35,7 @@ function NoteCard({ id, title, favorite, favorites, rating }: notatCardProps) {
           <h2>{title}</h2>
           <h3>[Beskrivelse]</h3>
           <div className='mt-1 flex items-center gap-1'>
-            <span>Vurdering: {TotalRating}</span>
+            <span>Vurdering: {totalRating ? totalRating : "Ikke vurdert"}</span>
           </div>
         </div>
       </Link>

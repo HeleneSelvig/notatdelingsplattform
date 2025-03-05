@@ -7,6 +7,7 @@ import { Textarea } from '@/components/ui/Textarea';
 import { type Note, getNote, setNote } from '@/lib/firebase/database/note';
 import { useEffect, useState } from 'react';
 import { SelectSubject } from './SelectSubject';
+import { StarIcon } from 'lucide-react';
 
 type EditNoteProps = {
   id: string;
@@ -28,6 +29,8 @@ function EditNote({ id }: EditNoteProps) {
   const [timestamp, setTimestamp] = useState<Date | null>(null);
 
   const [rating, setRating] = useState<number | null>(null);
+  const [userRating, setUserRating] = useState<number | null>(null);
+  const [isRatingSaved, setIsRatingSaved] = useState("");
 
 
   // Set fields to the newest version of the note
@@ -118,6 +121,33 @@ function EditNote({ id }: EditNoteProps) {
           <span>
             Vurdering: {rating ? rating: '-'}
           </span>
+          <div className='flex flex-row'>
+            {[1, 2, 3, 4, 5].map((star) => (
+              <Button
+                key={star}
+                variant='ghost'
+                size='sm-icon'
+                onClick={() => setUserRating(star)}
+              >
+                <StarIcon
+                  className={`${
+                    userRating >= star ? 'fill-yellow-400' : 'text-gray-400'
+                  }`}
+                />
+              </Button>
+            ))}
+          </div>
+          <Button
+          onClick={() => {
+            //TODO: Sende ny vurdering til db for oppdatering
+            setIsRatingSaved("Vurdering er lagret!")
+          }}
+        >
+            Lagre vurdering
+          </Button>
+          <span className='text-green-500 mt-2'>
+          {isRatingSaved}
+        </span>
         </div>
         <Button
           onClick={() => {
