@@ -5,7 +5,7 @@ import { Card } from '@/components/ui/Card';
 import { Link } from '@/components/ui/Link';
 import { favoriteNote } from '@/lib/firebase/database/note';
 import { useUser } from '@/lib/providers/UserContext';
-import { StarIcon } from 'lucide-react';
+import { StarIcon, HeartIcon } from 'lucide-react';
 import { useState } from 'react';
 
 type notatCardProps = {
@@ -56,7 +56,7 @@ function NoteCard({ id, title, favorite, favorites, rating }: notatCardProps) {
             }
           }
         >
-          <StarIcon fill={isFavorite ? 'yellow' : 'none'} />
+          <HeartIcon fill={isFavorite ? 'red' : 'none'} />
         </Button>
         <span>{amountFavorites}</span>
       </div>

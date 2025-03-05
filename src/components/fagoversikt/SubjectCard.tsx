@@ -3,7 +3,7 @@
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Link } from '@/components/ui/Link';
-import { StarIcon, StickyNoteIcon } from 'lucide-react';
+import { StarIcon, StickyNoteIcon, HeartIcon } from 'lucide-react';
 
 type SubejctCardProps = {
   code: string;
@@ -38,7 +38,7 @@ function SubjectCard({
       </Link>
       <div className='flex min-w-8 flex-col items-center'>
         <Button variant='ghost' size='sm-icon'>
-          <StarIcon fill={favorite ? 'yellow' : 'none'} />
+          <HeartIcon fill={favorite ? 'red' : 'none'} />
         </Button>
         <span>{favorites}</span>
       </div>
