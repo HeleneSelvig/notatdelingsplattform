@@ -4,10 +4,12 @@ import {
   signInWithEmailAndPassword,
 } from 'firebase/auth';
 import { getAuth } from 'firebase/auth';
+import { doc, getFirestore, setDoc } from 'firebase/firestore';
 import { app } from '.';
 
 // Initialize Firebase Authentication and get a reference to the service
 const auth = getAuth(app);
+const db = getFirestore(app);
 
 export const loginEmailPassword = async (email: string, password: string) => {
   try {
@@ -29,6 +31,14 @@ export const signupEmailPassword = async (email: string, password: string) => {
       email,
       password,
     );
+    const user = userCredentials.user;
+
+    // Adding user to Firestore Database
+    const userDocRef = doc(db, 'users', user.uid);
+    await setDoc(userDocRef, {
+      favoriteNotes: [],
+    });
+
     console.log(userCredentials.user);
   } catch (error) {
     console.error('Login failed:', error);
