@@ -33,7 +33,7 @@ function NoteDisplay({
     (async () => {
       user && setUserData(await getUserData({ uid: user.uid }));
     })();
-  });
+  }, [user]);
 
   const [allNotes, setAllNotes] = useState<Notes | null>(null);
 
@@ -49,9 +49,7 @@ function NoteDisplay({
     let noteList = allNotes;
     // Filter out subjects not matcing search term
     noteList = noteList.filter((note) => {
-      return (
-        note.title.toLowerCase().includes(searchTerm.toLowerCase())
-      );
+      return note.title.toLowerCase().includes(searchTerm.toLowerCase());
     });
 
     //Filter on favorites
@@ -65,6 +63,12 @@ function NoteDisplay({
           return n1.subjectCode.localeCompare(n2.subjectCode);
         case SortCondition.AlphabeticalDesc:
           return n2.subjectCode.localeCompare(n1.subjectCode);
+        case SortCondition.FavoritesAsc:
+          return n1.favorites - n2.favorites;
+        case SortCondition.FavoritesDesc:
+          return n2.favorites - n1.favorites;
+        case SortCondition.RatingAsc:
+        case SortCondition.RatingDesc:
         default:
           return 0;
       }
@@ -93,7 +97,7 @@ function NoteDisplay({
                   key={note.id}
                   id={note.id}
                   title={note.title}
-                  favorite={userData?.favoriteNotes.includes(note.id) || false}
+                  favorite={(userData?.favoriteNotes ?? []).includes(note.id) || false}
                   favorites={note.favorites}
                   rating={0}
                 />
