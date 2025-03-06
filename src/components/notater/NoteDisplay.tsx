@@ -90,7 +90,7 @@ function NoteDisplay({
                   key={note.id}
                   id={note.id}
                   title={note.title}
-                  favorite={userData?.favoriteNotes.includes(note.id) || false}
+                  favorite={(userData?.favoriteNotes ?? []).includes(note.id) || false}
                   favorites={note.favorites}
                   rating={0}
                 />
