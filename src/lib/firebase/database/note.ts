@@ -4,6 +4,7 @@ import {
   Timestamp,
   addDoc,
   collection,
+  deleteDoc,
   doc,
   getDoc,
   getDocs,
@@ -113,6 +114,28 @@ async function createNote({ subjectCode }: createNoteProps) {
   return docRef.id;
 }
 
+type deleteNoteProps = {
+  id: string;
+};
+
+async function deleteNote({ id }: deleteNoteProps) {
+  const noteRef = doc(db, 'notes', id);
+  const noteData = (await getDoc(noteRef)).data() as dbNote;
+  const batch = writeBatch(db);
+
+  const subject = await getDocs(
+    query(
+      collection(db, 'subjects'),
+      where('code', '==', noteData.subjectCode),
+    ),
+  );
+  const subjectData = subject.docs[0].data() as Subject;
+  batch.update(subject.docs[0].ref, { notes: subjectData.notes - 1 });
+  batch.delete(doc(db, 'notes', id));
+
+  await batch.commit();
+}
+
 type favoriteNoteProps = {
   id: string;
   uid: string;
@@ -138,4 +161,12 @@ async function favoriteNote({ id, uid }: favoriteNoteProps) {
   await updateDoc(userRef, { favoriteNotes: favoriteNotes });
 }
 
-export { type Note, type dbNote, getNote, setNote, createNote, favoriteNote };
+export {
+  type Note,
+  type dbNote,
+  getNote,
+  setNote,
+  createNote,
+  deleteNote,
+  favoriteNote,
+};

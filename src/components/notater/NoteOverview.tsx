@@ -1,11 +1,12 @@
 'use client';
 
-import { Switch } from '@/components/ui/Switch';
 import { NoteDisplay } from '@/components/notater/NoteDisplay';
 import { SortCondition, SortNotesBy } from '@/components/notater/SortNotesBy';
 import { Button } from '@/components/ui/Button';
 import { SearchBar } from '@/components/ui/SearchBar';
+import { Switch } from '@/components/ui/Switch';
 import { createNote } from '@/lib/firebase/database/note';
+import { Label } from '@radix-ui/react-label';
 import { useRouter } from 'next/navigation';
 import {
   parseAsBoolean,
@@ -14,7 +15,6 @@ import {
   parseAsStringEnum,
   useQueryState,
 } from 'nuqs';
-import { Label } from '@radix-ui/react-label';
 
 type NoteOverviewProps = {
   subjectCode: string;
@@ -34,14 +34,14 @@ function NoteOverview({ subjectCode }: NoteOverviewProps) {
     ),
   );
   const [showFavorites, setShowFavorites] = useQueryState(
-    "showFavorites",
+    'showFavorites',
     parseAsBoolean.withDefault(false),
   );
   const [page, setPage] = useQueryState('side', parseAsInteger.withDefault(1));
 
   return (
     <div className='mx-auto mt-5 w-3/4'>
-      <div className='flex justify-between items-center'>
+      <div className='flex items-center justify-between'>
         <div className='flex w-4/6 gap-3'>
           <SearchBar
             placeholder='Søk etter notater ...'
@@ -59,12 +59,11 @@ function NoteOverview({ subjectCode }: NoteOverviewProps) {
         </div>
         <div>
           <Switch
-          id="showFavorites"
-          checked={showFavorites}
-          onCheckedChange={setShowFavorites}/>
-          <Label htmlFor="showFavorites">
-            Vis favoritter
-          </Label>
+            id='showFavorites'
+            checked={showFavorites}
+            onCheckedChange={setShowFavorites}
+          />
+          <Label htmlFor='showFavorites'>Vis favoritter</Label>
         </div>
         <Button
           onClick={async () => {
@@ -81,7 +80,7 @@ function NoteOverview({ subjectCode }: NoteOverviewProps) {
         searchTerm={searchTerm}
         sortBy={sortBy}
         page={page}
-        showFavorites ={showFavorites}
+        showFavorites={showFavorites}
         setPage={setPage}
       />
     </div>

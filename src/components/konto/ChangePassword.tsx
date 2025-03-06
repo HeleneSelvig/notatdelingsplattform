@@ -1,11 +1,11 @@
 'use client';
 
-import { useState } from 'react';
-import { getAuth, updatePassword, deleteUser } from 'firebase/auth';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
-import { getFirestore, doc, deleteDoc } from 'firebase/firestore';
+import { deleteUser, getAuth, updatePassword } from 'firebase/auth';
+import { deleteDoc, doc, getFirestore } from 'firebase/firestore';
+import { useState } from 'react';
 
 function ChangePassword() {
   const [currentPassword, setCurrentPassword] = useState('');
@@ -36,17 +36,34 @@ function ChangePassword() {
     }
   }
 
-
   return (
     <div>
-      <form onSubmit={handleChangePassword} className="grid grid-cols-2 items-center gap-2 text-right">
-        <Label htmlFor="current">Passord:</Label>
-        <Input id="current" type="password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} />
-        <Label htmlFor="new">Nytt passord:</Label>
-        <Input id="new" type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
-        <Label htmlFor="repeat">Gjenta passord:</Label>
-        <Input id="repeat" type="password" value={repeatPassword} onChange={(e) => setRepeatPassword(e.target.value)} />
-        <Button type="submit" variant="destructive" className="col-span-2">
+      <form
+        onSubmit={handleChangePassword}
+        className='grid grid-cols-2 items-center gap-2 text-right'
+      >
+        <Label htmlFor='current'>Passord:</Label>
+        <Input
+          id='current'
+          type='password'
+          value={currentPassword}
+          onChange={(e) => setCurrentPassword(e.target.value)}
+        />
+        <Label htmlFor='new'>Nytt passord:</Label>
+        <Input
+          id='new'
+          type='password'
+          value={newPassword}
+          onChange={(e) => setNewPassword(e.target.value)}
+        />
+        <Label htmlFor='repeat'>Gjenta passord:</Label>
+        <Input
+          id='repeat'
+          type='password'
+          value={repeatPassword}
+          onChange={(e) => setRepeatPassword(e.target.value)}
+        />
+        <Button type='submit' variant='destructive' className='col-span-2'>
           Endre passord
         </Button>
       </form>

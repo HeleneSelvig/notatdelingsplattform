@@ -8,7 +8,7 @@ export default function AccountPage() {
     <div className='mx-auto flex max-w-prose flex-col gap-3'>
       <h1 className='mb-8 text-center'>Din konto</h1>
       <h2>Kontoinformasjon:</h2>
-      
+
       <div className='mt-2 grid grid-cols-2 justify-center gap-2 text-lg'>
         <span className='text-right'>Brukernavn:</span>
         <span>
@@ -17,7 +17,7 @@ export default function AccountPage() {
         <span className='text-right'>Email:</span>
         <span>{'[Email]'}</span>
       </div>
-      
+
       <Separator className='my-8' />
       <h2>Kontoinnstillinger:</h2>
 
@@ -25,8 +25,8 @@ export default function AccountPage() {
         <ChangePassword />
       </Card>
 
-      <div className="flex justify-center items-center w-full">
-        <div className="w-3/5">
+      <div className='flex w-full items-center justify-center'>
+        <div className='w-3/5'>
           <DeleteUser />
         </div>
       </div>

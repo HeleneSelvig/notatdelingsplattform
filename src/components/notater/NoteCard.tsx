@@ -51,8 +51,7 @@ function NoteCard({ id, title, favorite, favorites, rating }: notatCardProps) {
                 uid: user.uid,
               });
             }
-          }
-          }
+          }}
         >
           <StarIcon fill={isFavorite ? 'yellow' : 'none'} />
         </Button>
