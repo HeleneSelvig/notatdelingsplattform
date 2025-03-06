@@ -37,16 +37,6 @@ function NoteCard({ id, title, favorite, favorites, rating }: notatCardProps) {
             <span>Rating: {rating}</span>
           </div>
         </div>
-        href={`/notat/${id}`}
-        variant='none'
-        className='block h-full w-full whitespace-normal'
-        <div className='flex flex-col gap-1'>
-          <h2>{title}</h2>
-          <h3>[Beskrivelse]</h3>
-          <div className='mt-1 flex items-center gap-1'>
-            <span>Rating: {rating}</span>
-          </div>
-        </div>
       </Link>
       <div className='flex min-w-8 flex-col items-center'>
         <Button
@@ -65,9 +55,7 @@ function NoteCard({ id, title, favorite, favorites, rating }: notatCardProps) {
           }
         >
           <StarIcon fill={isFavorite ? 'yellow' : 'none'} />
-          <StarIcon fill={isFavorite ? 'yellow' : 'none'} />
         </Button>
-        <span>{amountFavorites}</span>
         <span>{amountFavorites}</span>
       </div>
     </Card>
