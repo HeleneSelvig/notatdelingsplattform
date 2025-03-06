@@ -3,10 +3,11 @@
 import { NoteDisplay } from '@/components/notater/NoteDisplay';
 import { SortCondition, SortNotesBy } from '@/components/notater/SortNotesBy';
 import { Button } from '@/components/ui/Button';
+import { Label } from '@/components/ui/Label';
 import { SearchBar } from '@/components/ui/SearchBar';
 import { Switch } from '@/components/ui/Switch';
 import { createNote } from '@/lib/firebase/database/note';
-import { Label } from '@radix-ui/react-label';
+import { useUser } from '@/lib/providers/UserContext';
 import { useRouter } from 'next/navigation';
 import {
   parseAsBoolean,
@@ -21,6 +22,7 @@ type NoteOverviewProps = {
 };
 
 function NoteOverview({ subjectCode }: NoteOverviewProps) {
+  const user = useUser();
   const router = useRouter();
 
   const [searchTerm, setSearchTerm] = useQueryState(
@@ -67,9 +69,10 @@ function NoteOverview({ subjectCode }: NoteOverviewProps) {
         </div>
         <Button
           onClick={async () => {
-            router.push(
-              `/notat/${await createNote({ subjectCode: subjectCode })}`,
-            );
+            user &&
+              router.push(
+                `/notat/${await createNote({ uid: user.uid, subjectCode: subjectCode })}`,
+              );
           }}
         >
           Opprett notat

@@ -5,22 +5,29 @@ import { Card } from '@/components/ui/Card';
 import { Link } from '@/components/ui/Link';
 import { favoriteNote } from '@/lib/firebase/database/note';
 import { useUser } from '@/lib/providers/UserContext';
-import { StarIcon } from 'lucide-react';
+import { StarIcon, UserIcon } from 'lucide-react';
 import { useState } from 'react';
 
 type notatCardProps = {
   id: string;
   title: string;
+  owned: boolean;
   favorite: boolean;
   favorites: number;
   rating: number;
 };
 
-function NoteCard({ id, title, favorite, favorites, rating }: notatCardProps) {
+function NoteCard({
+  id,
+  title,
+  owned,
+  favorite,
+  favorites,
+  rating,
+}: notatCardProps) {
   const user = useUser();
 
   const [isFavorite, setIsFavorite] = useState(favorite);
-
   const [amountFavorites, setAmountFavorites] = useState(favorites);
 
   return (
@@ -38,24 +45,27 @@ function NoteCard({ id, title, favorite, favorites, rating }: notatCardProps) {
           </div>
         </div>
       </Link>
-      <div className='flex min-w-8 flex-col items-center'>
-        <Button
-          variant='ghost'
-          size='sm-icon'
-          onClick={async () => {
-            if (user) {
-              setAmountFavorites(amountFavorites + (isFavorite ? -1 : 1));
-              setIsFavorite(!isFavorite);
-              await favoriteNote({
-                id: id,
-                uid: user.uid,
-              });
-            }
-          }}
-        >
-          <StarIcon fill={isFavorite ? 'yellow' : 'none'} />
-        </Button>
-        <span>{amountFavorites}</span>
+      <div className='flex min-w-8 flex-col items-center justify-between'>
+        <div className='flex flex-col items-center'>
+          <Button
+            variant='ghost'
+            size='sm-icon'
+            onClick={async () => {
+              if (user) {
+                setAmountFavorites(amountFavorites + (isFavorite ? -1 : 1));
+                setIsFavorite(!isFavorite);
+                await favoriteNote({
+                  id: id,
+                  uid: user.uid,
+                });
+              }
+            }}
+          >
+            <StarIcon fill={isFavorite ? 'yellow' : 'none'} />
+          </Button>
+          <span>{amountFavorites}</span>
+        </div>
+        {owned && <UserIcon />}
       </div>
     </Card>
   );

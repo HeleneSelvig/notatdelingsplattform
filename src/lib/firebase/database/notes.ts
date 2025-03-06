@@ -21,6 +21,7 @@ async function getNotes({ subjectCode }: getNotesProps) {
     noteList.push({
       id: id,
       title: data.title,
+      uid: data.uid,
       content: data.content,
       subjectCode: data.subjectCode,
       favorites: data.favorites,

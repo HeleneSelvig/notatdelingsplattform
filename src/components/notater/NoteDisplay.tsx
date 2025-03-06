@@ -96,6 +96,7 @@ function NoteDisplay({
                 <NoteCard
                   key={note.id}
                   id={note.id}
+                  owned={note.uid === user?.uid}
                   title={note.title}
                   favorite={
                     (userData?.favoriteNotes ?? []).includes(note.id) || false
