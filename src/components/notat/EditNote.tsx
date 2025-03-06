@@ -4,15 +4,17 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import { Textarea } from '@/components/ui/Textarea';
-import { type Note, getNote, setNote } from '@/lib/firebase/database/note';
+import { type Note, deleteNote, getNote, setNote } from '@/lib/firebase/database/note';
 import { useEffect, useState } from 'react';
 import { SelectSubject } from './SelectSubject';
+import { useRouter } from 'next/navigation';
 
 type EditNoteProps = {
   id: string;
 };
 
 function EditNote({ id }: EditNoteProps) {
+  const router = useRouter();
   const [dbNote, setDbNote] = useState<Note | null>(null);
 
   // Fetch note from db
@@ -111,21 +113,32 @@ function EditNote({ id }: EditNoteProps) {
             Sist endret: {timestamp ? timestamp.toLocaleString() : '-'}
           </span>
         </div>
-        <Button
-          onClick={() => {
-            timestamp &&
-              dbNote &&
-              setNote({
-                id: id,
-                title: title,
-                content: content,
-                subjectCode: subjectCode,
-                timestamp: timestamp,
-              });
-          }}
-        >
-          Lagre notat
-        </Button>
+        <div className='flex flex-col gap-3'>
+          <Button
+            variant='destructive'
+            onClick={async () => {
+              await deleteNote({ id: id });
+              router.back();
+            }}
+          >
+            Slett notat
+          </Button>
+          <Button
+            onClick={() => {
+              timestamp &&
+                dbNote &&
+                setNote({
+                  id: id,
+                  title: title,
+                  content: content,
+                  subjectCode: subjectCode,
+                  timestamp: timestamp,
+                });
+            }}
+          >
+            Lagre notat
+          </Button>
+        </div>
       </div>
     </div>
   );
