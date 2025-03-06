@@ -60,8 +60,6 @@ function NoteDisplay({
           return n1.favorites - n2.favorites;
         case SortCondition.FavoritesDesc:
           return n2.favorites - n1.favorites;
-        case SortCondition.RatingAsc:
-        case SortCondition.RatingDesc:
         default:
           return 0;
       }
@@ -89,6 +87,7 @@ function NoteDisplay({
                 <NoteCard
                   key={note.id}
                   id={note.id}
+                  owned={note.uid === user?.uid}
                   title={note.title}
                   favorite={userData?.favoriteNotes.includes(note.id) || false}
                   favorites={note.favorites}

@@ -17,6 +17,7 @@ import type { User } from './user';
 type Note = {
   title: string;
   content: string;
+  uid: string;
   subjectCode: string;
   favorites: number;
   timestamp: Date;
@@ -25,6 +26,7 @@ type Note = {
 type dbNote = {
   title: string;
   content: string;
+  uid: string;
   subjectCode: string;
   favorites: number;
   timestamp: Timestamp;
@@ -36,13 +38,14 @@ async function getNote({ id }: { id: string }) {
   return {
     title: data.title,
     content: data.content,
+    uid: data.uid,
     subjectCode: data.subjectCode,
     favorites: data.favorites,
     timestamp: data.timestamp.toDate(),
   } as Note;
 }
 
-type SetNoteProps = Omit<Note, 'favorites'> & {
+type SetNoteProps = Omit<Note, 'favorites' | 'uid'> & {
   id: string;
 };
 
@@ -60,6 +63,7 @@ async function setNote({
   batch.set(noteRef, {
     title: title,
     content: content,
+    uid: prevNoteData.uid,
     subjectCode: subjectCode,
     favorites: prevNoteData.favorites,
     timestamp: Timestamp.fromDate(timestamp),
@@ -92,12 +96,14 @@ async function setNote({
 
 type createNoteProps = {
   subjectCode: string;
+  uid: string;
 };
 
-async function createNote({ subjectCode }: createNoteProps) {
+async function createNote({ uid, subjectCode }: createNoteProps) {
   const docRef = await addDoc(collection(db, 'notes'), {
     title: '',
     content: '',
+    uid: uid,
     subjectCode: subjectCode,
     favorites: 0,
     timestamp: Timestamp.fromDate(new Date()),

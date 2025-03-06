@@ -5,6 +5,7 @@ import { SortCondition, SortNotesBy } from '@/components/notater/SortNotesBy';
 import { Button } from '@/components/ui/Button';
 import { SearchBar } from '@/components/ui/SearchBar';
 import { createNote } from '@/lib/firebase/database/note';
+import { useUser } from '@/lib/providers/UserContext';
 import { useRouter } from 'next/navigation';
 import {
   parseAsInteger,
@@ -18,6 +19,7 @@ type NoteOverviewProps = {
 };
 
 function NoteOverview({ subjectCode }: NoteOverviewProps) {
+  const user = useUser();
   const router = useRouter();
 
   const [searchTerm, setSearchTerm] = useQueryState(
@@ -52,9 +54,10 @@ function NoteOverview({ subjectCode }: NoteOverviewProps) {
         </div>
         <Button
           onClick={async () => {
-            router.push(
-              `/notat/${await createNote({ subjectCode: subjectCode })}`,
-            );
+            user &&
+              router.push(
+                `/notat/${await createNote({ uid: user.uid, subjectCode: subjectCode })}`,
+              );
           }}
         >
           Opprett notat
