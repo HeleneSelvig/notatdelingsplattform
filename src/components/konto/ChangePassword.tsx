@@ -37,36 +37,6 @@ function ChangePassword() {
   }
 
 
-  /*async function handleDeleteAccount() {
-    const auth = getAuth();
-    const db = getFirestore();
-    const user = auth.currentUser;
-
-    if (!user) {
-      alert('Ingen bruker er logget inn.');
-      return;
-    }
-
-    const confirmDelete = confirm('Er du sikker på at du vil slette kontoen din? Dette kan ikke angres.');
-    if (!confirmDelete) return;
-
-    try {
-      // Slett brukerdata fra Firestore
-      const userRef = doc(db, 'users', user.uid);
-      await deleteDoc(userRef);
-
-      // Slett bruker fra Firebase Authentication
-      await deleteUser(user);
-
-      alert('Kontoen din er slettet.');
-    } catch (error) {
-      console.error('Feil ved sletting av konto:', error);
-      alert('Kunne ikke slette konto. Logg inn igjen og prøv på nytt.');
-    }
-  }
-  */
-
-
   return (
     <div>
       <form onSubmit={handleChangePassword} className="grid grid-cols-2 items-center gap-2 text-right">
