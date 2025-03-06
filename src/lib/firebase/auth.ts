@@ -4,7 +4,7 @@ import {
   signInWithEmailAndPassword,
 } from 'firebase/auth';
 import { getAuth } from 'firebase/auth';
-import { getFirestore, doc, setDoc } from 'firebase/firestore';
+import { doc, getFirestore, setDoc } from 'firebase/firestore';
 import { app } from '.';
 
 // Initialize Firebase Authentication and get a reference to the service
@@ -36,7 +36,7 @@ export const signupEmailPassword = async (email: string, password: string) => {
     // Adding user to Firestore Database
     const userDocRef = doc(db, 'users', user.uid);
     await setDoc(userDocRef, {
-      favoriteNotes: []
+      favoriteNotes: [],
     });
 
     console.log(userCredentials.user);

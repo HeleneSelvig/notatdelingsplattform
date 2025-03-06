@@ -53,8 +53,10 @@ function NoteDisplay({
     });
 
     //Filter on favorites
-    if(showFavorites && userData){
-      noteList = noteList.filter((note) => userData.favoriteNotes.includes(note.id));
+    if (showFavorites && userData) {
+      noteList = noteList.filter((note) =>
+        userData.favoriteNotes.includes(note.id),
+      );
     }
     // Sort list by selected condition
     noteList = noteList.sort((n1, n2) => {
@@ -95,7 +97,9 @@ function NoteDisplay({
                   key={note.id}
                   id={note.id}
                   title={note.title}
-                  favorite={(userData?.favoriteNotes ?? []).includes(note.id) || false}
+                  favorite={
+                    (userData?.favoriteNotes ?? []).includes(note.id) || false
+                  }
                   favorites={note.favorites}
                   rating={0}
                 />
