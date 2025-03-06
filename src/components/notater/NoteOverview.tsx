@@ -1,5 +1,6 @@
 'use client';
 
+import { Switch } from '@/components/ui/Switch';
 import { NoteDisplay } from '@/components/notater/NoteDisplay';
 import { SortCondition, SortNotesBy } from '@/components/notater/SortNotesBy';
 import { Button } from '@/components/ui/Button';
@@ -7,11 +8,13 @@ import { SearchBar } from '@/components/ui/SearchBar';
 import { createNote } from '@/lib/firebase/database/note';
 import { useRouter } from 'next/navigation';
 import {
+  parseAsBoolean,
   parseAsInteger,
   parseAsString,
   parseAsStringEnum,
   useQueryState,
 } from 'nuqs';
+import { Label } from '@radix-ui/react-label';
 
 type NoteOverviewProps = {
   subjectCode: string;
@@ -30,12 +33,16 @@ function NoteOverview({ subjectCode }: NoteOverviewProps) {
       SortCondition.None,
     ),
   );
+  const [showFavorites, setShowFavorites] = useQueryState(
+    "showFavorites",
+    parseAsBoolean.withDefault(false),
+  );
   const [page, setPage] = useQueryState('side', parseAsInteger.withDefault(1));
 
   return (
     <div className='mx-auto mt-5 w-3/4'>
-      <div className='flex justify-between'>
-        <div className='flex w-3/4 gap-3'>
+      <div className='flex justify-between items-center'>
+        <div className='flex w-4/6 gap-3'>
           <SearchBar
             placeholder='Søk etter notater ...'
             value={searchTerm}
@@ -49,6 +56,15 @@ function NoteOverview({ subjectCode }: NoteOverviewProps) {
               setSortBy(value);
             }}
           />
+        </div>
+        <div>
+          <Switch
+          id="showFavorites"
+          checked={showFavorites}
+          onCheckedChange={setShowFavorites}/>
+          <Label htmlFor="showFavorites">
+            Vis favoritter
+          </Label>
         </div>
         <Button
           onClick={async () => {
@@ -65,6 +81,7 @@ function NoteOverview({ subjectCode }: NoteOverviewProps) {
         searchTerm={searchTerm}
         sortBy={sortBy}
         page={page}
+        showFavorites ={showFavorites}
         setPage={setPage}
       />
     </div>

@@ -20,6 +20,7 @@ function NoteCard({ id, title, favorite, favorites, rating }: notatCardProps) {
   const user = useUser();
 
   const [isFavorite, setIsFavorite] = useState(favorite);
+
   const [amountFavorites, setAmountFavorites] = useState(favorites);
 
   return (
