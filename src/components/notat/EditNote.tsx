@@ -4,10 +4,15 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import { Textarea } from '@/components/ui/Textarea';
-import { type Note, deleteNote, getNote, setNote } from '@/lib/firebase/database/note';
+import {
+  type Note,
+  deleteNote,
+  getNote,
+  setNote,
+} from '@/lib/firebase/database/note';
+import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { SelectSubject } from './SelectSubject';
-import { useRouter } from 'next/navigation';
 
 type EditNoteProps = {
   id: string;

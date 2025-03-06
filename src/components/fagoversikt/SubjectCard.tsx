@@ -27,14 +27,14 @@ function SubjectCard({
         variant='none'
         className='block h-full w-full whitespace-normal'
       >
-      <div className='flex flex-col gap-1'>
-        <h2>{code}</h2>
-        <h3>{title}</h3>
-        <div className='mt-1 flex items-center gap-1'>
-          <StickyNoteIcon />
-          <span>{notes}</span>
+        <div className='flex flex-col gap-1'>
+          <h2>{code}</h2>
+          <h3>{title}</h3>
+          <div className='mt-1 flex items-center gap-1'>
+            <StickyNoteIcon />
+            <span>{notes}</span>
+          </div>
         </div>
-      </div>
       </Link>
       <div className='flex min-w-8 flex-col items-center'>
         <Button variant='ghost' size='sm-icon'>

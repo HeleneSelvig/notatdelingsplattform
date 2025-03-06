@@ -4,6 +4,7 @@ import {
   Timestamp,
   addDoc,
   collection,
+  deleteDoc,
   doc,
   getDoc,
   getDocs,
@@ -11,7 +12,6 @@ import {
   updateDoc,
   where,
   writeBatch,
-  deleteDoc
 } from 'firebase/firestore';
 import type { User } from './user';
 
@@ -116,7 +116,7 @@ async function createNote({ subjectCode }: createNoteProps) {
 
 type deleteNoteProps = {
   id: string;
-}
+};
 
 async function deleteNote({ id }: deleteNoteProps) {
   const noteRef = doc(db, 'notes', id);
@@ -124,10 +124,13 @@ async function deleteNote({ id }: deleteNoteProps) {
   const batch = writeBatch(db);
 
   const subject = await getDocs(
-    query(collection(db, 'subjects'), where('code', '==', noteData.subjectCode)),
+    query(
+      collection(db, 'subjects'),
+      where('code', '==', noteData.subjectCode),
+    ),
   );
   const subjectData = subject.docs[0].data() as Subject;
-  batch.update(subject.docs[0].ref, { notes: subjectData.notes - 1 })
+  batch.update(subject.docs[0].ref, { notes: subjectData.notes - 1 });
   batch.delete(doc(db, 'notes', id));
 
   await batch.commit();
@@ -158,4 +161,12 @@ async function favoriteNote({ id, uid }: favoriteNoteProps) {
   await updateDoc(userRef, { favoriteNotes: favoriteNotes });
 }
 
-export { type Note, type dbNote, getNote, setNote, createNote, deleteNote, favoriteNote };
+export {
+  type Note,
+  type dbNote,
+  getNote,
+  setNote,
+  createNote,
+  deleteNote,
+  favoriteNote,
+};

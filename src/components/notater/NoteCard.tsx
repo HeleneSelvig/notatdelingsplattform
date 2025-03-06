@@ -41,18 +41,16 @@ function NoteCard({ id, title, favorite, favorites, rating }: notatCardProps) {
         <Button
           variant='ghost'
           size='sm-icon'
-          onClick={async () =>
-            {
-              if (user) {
-                setAmountFavorites(amountFavorites + (isFavorite ? -1 : 1));
-                setIsFavorite(!isFavorite);
-                await favoriteNote({
-                  id: id,
-                  uid: user.uid,
-                });
-              }
+          onClick={async () => {
+            if (user) {
+              setAmountFavorites(amountFavorites + (isFavorite ? -1 : 1));
+              setIsFavorite(!isFavorite);
+              await favoriteNote({
+                id: id,
+                uid: user.uid,
+              });
             }
-          }
+          }}
         >
           <StarIcon fill={isFavorite ? 'yellow' : 'none'} />
         </Button>
