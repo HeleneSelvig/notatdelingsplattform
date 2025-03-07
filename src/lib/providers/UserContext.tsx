@@ -1,19 +1,18 @@
 'use client';
 
-import { auth, onAuthStateChanged } from '@/lib/firebase/auth';
 import { createContext, useContext, useEffect, useState } from 'react';
+import { onAuthStateChanged, auth } from '@/lib/firebase/auth';
+import type { ReactNode } from 'react';
+import type { User } from 'firebase/auth';
 
 const UserContext = createContext<User | null>(null);
-
-import type { User } from 'firebase/auth';
-import type { ReactNode } from 'react';
 
 export const UserProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      return setUser(currentUser);
+      setUser(currentUser);
     });
 
     // Cleanup subscription on unmount

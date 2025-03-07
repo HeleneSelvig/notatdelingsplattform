@@ -2,10 +2,11 @@ import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
   signInWithEmailAndPassword,
-} from 'firebase/auth';
-import { getAuth } from 'firebase/auth';
-import { doc, getFirestore, setDoc } from 'firebase/firestore';
-import { app } from '.';
+  signOut,
+} from "firebase/auth";
+import { getAuth } from "firebase/auth";
+import { doc, getFirestore, setDoc } from "firebase/firestore";
+import { app } from ".";
 
 // Initialize Firebase Authentication and get a reference to the service
 const auth = getAuth(app);
@@ -16,11 +17,10 @@ export const loginEmailPassword = async (email: string, password: string) => {
     const userCredentials = await signInWithEmailAndPassword(
       auth,
       email,
-      password,
+      password
     );
-    console.log(userCredentials.user);
   } catch (error) {
-    console.error('Login failed:', error);
+    console.error("Login failed:", error);
   }
 };
 
@@ -29,19 +29,25 @@ export const signupEmailPassword = async (email: string, password: string) => {
     const userCredentials = await createUserWithEmailAndPassword(
       auth,
       email,
-      password,
+      password
     );
-    const user = userCredentials.user;
+    console.log(userCredentials.user);
 
     // Adding user to Firestore Database
-    const userDocRef = doc(db, 'users', user.uid);
+    const userDocRef = doc(db, "users", userCredentials.user.uid);
     await setDoc(userDocRef, {
       favoriteNotes: [],
     });
-
-    console.log(userCredentials.user);
   } catch (error) {
-    console.error('Login failed:', error);
+    console.error("Logout failed:", error);
+  }
+};
+
+export const logout = async () => {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    console.error("Logout failed:", error);
   }
 };
 
@@ -56,7 +62,6 @@ onAuthStateChanged(auth, (user) => {
     const uid = user.uid;
   } else {
     // User is signed out
-    console.log('User is signed out');
   }
 });
 

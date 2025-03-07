@@ -1,21 +1,22 @@
+'use client';
+
 import { ChangePassword } from '@/components/konto/ChangePassword';
 import { DeleteUser } from '@/components/konto/DeleteUser';
 import { Card } from '@/components/ui/Card';
 import { Separator } from '@/components/ui/Separator';
+import { useUser } from '@/lib/providers/UserContext';
 
 export default function AccountPage() {
+  const user = useUser();
+
   return (
     <div className='mx-auto flex max-w-prose flex-col gap-3'>
       <h1 className='mb-8 text-center'>Din konto</h1>
       <h2>Kontoinformasjon:</h2>
 
       <div className='mt-2 grid grid-cols-2 justify-center gap-2 text-lg'>
-        <span className='text-right'>Brukernavn:</span>
-        <span>
-          {'[Brukernavn]' /* Skal byttes ut med de faktiske greiene*/}
-        </span>
         <span className='text-right'>Email:</span>
-        <span>{'[Email]'}</span>
+        <span>{user ? user.email : '[Email]'}</span>
       </div>
 
       <Separator className='my-8' />
