@@ -8,11 +8,7 @@ function Header() {
           Notatbanken
         </Link>
         <nav className='mr-5 flex flex-[0_0_30%]'>
-          <Link
-              href='/'
-            variant='nav'
-            className='pr-2 pl-2 hover:bg-accent'
-          >
+          <Link href='/' variant='nav' className='pr-2 pl-2 hover:bg-accent'>
             Fagoversikt
           </Link>
           <Link

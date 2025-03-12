@@ -6,13 +6,16 @@ import { PaginationCarousel } from '@/components/ui/PaginationCarousel';
 import { type Notes, getNotes } from '@/lib/firebase/database/notes';
 import { type User, getUserData } from '@/lib/firebase/database/user';
 import { useUser } from '@/lib/providers/UserContext';
+import { Tag } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { NoteDisplaySkeleton } from './NoteDisplaySkeleton';
+import { TagCondition } from './SortNotesTag';
 
 type NoteDisplayProps = {
   subjectCode: string;
   searchTerm: string;
   sortBy: string;
+  sortTag: string;
   page: number;
   showFavorites: boolean;
   setPage: (page: number) => void;
@@ -22,6 +25,7 @@ function NoteDisplay({
   subjectCode,
   searchTerm,
   sortBy,
+  sortTag,
   page,
   showFavorites,
   setPage,
@@ -58,6 +62,25 @@ function NoteDisplay({
         userData.favoriteNotes.includes(note.id),
       );
     }
+    //Filter on Tags
+    noteList = noteList.filter((note) => {
+      switch (sortTag) {
+        case TagCondition.Eksamensnotat:
+          return note.tag === TagCondition.Eksamensnotat;
+        case TagCondition.Forelesning:
+          return note.tag === TagCondition.Forelesning;
+        case TagCondition.Oppgave:
+          return note.tag === TagCondition.Oppgave;
+        case TagCondition.Lab:
+          return note.tag === TagCondition.Lab;
+        case TagCondition.Prosjekt:
+          return note.tag === TagCondition.Prosjekt;
+        case TagCondition.Øving:
+          return note.tag === TagCondition.Øving;
+        default:
+          return true;
+      }
+    });
     // Sort list by selected condition
     noteList = noteList.sort((n1, n2) => {
       switch (sortBy) {

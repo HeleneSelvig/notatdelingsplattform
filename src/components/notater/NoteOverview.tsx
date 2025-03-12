@@ -2,6 +2,7 @@
 
 import { NoteDisplay } from '@/components/notater/NoteDisplay';
 import { SortCondition, SortNotesBy } from '@/components/notater/SortNotesBy';
+import { SortNotesTag, TagCondition } from '@/components/notater/SortNotesTag';
 import { Button } from '@/components/ui/Button';
 import { Label } from '@/components/ui/Label';
 import { SearchBar } from '@/components/ui/SearchBar';
@@ -35,6 +36,12 @@ function NoteOverview({ subjectCode }: NoteOverviewProps) {
       SortCondition.None,
     ),
   );
+  const [sortTag, setSortTag] = useQueryState(
+    'tag',
+    parseAsStringEnum<TagCondition>(Object.values(TagCondition)).withDefault(
+      TagCondition.None,
+    ),
+  );
   const [showFavorites, setShowFavorites] = useQueryState(
     'showFavorites',
     parseAsBoolean.withDefault(false),
@@ -56,6 +63,12 @@ function NoteOverview({ subjectCode }: NoteOverviewProps) {
             value={sortBy}
             onValueChange={(value: SortCondition) => {
               setSortBy(value);
+            }}
+          />
+          <SortNotesTag
+            value={sortTag}
+            onValueChange={(value: TagCondition) => {
+              setSortTag(value);
             }}
           />
         </div>
@@ -82,6 +95,7 @@ function NoteOverview({ subjectCode }: NoteOverviewProps) {
         subjectCode={subjectCode}
         searchTerm={searchTerm}
         sortBy={sortBy}
+        sortTag={sortTag}
         page={page}
         showFavorites={showFavorites}
         setPage={setPage}
