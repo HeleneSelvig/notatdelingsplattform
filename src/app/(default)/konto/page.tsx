@@ -8,6 +8,7 @@ import { useUser } from '@/lib/providers/UserContext';
 
 export default function AccountPage() {
   const user = useUser();
+  if (!user) return redirect({ href: '/login' });
 
   return (
     <div className='mx-auto flex max-w-prose flex-col gap-3'>
