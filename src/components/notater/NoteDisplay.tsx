@@ -65,10 +65,10 @@ function NoteDisplay({
           return n1.subjectCode.localeCompare(n2.subjectCode);
         case SortCondition.AlphabeticalDesc:
           return n2.subjectCode.localeCompare(n1.subjectCode);
-        case SortCondition.FavoritesAsc:
-          return n1.favorites - n2.favorites;
-        case SortCondition.FavoritesDesc:
-          return n2.favorites - n1.favorites;
+        case SortCondition.RatingAsc:
+          return n1.rating - n2.rating;
+        case SortCondition.RatingDesc:
+          return n2.rating - n1.rating;
         default:
           return 0;
       }

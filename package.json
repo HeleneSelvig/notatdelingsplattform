@@ -22,6 +22,7 @@
     "next": "15.1.6",
     "notatdelingsplattform": "file:",
     "nuqs": "^2.3.2",
+    "pandas": "^0.0.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tailwindcss-animate": "^1.0.7"
