@@ -9,7 +9,7 @@ function Header() {
         </Link>
         <nav className='mr-5 flex flex-[0_0_30%]'>
           <Link
-            href='/fagoversikt'
+              href='/'
             variant='nav'
             className='pr-2 pl-2 hover:bg-accent'
           >
