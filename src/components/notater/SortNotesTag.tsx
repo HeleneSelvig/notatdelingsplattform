@@ -10,7 +10,7 @@ import type { ComponentPropsWithoutRef } from 'react';
 
 enum TagCondition {
   None = 'ingen',
-  Eksamensnotat = 'Eksamennotat',
+  Eksamensnotat = 'Eksamensnotat',
   Øving = 'Øving',
   Forelesning = 'Forelesning',
   Oppgave = 'Oppgave',
