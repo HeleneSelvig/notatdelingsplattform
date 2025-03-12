@@ -4,8 +4,9 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import { Textarea } from '@/components/ui/Textarea';
-import { type Note, getNote, setNote } from '@/lib/firebase/database/note';
+import { type Note, type ratingNotePorops, getNote, setNote, newNoterating } from '@/lib/firebase/database/note';
 import { useEffect, useState } from 'react';
+import { useUser } from '@/lib/providers/UserContext';
 import { SelectSubject } from './SelectSubject';
 import { StarIcon } from 'lucide-react';
 
@@ -22,6 +23,13 @@ function EditNote({ id }: EditNoteProps) {
       setDbNote(await getNote({ id }));
     })();
   }, [id]);
+
+  //Fetch user id for rating
+  const user = useUser();
+  
+  //let uid = user.uid;
+  let uid = "Peter";
+
 
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
@@ -138,9 +146,9 @@ function EditNote({ id }: EditNoteProps) {
             ))}
           </div>
           <Button
-          onClick={() => {
-            //TODO: Sende ny vurdering til db for oppdatering
-            setIsRatingSaved("Vurdering er lagret!")
+          onClick={() => {            
+            newNoterating({ id, uid, newRating: userRating });
+            setIsRatingSaved("Vurdering er lagret!");
           }}
         >
             Lagre vurdering
