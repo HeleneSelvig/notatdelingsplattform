@@ -62,7 +62,7 @@ function NoteCard({
             }
           }
         >
-          <HearthIcon fill={isFavorite ? 'red' : 'none'} />
+          <HeartIcon fill={isFavorite ? 'red' : 'none'} />
         </Button>
         <span>{amountFavorites}</span>
         </div>
