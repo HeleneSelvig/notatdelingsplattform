@@ -2,7 +2,7 @@ import { db } from '@/lib/firebase/database';
 import type { Note, dbNote } from '@/lib/firebase/database/note';
 import { collection, getDocs, query, where } from 'firebase/firestore';
 
-type Notes = (Note & {
+type Notes = (Omit<Note, 'ratings'> & {
   id: string;
 })[];
 
