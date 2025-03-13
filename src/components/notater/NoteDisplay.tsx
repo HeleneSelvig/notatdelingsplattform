@@ -14,6 +14,7 @@ type NoteDisplayProps = {
   searchTerm: string;
   sortBy: string;
   page: number;
+  showFavorites: boolean;
   setPage: (page: number) => void;
 };
 
@@ -22,6 +23,7 @@ function NoteDisplay({
   searchTerm,
   sortBy,
   page,
+  showFavorites,
   setPage,
 }: NoteDisplayProps) {
   const user = useUser();
@@ -49,6 +51,13 @@ function NoteDisplay({
     noteList = noteList.filter((note) => {
       return note.title.toLowerCase().includes(searchTerm.toLowerCase());
     });
+
+    //Filter on favorites
+    if (showFavorites && userData) {
+      noteList = noteList.filter((note) =>
+        userData.favoriteNotes.includes(note.id),
+      );
+    }
     // Sort list by selected condition
     noteList = noteList.sort((n1, n2) => {
       switch (sortBy) {
@@ -60,8 +69,6 @@ function NoteDisplay({
           return n1.favorites - n2.favorites;
         case SortCondition.FavoritesDesc:
           return n2.favorites - n1.favorites;
-        case SortCondition.RatingAsc:
-        case SortCondition.RatingDesc:
         default:
           return 0;
       }
@@ -89,8 +96,11 @@ function NoteDisplay({
                 <NoteCard
                   key={note.id}
                   id={note.id}
+                  owned={note.uid === user?.uid}
                   title={note.title}
-                  favorite={userData?.favoriteNotes.includes(note.id) || false}
+                  favorite={
+                    (userData?.favoriteNotes ?? []).includes(note.id) || false
+                  }
                   favorites={note.favorites}
                   rating={note.rating}
                 />

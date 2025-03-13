@@ -5,6 +5,7 @@ import {
   Timestamp,
   addDoc,
   collection,
+  deleteDoc,
   doc,
   getDoc,
   getDocs,
@@ -18,6 +19,7 @@ import type { User } from './user';
 type Note = {
   title: string;
   content: string;
+  uid: string;
   subjectCode: string;
   favorites: number;
   timestamp: Date;
@@ -28,6 +30,7 @@ type Note = {
 type dbNote = {
   title: string;
   content: string;
+  uid: string;
   subjectCode: string;
   favorites: number;
   timestamp: Timestamp;
@@ -41,6 +44,7 @@ async function getNote({ id }: { id: string }) {
   return {
     title: data.title,
     content: data.content,
+    uid: data.uid,
     subjectCode: data.subjectCode,
     favorites: data.favorites,
     timestamp: data.timestamp.toDate(),
@@ -49,7 +53,7 @@ async function getNote({ id }: { id: string }) {
   } as Note;
 }
 
-type SetNoteProps = Omit<Note, 'favorites' | 'rating' | 'ratings'> & {
+type SetNoteProps = Omit<Note, 'favorites' | 'rating' | 'ratings' | 'uid'> & {
   id: string;
 };
 
@@ -67,6 +71,7 @@ async function setNote({
   batch.set(noteRef, {
     title: title,
     content: content,
+    uid: prevNoteData.uid,
     subjectCode: subjectCode,
     favorites: prevNoteData.favorites,
     timestamp: Timestamp.fromDate(timestamp),
@@ -101,12 +106,14 @@ async function setNote({
 
 type createNoteProps = {
   subjectCode: string;
+  uid: string;
 };
 
-async function createNote({ subjectCode }: createNoteProps) {
+async function createNote({ uid, subjectCode }: createNoteProps) {
   const docRef = await addDoc(collection(db, 'notes'), {
     title: '',
     content: '',
+    uid: uid,
     subjectCode: subjectCode,
     favorites: 0,
     timestamp: Timestamp.fromDate(new Date()),
@@ -197,6 +204,28 @@ async function getUserRating({ id, uid }: getUserRatingProps) {
   return userRating;
 }
 
+type deleteNoteProps = {
+  id: string;
+};
+
+async function deleteNote({ id }: deleteNoteProps) {
+  const noteRef = doc(db, 'notes', id);
+  const noteData = (await getDoc(noteRef)).data() as dbNote;
+  const batch = writeBatch(db);
+
+  const subject = await getDocs(
+    query(
+      collection(db, 'subjects'),
+      where('code', '==', noteData.subjectCode),
+    ),
+  );
+  const subjectData = subject.docs[0].data() as Subject;
+  batch.update(subject.docs[0].ref, { notes: subjectData.notes - 1 });
+  batch.delete(doc(db, 'notes', id));
+
+  await batch.commit();
+}
+
 type favoriteNoteProps = {
   id: string;
   uid: string;
@@ -235,5 +264,6 @@ export {
   createNote,
   favoriteNote,
   newNoterating,
+  deleteNote,
   getUserRating,
 };

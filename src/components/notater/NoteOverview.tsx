@@ -3,10 +3,14 @@
 import { NoteDisplay } from '@/components/notater/NoteDisplay';
 import { SortCondition, SortNotesBy } from '@/components/notater/SortNotesBy';
 import { Button } from '@/components/ui/Button';
+import { Label } from '@/components/ui/Label';
 import { SearchBar } from '@/components/ui/SearchBar';
+import { Switch } from '@/components/ui/Switch';
 import { createNote } from '@/lib/firebase/database/note';
+import { useUser } from '@/lib/providers/UserContext';
 import { useRouter } from 'next/navigation';
 import {
+  parseAsBoolean,
   parseAsInteger,
   parseAsString,
   parseAsStringEnum,
@@ -18,6 +22,7 @@ type NoteOverviewProps = {
 };
 
 function NoteOverview({ subjectCode }: NoteOverviewProps) {
+  const user = useUser();
   const router = useRouter();
 
   const [searchTerm, setSearchTerm] = useQueryState(
@@ -30,12 +35,16 @@ function NoteOverview({ subjectCode }: NoteOverviewProps) {
       SortCondition.None,
     ),
   );
+  const [showFavorites, setShowFavorites] = useQueryState(
+    'showFavorites',
+    parseAsBoolean.withDefault(false),
+  );
   const [page, setPage] = useQueryState('side', parseAsInteger.withDefault(1));
 
   return (
     <div className='mx-auto mt-5 w-3/4'>
-      <div className='flex justify-between'>
-        <div className='flex w-3/4 gap-3'>
+      <div className='flex items-center justify-between'>
+        <div className='flex w-4/6 gap-3'>
           <SearchBar
             placeholder='Søk etter notater ...'
             value={searchTerm}
@@ -50,11 +59,20 @@ function NoteOverview({ subjectCode }: NoteOverviewProps) {
             }}
           />
         </div>
+        <div>
+          <Switch
+            id='showFavorites'
+            checked={showFavorites}
+            onCheckedChange={setShowFavorites}
+          />
+          <Label htmlFor='showFavorites'>Vis favoritter</Label>
+        </div>
         <Button
           onClick={async () => {
-            router.push(
-              `/notat/${await createNote({ subjectCode: subjectCode })}`,
-            );
+            user &&
+              router.push(
+                `/notat/${await createNote({ uid: user.uid, subjectCode: subjectCode })}`,
+              );
           }}
         >
           Opprett notat
@@ -65,6 +83,7 @@ function NoteOverview({ subjectCode }: NoteOverviewProps) {
         searchTerm={searchTerm}
         sortBy={sortBy}
         page={page}
+        showFavorites={showFavorites}
         setPage={setPage}
       />
     </div>

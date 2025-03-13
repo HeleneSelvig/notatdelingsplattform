@@ -9,8 +9,10 @@ import {
   getNote,
   getUserRating,
   newNoterating,
+  deleteNote,
   setNote,
 } from '@/lib/firebase/database/note';
+import { useRouter } from 'next/navigation';
 import { useUser } from '@/lib/providers/UserContext';
 import { StarIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -21,6 +23,7 @@ type EditNoteProps = {
 };
 
 function EditNote({ id }: EditNoteProps) {
+  const router = useRouter();
   const [dbNote, setDbNote] = useState<Note | null>(null);
 
   // Fetch note from db
@@ -160,21 +163,32 @@ function EditNote({ id }: EditNoteProps) {
           </Button>
           <span className='mt-2 text-green-500'>{isRatingSaved}</span>
         </div>
-        <Button
-          onClick={() => {
-            timestamp &&
-              dbNote &&
-              setNote({
-                id: id,
-                title: title,
-                content: content,
-                subjectCode: subjectCode,
-                timestamp: timestamp,
-              });
-          }}
-        >
-          Lagre notat
-        </Button>
+        <div className='flex flex-col gap-3'>
+          <Button
+            variant='destructive'
+            onClick={async () => {
+              await deleteNote({ id: id });
+              router.back();
+            }}
+          >
+            Slett notat
+          </Button>
+          <Button
+            onClick={() => {
+              timestamp &&
+                dbNote &&
+                setNote({
+                  id: id,
+                  title: title,
+                  content: content,
+                  subjectCode: subjectCode,
+                  timestamp: timestamp,
+                });
+            }}
+          >
+            Lagre notat
+          </Button>
+        </div>
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-import { EditNote } from '@/components/notat/EditNote';
+import { DisplayNote } from '@/components/notat/DisplayNote';
 
 type NotePageProps = {
   params: Promise<{ id: string }>;
@@ -6,5 +6,5 @@ type NotePageProps = {
 
 export default async function NotePage({ params }: NotePageProps) {
   const { id } = await params;
-  return <EditNote id={id} />;
+  return <DisplayNote id={id} />;
 }
