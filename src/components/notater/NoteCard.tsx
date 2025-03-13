@@ -5,7 +5,7 @@ import { Card } from '@/components/ui/Card';
 import { Link } from '@/components/ui/Link';
 import { favoriteNote } from '@/lib/firebase/database/note';
 import { useUser } from '@/lib/providers/UserContext';
-import { StarIcon, HeartIcon } from 'lucide-react';
+import { HeartIcon, StarIcon } from 'lucide-react';
 import { useState } from 'react';
 
 type notatCardProps = {
@@ -19,9 +19,8 @@ type notatCardProps = {
 function NoteCard({ id, title, favorite, favorites, rating }: notatCardProps) {
   const user = useUser();
   const [isFavorite, setIsFavorite] = useState(favorite);
-  console.log("Rating er: ", rating)
+  console.log('Rating er: ', rating);
   const [amountFavorites, setAmountFavorites] = useState(favorites);
-
 
   return (
     <Card className='flex h-36 justify-between p-3 duration-300 hover:scale-[1.025]'>
@@ -34,7 +33,7 @@ function NoteCard({ id, title, favorite, favorites, rating }: notatCardProps) {
           <h2>{title}</h2>
           <h3>[Beskrivelse]</h3>
           <div className='mt-1 flex items-center gap-1'>
-            <span>Vurdering: {rating ? rating : "Ikke vurdert"}</span>
+            <span>Vurdering: {rating ? rating : 'Ikke vurdert'}</span>
           </div>
         </div>
       </Link>
@@ -42,18 +41,16 @@ function NoteCard({ id, title, favorite, favorites, rating }: notatCardProps) {
         <Button
           variant='ghost'
           size='sm-icon'
-          onClick={async () =>
-            {
-              if (user) {
-                setAmountFavorites(amountFavorites + (isFavorite ? -1 : 1));
-                setIsFavorite(!isFavorite);
-                await favoriteNote({
-                  id: id,
-                  uid: user.uid,
-                });
-              }
+          onClick={async () => {
+            if (user) {
+              setAmountFavorites(amountFavorites + (isFavorite ? -1 : 1));
+              setIsFavorite(!isFavorite);
+              await favoriteNote({
+                id: id,
+                uid: user.uid,
+              });
             }
-          }
+          }}
         >
           <HeartIcon fill={isFavorite ? 'red' : 'none'} />
         </Button>

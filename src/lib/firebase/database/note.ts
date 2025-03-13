@@ -1,5 +1,6 @@
 import { db } from '@/lib/firebase/database';
 import type { Subject } from '@/lib/firebase/database/subjects';
+import { useUser } from '@/lib/providers/UserContext';
 import {
   Timestamp,
   addDoc,
@@ -13,7 +14,6 @@ import {
   writeBatch,
 } from 'firebase/firestore';
 import type { User } from './user';
-import { useUser } from '@/lib/providers/UserContext';
 
 type Note = {
   title: string;
@@ -130,7 +130,7 @@ type setNewRatingProps = {
   newRating: number;
 };
 
-async function newNoterating({id, uid, newRating}: setNewRatingProps) {
+async function newNoterating({ id, uid, newRating }: setNewRatingProps) {
   //Fetch note from db
   const noteRef = doc(db, 'notes', id);
   const noteData = (await getDoc(noteRef)).data() as Note;
@@ -141,7 +141,7 @@ async function newNoterating({id, uid, newRating}: setNewRatingProps) {
   // Check if the user already has a rating registered on the note
   let ratingUpdated = false;
 
-  userRatings.forEach((rating, index) => { 
+  userRatings.forEach((rating, index) => {
     const tempRating = rating.substring(0, rating.length - 1);
     if (tempRating === uid) {
       userRatings[index] = uid + newRating.toString();
@@ -150,27 +150,27 @@ async function newNoterating({id, uid, newRating}: setNewRatingProps) {
   });
 
   //Create new rating if no rating was found
-  if (!ratingUpdated) { 
+  if (!ratingUpdated) {
     userRatings.push(uid + newRating.toString());
   }
 
   //Update db with new ratings
-  await updateDoc(noteRef, {ratings : userRatings});
+  await updateDoc(noteRef, { ratings: userRatings });
 
   //Updates avarage rating for note to nearest decimal
-  let totalRating = 0; 
-  userRatings.forEach(rating => {
-    const ratingValue = parseInt(rating.charAt(rating.length - 1), 10);
+  let totalRating = 0;
+  userRatings.forEach((rating) => {
+    const ratingValue = Number.parseInt(rating.charAt(rating.length - 1), 10);
     totalRating += ratingValue;
   });
-  let avarageRating : number;
+  let avarageRating: number;
   avarageRating = totalRating / userRatings.length;
   avarageRating = Math.round(avarageRating * 10) / 10;
 
   await updateDoc(noteRef, { rating: avarageRating });
 
   //Update timestamp for the change
-  const timestamp = Timestamp.fromDate(new Date()); 
+  const timestamp = Timestamp.fromDate(new Date());
   await updateDoc(noteRef, { timestamp: timestamp });
 }
 type getUserRatingProps = {
@@ -178,23 +178,23 @@ type getUserRatingProps = {
   uid: string;
 };
 
-async function getUserRating({id, uid}: getUserRatingProps) {
-  console.log("Started getUserRating function")
-  console.log("Id: " + id)
-  console.log("uid: " + uid)
-     //Iterate to find current rating, if it exists
-     const noteRef = doc(db, 'notes', id);
-     const noteData = (await getDoc(noteRef)).data() as Note;
-     const userRatings = noteData.ratings;
-     let userRating = 0;
-     console.log("Starting iteration")
-     userRatings.forEach((rating, index) => { 
-       const tempRating = rating.substring(0, rating.length - 1);
-       if (tempRating === uid) {
-         userRating = Number(rating.slice(-1));
-       }
-     });
-     return userRating;
+async function getUserRating({ id, uid }: getUserRatingProps) {
+  console.log('Started getUserRating function');
+  console.log('Id: ' + id);
+  console.log('uid: ' + uid);
+  //Iterate to find current rating, if it exists
+  const noteRef = doc(db, 'notes', id);
+  const noteData = (await getDoc(noteRef)).data() as Note;
+  const userRatings = noteData.ratings;
+  let userRating = 0;
+  console.log('Starting iteration');
+  userRatings.forEach((rating, index) => {
+    const tempRating = rating.substring(0, rating.length - 1);
+    if (tempRating === uid) {
+      userRating = Number(rating.slice(-1));
+    }
+  });
+  return userRating;
 }
 
 type favoriteNoteProps = {
@@ -220,9 +220,20 @@ async function favoriteNote({ id, uid }: favoriteNoteProps) {
   });
   //Update timestamp for last change
   const timestamp = new Date();
-  await updateDoc(noteRef, {timestamp: timestamp});
+  await updateDoc(noteRef, { timestamp: timestamp });
 
   await updateDoc(userRef, { favoriteNotes: favoriteNotes });
 }
 
-export { type Note, type dbNote, type getUserRatingProps, type setNewRatingProps, getNote, setNote, createNote, favoriteNote, newNoterating, getUserRating };
+export {
+  type Note,
+  type dbNote,
+  type getUserRatingProps,
+  type setNewRatingProps,
+  getNote,
+  setNote,
+  createNote,
+  favoriteNote,
+  newNoterating,
+  getUserRating,
+};

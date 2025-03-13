@@ -4,11 +4,17 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import { Textarea } from '@/components/ui/Textarea';
-import { type Note, getNote, setNote, newNoterating, getUserRating } from '@/lib/firebase/database/note';
-import { useEffect, useState } from 'react';
+import {
+  type Note,
+  getNote,
+  getUserRating,
+  newNoterating,
+  setNote,
+} from '@/lib/firebase/database/note';
 import { useUser } from '@/lib/providers/UserContext';
-import { SelectSubject } from './SelectSubject';
 import { StarIcon } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { SelectSubject } from './SelectSubject';
 
 type EditNoteProps = {
   id: string;
@@ -26,8 +32,7 @@ function EditNote({ id }: EditNoteProps) {
 
   //Fetch user id for rating
   const user = useUser();
-  const uid = user?.uid || "Gjest";
-
+  const uid = user?.uid || 'Gjest';
 
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
@@ -36,8 +41,7 @@ function EditNote({ id }: EditNoteProps) {
 
   const [rating, setRating] = useState<number | null>(null);
   const [userRating, setUserRating] = useState<number>(0);
-  const [isRatingSaved, setIsRatingSaved] = useState("");
-
+  const [isRatingSaved, setIsRatingSaved] = useState('');
 
   useEffect(() => {
     (async () => {
@@ -45,7 +49,6 @@ function EditNote({ id }: EditNoteProps) {
     })();
   }, [id, uid]);
 
-  
   // Set fields to the newest version of the note
   useEffect(() => {
     const localJsonNote = localStorage.getItem(`note-${id}`);
@@ -79,7 +82,7 @@ function EditNote({ id }: EditNoteProps) {
     // Doesn't update if there's no note in db
     if (!dbNote) {
       return;
-    };
+    }
     const timestamp = new Date();
     setTimestamp(timestamp);
     localStorage.setItem(
@@ -130,9 +133,7 @@ function EditNote({ id }: EditNoteProps) {
           <span>
             Sist endret: {timestamp ? timestamp.toLocaleString() : '-'}
           </span>
-          <span>
-            Vurdering: {rating ? rating: '-'}
-          </span>
+          <span>Vurdering: {rating ? rating : '-'}</span>
           <div className='flex flex-row'>
             {[1, 2, 3, 4, 5].map((star) => (
               <Button
@@ -150,16 +151,14 @@ function EditNote({ id }: EditNoteProps) {
             ))}
           </div>
           <Button
-          onClick={() => {            
-            newNoterating({ id, uid, newRating: userRating });
-            setIsRatingSaved("Vurdering er lagret!");
-          }}
-        >
+            onClick={() => {
+              newNoterating({ id, uid, newRating: userRating });
+              setIsRatingSaved('Vurdering er lagret!');
+            }}
+          >
             Lagre vurdering
           </Button>
-          <span className='text-green-500 mt-2'>
-          {isRatingSaved}
-        </span>
+          <span className='mt-2 text-green-500'>{isRatingSaved}</span>
         </div>
         <Button
           onClick={() => {
