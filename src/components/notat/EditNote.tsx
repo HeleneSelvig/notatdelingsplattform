@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import { Textarea } from '@/components/ui/Textarea';
-import { type Note, type ratingNotePorops, getNote, setNote, newNoterating } from '@/lib/firebase/database/note';
+import { type Note, getNote, setNote, newNoterating, getUserRating } from '@/lib/firebase/database/note';
 import { useEffect, useState } from 'react';
 import { useUser } from '@/lib/providers/UserContext';
 import { SelectSubject } from './SelectSubject';
@@ -26,9 +26,7 @@ function EditNote({ id }: EditNoteProps) {
 
   //Fetch user id for rating
   const user = useUser();
-  
-  //let uid = user.uid;
-  let uid = "Peter";
+  const uid = user?.uid || "Gjest";
 
 
   const [title, setTitle] = useState('');
@@ -37,10 +35,17 @@ function EditNote({ id }: EditNoteProps) {
   const [timestamp, setTimestamp] = useState<Date | null>(null);
 
   const [rating, setRating] = useState<number | null>(null);
-  const [userRating, setUserRating] = useState<number | null>(null);
+  const [userRating, setUserRating] = useState<number>(0);
   const [isRatingSaved, setIsRatingSaved] = useState("");
 
 
+  useEffect(() => {
+    (async () => {
+      setUserRating(await getUserRating({ id, uid }));
+    })();
+  }, [id, uid]);
+
+  
   // Set fields to the newest version of the note
   useEffect(() => {
     const localJsonNote = localStorage.getItem(`note-${id}`);
@@ -74,8 +79,7 @@ function EditNote({ id }: EditNoteProps) {
     // Doesn't update if there's no note in db
     if (!dbNote) {
       return;
-    }
-
+    };
     const timestamp = new Date();
     setTimestamp(timestamp);
     localStorage.setItem(

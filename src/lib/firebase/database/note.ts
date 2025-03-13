@@ -49,7 +49,7 @@ async function getNote({ id }: { id: string }) {
   } as Note;
 }
 
-type SetNoteProps = Omit<Note, 'favorites'> & {
+type SetNoteProps = Omit<Note, 'favorites' | 'rating' | 'ratings'> & {
   id: string;
 };
 
@@ -124,7 +124,13 @@ async function createNote({ subjectCode }: createNoteProps) {
   return docRef.id;
 }
 
-async function newNoterating({id, uid, newRating}) {
+type setNewRatingProps = {
+  id: string;
+  uid: string;
+  newRating: number;
+};
+
+async function newNoterating({id, uid, newRating}: setNewRatingProps) {
   //Fetch note from db
   const noteRef = doc(db, 'notes', id);
   const noteData = (await getDoc(noteRef)).data() as Note;
@@ -167,7 +173,29 @@ async function newNoterating({id, uid, newRating}) {
   const timestamp = Timestamp.fromDate(new Date()); 
   await updateDoc(noteRef, { timestamp: timestamp });
 }
+type getUserRatingProps = {
+  id: string;
+  uid: string;
+};
 
+async function getUserRating({id, uid}: getUserRatingProps) {
+  console.log("Started getUserRating function")
+  console.log("Id: " + id)
+  console.log("uid: " + uid)
+     //Iterate to find current rating, if it exists
+     const noteRef = doc(db, 'notes', id);
+     const noteData = (await getDoc(noteRef)).data() as Note;
+     const userRatings = noteData.ratings;
+     let userRating = 0;
+     console.log("Starting iteration")
+     userRatings.forEach((rating, index) => { 
+       const tempRating = rating.substring(0, rating.length - 1);
+       if (tempRating === uid) {
+         userRating = Number(rating.slice(-1));
+       }
+     });
+     return userRating;
+}
 
 type favoriteNoteProps = {
   id: string;
@@ -197,4 +225,4 @@ async function favoriteNote({ id, uid }: favoriteNoteProps) {
   await updateDoc(userRef, { favoriteNotes: favoriteNotes });
 }
 
-export { type Note, type dbNote, type ratingNoteProps, getNote, setNote, createNote, favoriteNote, newNoterating };
+export { type Note, type dbNote, type getUserRatingProps, type setNewRatingProps, getNote, setNote, createNote, favoriteNote, newNoterating, getUserRating };
