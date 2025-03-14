@@ -28,16 +28,16 @@
         /* farge og bakgrunnsfarge for sorter etter-knapp fagoversikt */
         --popover: 0 0% 100%; /* brukes til sorter etter-knapp (bakgrunn)
         /* --popover: 222.2 84% 4.9%;  */
-        --popover-foreground: 222.2 84% 4.9%; 
+        --popover-foreground: 222.2 84% 4.9%;
         /* tekst på sorter etter-dropdown */
         /* --popover-foreground: 210 40% 98%; */
 
-        /* --primary: 221.2 80% 80%; */ 
+        /* --primary: 221.2 80% 80%; */
         --primary: 210 100% 56%; /* farge på header og footer (bakgrunn) */
         --primary-foreground: 0 100% 0%;
         /* --primary-foreground: 222.2 47.4% 11.2%;  */
         /* farge på linken i footer */
-        
+
         /* --secondary: 210 40% 96.1%; */
         --secondary: 212 100% 14%; /* farge på login-knapp i header */
         /* --secondary-foreground: 222.2 47.4% 11.2%; */
@@ -46,7 +46,7 @@
         /* --muted: 210 40% 96.1%; */
         --muted: 217.2 32.6% 17.5%; /* brukes ikke noe sted as of nå */
         /* --muted-foreground: 215.4 16.3% 46.9%; */
-        --muted-foreground: 215 20.2% 65.1%; /* placeholder-tekst i søkefelt eks. */ 
+        --muted-foreground: 215 20.2% 65.1%; /* placeholder-tekst i søkefelt eks. */
 
         --accent: 210 40% 96.1%; /* farge på knappene i header */
         /* --accent: 217.2 32.6% 17.5%;  */

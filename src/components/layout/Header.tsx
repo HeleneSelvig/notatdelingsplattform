@@ -1,8 +1,8 @@
 'use client';
 
 import { Link } from '@/components/ui/Link';
-import { useUser } from '@/lib/providers/UserContext';
 import { logout } from '@/lib/firebase/auth';
+import { useUser } from '@/lib/providers/UserContext';
 
 function Header() {
   const user = useUser();

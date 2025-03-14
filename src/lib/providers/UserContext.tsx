@@ -1,9 +1,9 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState } from 'react';
-import { onAuthStateChanged, auth } from '@/lib/firebase/auth';
-import type { ReactNode } from 'react';
+import { auth, onAuthStateChanged } from '@/lib/firebase/auth';
 import type { User } from 'firebase/auth';
+import { createContext, useContext, useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 
 const UserContext = createContext<User | null>(null);
 
