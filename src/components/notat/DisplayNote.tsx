@@ -3,6 +3,8 @@
 import { type Note, getNote } from '@/lib/firebase/database/note';
 import { useUser } from '@/lib/providers/UserContext';
 import { useEffect, useState } from 'react';
+import { Separator } from '../ui/Separator';
+import { Comments } from './Comments';
 import { EditNote } from './EditNote';
 import { ViewNote } from './ViewNote';
 
@@ -21,12 +23,18 @@ function DisplayNote({ id }: DisplayNoteProps) {
     })();
   }, [id]);
 
-  return user && user.uid === dbNote?.uid ? (
-    <EditNote id={id} />
-  ) : dbNote ? (
-    <ViewNote dbNote={dbNote} />
-  ) : (
-    <></>
+  return (
+    <>
+      {user && user.uid === dbNote?.uid ? (
+        <EditNote id={id} />
+      ) : dbNote ? (
+        <ViewNote dbNote={dbNote} />
+      ) : (
+        <></>
+      )}
+      <Separator className='my-5' />
+      <Comments id={id} />
+    </>
   );
 }
 
