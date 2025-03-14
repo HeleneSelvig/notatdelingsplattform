@@ -1,4 +1,4 @@
-('use client');
+'use client';
 
 import { ChangePassword } from '@/components/konto/ChangePassword';
 import { DeleteUser } from '@/components/konto/DeleteUser';
