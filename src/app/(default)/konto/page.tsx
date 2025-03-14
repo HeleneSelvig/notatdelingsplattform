@@ -1,14 +1,15 @@
-'use client';
+('use client');
 
 import { ChangePassword } from '@/components/konto/ChangePassword';
 import { DeleteUser } from '@/components/konto/DeleteUser';
 import { Card } from '@/components/ui/Card';
 import { Separator } from '@/components/ui/Separator';
 import { useUser } from '@/lib/providers/UserContext';
+import { redirect } from 'next/navigation';
 
 export default function AccountPage() {
   const user = useUser();
-  if (!user) return redirect({ href: '/login' });
+  if (!user) return redirect('/login');
 
   return (
     <div className='mx-auto flex max-w-prose flex-col gap-3'>
