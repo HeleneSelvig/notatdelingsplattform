@@ -59,12 +59,11 @@ function NoteCard({
                   uid: user.uid,
                 });
               }
-            }
-          }
-        >
-          <HeartIcon fill={isFavorite ? 'red' : 'none'} />
-        </Button>
-        <span>{amountFavorites}</span>
+            }}
+          >
+            <HeartIcon fill={isFavorite ? 'red' : 'none'} />
+          </Button>
+          <span>{amountFavorites}</span>
         </div>
         {owned && <UserIcon />}
       </div>

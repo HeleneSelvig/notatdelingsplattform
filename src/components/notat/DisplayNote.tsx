@@ -13,14 +13,14 @@ type DisplayNoteProps = {
 function DisplayNote({ id }: DisplayNoteProps) {
   const [dbNote, setDbNote] = useState<Note | null>(null);
   const user = useUser();
-  const uid = user ? user.uid : "";
+  const uid = user ? user.uid : '';
 
   // Fetch note from db
   useEffect(() => {
-    if (uid){
-    (async () => {
-      setDbNote(await getNote({ id }));
-    })();
+    if (uid) {
+      (async () => {
+        setDbNote(await getNote({ id }));
+      })();
     }
   }, [id, uid]);
 

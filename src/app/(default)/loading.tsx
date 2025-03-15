@@ -1,3 +1,1 @@
-export default function SubjectsLoading() {
-
-}
+export default function SubjectsLoading() {}

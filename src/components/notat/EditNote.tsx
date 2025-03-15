@@ -6,15 +6,15 @@ import { Label } from '@/components/ui/Label';
 import { Textarea } from '@/components/ui/Textarea';
 import {
   type Note,
+  deleteNote,
   getNote,
   getUserRating,
   newNoterating,
-  deleteNote,
   setNote,
 } from '@/lib/firebase/database/note';
-import { useRouter } from 'next/navigation';
 import { useUser } from '@/lib/providers/UserContext';
 import { StarIcon } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { SelectSubject } from './SelectSubject';
 
@@ -43,7 +43,6 @@ function EditNote({ id }: EditNoteProps) {
   const [timestamp, setTimestamp] = useState<Date | null>(null);
 
   const [rating, setRating] = useState<number | null>(null);
-
 
   // Set fields to the newest version of the note
   useEffect(() => {

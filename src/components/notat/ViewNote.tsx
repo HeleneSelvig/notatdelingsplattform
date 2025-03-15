@@ -1,16 +1,16 @@
 'use client';
 
+import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/Input';
+import { Label } from '@/components/ui/Label';
+import { Textarea } from '@/components/ui/Textarea';
 import {
   type Note,
   getUserRating,
   newNoterating,
 } from '@/lib/firebase/database/note';
-import { useEffect, useState } from 'react';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Label } from '@/components/ui/Label';
-import { Textarea } from '@/components/ui/Textarea';
 import { StarIcon } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 type ViewNoteProps = {
   dbNote: Note;
@@ -19,7 +19,6 @@ type ViewNoteProps = {
 };
 
 function ViewNote({ dbNote, uid, id }: ViewNoteProps) {
-
   const [rating, setRating] = useState<number | null>(null);
   const [userRating, setUserRating] = useState<number>(0);
   const [isRatingSaved, setIsRatingSaved] = useState('');
@@ -30,23 +29,23 @@ function ViewNote({ dbNote, uid, id }: ViewNoteProps) {
     })();
   }, [id, uid]);
 
-    // Set fields to the newest version of the note
-    useEffect(() => {
-      const localJsonNote = localStorage.getItem(`note-${id}`);
-      const localNote = localJsonNote
-        ? (JSON.parse(localJsonNote) as Note)
-        : null;
-  
-      // Sets note as newest of stored notes
-      const note =
-        localNote && dbNote
-          ? localNote.timestamp > dbNote.timestamp
-            ? localNote
-            : dbNote
-          : localNote || dbNote || null;
-      // Sets rating field to note's rating in db
-      setRating(Number(note.rating) || 0);
-    }, [dbNote]);
+  // Set fields to the newest version of the note
+  useEffect(() => {
+    const localJsonNote = localStorage.getItem(`note-${id}`);
+    const localNote = localJsonNote
+      ? (JSON.parse(localJsonNote) as Note)
+      : null;
+
+    // Sets note as newest of stored notes
+    const note =
+      localNote && dbNote
+        ? localNote.timestamp > dbNote.timestamp
+          ? localNote
+          : dbNote
+        : localNote || dbNote || null;
+    // Sets rating field to note's rating in db
+    setRating(Number(note.rating) || 0);
+  }, [dbNote]);
 
   return (
     <div className='flex gap-5'>
@@ -58,31 +57,31 @@ function ViewNote({ dbNote, uid, id }: ViewNoteProps) {
         <span>Fag: {dbNote.subjectCode}</span>
         <span>Sist endret: {dbNote.timestamp.toLocaleString()}</span>
         <span>Vurdering: {rating ? rating : '-'}</span>
-          <div className='flex flex-row'>
-            {[1, 2, 3, 4, 5].map((star) => (
-              <Button
-                key={star}
-                variant='ghost'
-                size='sm-icon'
-                onClick={() => setUserRating(star)}
-              >
-                <StarIcon
-                  className={`${
-                    userRating >= star ? 'fill-yellow-400' : 'text-gray-400'
-                  }`}
-                />
-              </Button>
-            ))}
-          </div>
-          <Button
-            onClick={() => {
-              newNoterating({ id, uid, newRating: userRating });
-              setIsRatingSaved('Vurdering er lagret!');
-            }}
-          >
-            Lagre vurdering
-          </Button>
-          <span className='mt-2 text-green-500'>{isRatingSaved}</span>
+        <div className='flex flex-row'>
+          {[1, 2, 3, 4, 5].map((star) => (
+            <Button
+              key={star}
+              variant='ghost'
+              size='sm-icon'
+              onClick={() => setUserRating(star)}
+            >
+              <StarIcon
+                className={`${
+                  userRating >= star ? 'fill-yellow-400' : 'text-gray-400'
+                }`}
+              />
+            </Button>
+          ))}
+        </div>
+        <Button
+          onClick={() => {
+            newNoterating({ id, uid, newRating: userRating });
+            setIsRatingSaved('Vurdering er lagret!');
+          }}
+        >
+          Lagre vurdering
+        </Button>
+        <span className='mt-2 text-green-500'>{isRatingSaved}</span>
       </div>
     </div>
   );

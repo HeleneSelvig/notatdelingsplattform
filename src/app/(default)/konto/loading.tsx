@@ -1,2 +1,1 @@
-export default function AccountPageLoading() {
-}
+export default function AccountPageLoading() {}

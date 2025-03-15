@@ -139,7 +139,7 @@ type setNewRatingProps = {
 
 async function newNoterating({ id, uid, newRating }: setNewRatingProps) {
   //Fetch note from db
-  if(uid === ""){
+  if (uid === '') {
     return;
   }
   const noteRef = doc(db, 'notes', id);
