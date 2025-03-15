@@ -56,7 +56,7 @@ function ViewNote({ dbNote, uid, id }: ViewNoteProps) {
       <div className='flex flex-col gap-3'>
         <span>Fag: {dbNote.subjectCode}</span>
         <span>Sist endret: {dbNote.timestamp.toLocaleString()}</span>
-        <span>Vurdering: {rating ? rating : '-'}</span>
+        <span>Vurdering: {rating ? rating : 'Ikke vurdert'}</span>
         <div className='flex flex-row'>
           {[1, 2, 3, 4, 5].map((star) => (
             <Button

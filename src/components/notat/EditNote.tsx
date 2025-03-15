@@ -128,7 +128,7 @@ function EditNote({ id }: EditNoteProps) {
           <span>
             Sist endret: {timestamp ? timestamp.toLocaleString() : '-'}
           </span>
-          <span>Vurdering: {rating ? rating : '-'}</span>
+          <span>Vurdering: {rating ? rating : 'Ikke vurdert'}</span>
         </div>
         <div className='flex flex-col gap-3'>
           <Button
