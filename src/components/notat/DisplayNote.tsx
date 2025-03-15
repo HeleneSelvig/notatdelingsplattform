@@ -24,7 +24,7 @@ function DisplayNote({ id }: DisplayNoteProps) {
   return user && user.uid === dbNote?.uid ? (
     <EditNote id={id} />
   ) : dbNote ? (
-    <ViewNote dbNote={dbNote} />
+    <ViewNote dbNote={dbNote} uid={user.uid} id={id} />
   ) : (
     <></>
   );

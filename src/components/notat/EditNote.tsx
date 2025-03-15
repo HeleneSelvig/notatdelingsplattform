@@ -43,14 +43,7 @@ function EditNote({ id }: EditNoteProps) {
   const [timestamp, setTimestamp] = useState<Date | null>(null);
 
   const [rating, setRating] = useState<number | null>(null);
-  const [userRating, setUserRating] = useState<number>(0);
-  const [isRatingSaved, setIsRatingSaved] = useState('');
 
-  useEffect(() => {
-    (async () => {
-      setUserRating(await getUserRating({ id, uid }));
-    })();
-  }, [id, uid]);
 
   // Set fields to the newest version of the note
   useEffect(() => {
@@ -137,31 +130,6 @@ function EditNote({ id }: EditNoteProps) {
             Sist endret: {timestamp ? timestamp.toLocaleString() : '-'}
           </span>
           <span>Vurdering: {rating ? rating : '-'}</span>
-          <div className='flex flex-row'>
-            {[1, 2, 3, 4, 5].map((star) => (
-              <Button
-                key={star}
-                variant='ghost'
-                size='sm-icon'
-                onClick={() => setUserRating(star)}
-              >
-                <StarIcon
-                  className={`${
-                    userRating >= star ? 'fill-yellow-400' : 'text-gray-400'
-                  }`}
-                />
-              </Button>
-            ))}
-          </div>
-          <Button
-            onClick={() => {
-              newNoterating({ id, uid, newRating: userRating });
-              setIsRatingSaved('Vurdering er lagret!');
-            }}
-          >
-            Lagre vurdering
-          </Button>
-          <span className='mt-2 text-green-500'>{isRatingSaved}</span>
         </div>
         <div className='flex flex-col gap-3'>
           <Button
