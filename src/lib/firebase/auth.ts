@@ -39,7 +39,7 @@ export const signupEmailPassword = async (email: string, password: string) => {
       favoriteNotes: [],
     });
   } catch (error) {
-    console.error('Logout failed:', error);
+    console.error('Signup failed:', error);
   }
 };
 

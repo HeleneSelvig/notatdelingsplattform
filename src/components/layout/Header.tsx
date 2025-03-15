@@ -3,12 +3,19 @@
 import { Link } from '@/components/ui/Link';
 import { logout } from '@/lib/firebase/auth';
 import { useUser } from '@/lib/providers/UserContext';
+import { MoonIcon, SunIcon } from '@heroicons/react/20/solid';
+import { useTheme } from 'next-themes';
 
 function Header() {
   const user = useUser();
+  const { theme, setTheme } = useTheme();
 
   const handleLogout = async () => {
     await logout();
+  };
+
+  const toggleTheme = () => {
+    setTheme(theme === 'dark' ? 'light' : 'dark');
   };
 
   return (
@@ -47,11 +54,23 @@ function Header() {
             </Link>
           </nav>
 
+          <button
+            type='button'
+            onClick={toggleTheme}
+            className='ml-auto flex items-center rounded bg-secondary px-4 py-2 text-secondary-foreground'
+          >
+            {theme === 'dark' ? (
+              <SunIcon className='h-5 w-5 text-secondary-foreground' />
+            ) : (
+              <MoonIcon className='h-5 w-5 text-secondary-foreground' />
+            )}
+          </button>
+
           {user ? (
             <button
               type='button'
               onClick={handleLogout}
-              className='ml-auto flex items-center rounded bg-secondary px-4 py-2 text-white'
+              className='ml-auto flex items-center rounded bg-secondary px-4 py-2 text-secondary-foreground'
             >
               Logg ut
             </button>
@@ -60,7 +79,7 @@ function Header() {
               href='/login'
               variant='secondary'
               size='default'
-              className='ml-auto flex items-center rounded-md bg-secondary px-4 py-2 text-white'
+              className='ml-auto flex items-center rounded-md bg-secondary px-4 py-2 text-secondary-foreground'
             >
               Innlogging
             </Link>
