@@ -46,4 +46,12 @@ async function deleteComment(id: string) {
   await deleteDoc(doc(db, 'comments', id));
 }
 
-export { type noteComment, getComments, deleteComment };
+async function createComment(username: string, comment: string, note: string) {
+  await addDoc(collection(db, 'comments'), {
+    note,
+    username,
+    comment,
+  });
+}
+
+export { type noteComment, getComments, deleteComment, createComment };

@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  createComment,
   deleteComment,
   getComments,
   type noteComment,
@@ -10,6 +11,8 @@ import { TrashIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
+import { Separator } from '../ui/Separator';
+import { Textarea } from '../ui/Textarea';
 
 type CommentsProps = {
   id: string;
@@ -17,6 +20,8 @@ type CommentsProps = {
 
 function Comments({ id }: CommentsProps) {
   const [comments, setComments] = useState<noteComment[] | null>(null);
+  const [isWriting, setIsWriting] = useState(false);
+  const [writtenComment, setWrittenComment] = useState('');
   const user = useUser();
 
   // Fetch comments
@@ -27,28 +32,66 @@ function Comments({ id }: CommentsProps) {
   }, [id]);
 
   return (
-    <div className='flex flex-col gap-3'>
-      {comments?.toString().toString() ?? 'd'}
-      {comments?.map((comment) => (
-        <Card
-          key={comment.username + comment.comment}
-          className='flex w-fit min-w-72 max-w-prose justify-between p-3'
-        >
-          <div>
-            <h2>{comment.username}</h2>
-            <p>{comment.comment}</p>
-          </div>
-          {user?.uid === comment.uid && (
-            <Button
-              variant='ghost'
-              size='icon'
-              onClick={() => deleteComment(comment.id)}
-            >
-              <TrashIcon className='text-destructive' />
-            </Button>
-          )}
-        </Card>
-      ))}
+    <div className='flex w-full justify-between gap-5'>
+      <div className='flex w-full flex-col gap-3'>
+        {isWriting && (
+          <>
+            <div className='flex w-2/3 gap-3'>
+              <Textarea
+                className='h-24 resize-none'
+                value={writtenComment}
+                onChange={(event) => {
+                  setWrittenComment(event.target.value);
+                }}
+              />
+              <div className='flex h-full flex-col justify-between'>
+                <Button
+                  onClick={async () => {
+                    user && (await createComment(user.uid, writtenComment, id));
+                    setIsWriting(false);
+                    setWrittenComment('');
+                  }}
+                >
+                  Kommenter
+                </Button>
+                <Button
+                  variant='outline'
+                  onClick={() => {
+                    setIsWriting(false);
+                    setWrittenComment('');
+                  }}
+                >
+                  Angre
+                </Button>
+              </div>
+            </div>
+            <Separator className='my-3 w-3/4' />
+          </>
+        )}
+        {comments?.map((comment) => (
+          <Card
+            key={comment.username + comment.comment}
+            className='flex w-fit min-w-72 max-w-prose justify-between gap-3 p-3'
+          >
+            <div>
+              <h2>{comment.username}</h2>
+              <p>{comment.comment}</p>
+            </div>
+            {user?.uid === comment.uid && (
+              <Button
+                variant='ghost'
+                size='icon'
+                onClick={() => deleteComment(comment.id)}
+              >
+                <TrashIcon className='text-destructive' />
+              </Button>
+            )}
+          </Card>
+        ))}
+      </div>
+      {user && (
+        <Button onClick={() => setIsWriting(true)}>Opprett kommentar</Button>
+      )}
     </div>
   );
 }
