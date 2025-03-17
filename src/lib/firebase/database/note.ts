@@ -22,6 +22,7 @@ type Note = {
   subjectCode: string;
   favorites: number;
   timestamp: Date;
+  tag: string;
 };
 
 type dbNote = {
@@ -31,6 +32,7 @@ type dbNote = {
   subjectCode: string;
   favorites: number;
   timestamp: Timestamp;
+  tag: string;
 };
 
 async function getNote({ id }: { id: string }) {
@@ -43,6 +45,7 @@ async function getNote({ id }: { id: string }) {
     subjectCode: data.subjectCode,
     favorites: data.favorites,
     timestamp: data.timestamp.toDate(),
+    tag: data.tag
   } as Note;
 }
 
@@ -56,6 +59,7 @@ async function setNote({
   content,
   subjectCode,
   timestamp,
+  tag,
 }: SetNoteProps) {
   const noteRef = doc(db, 'notes', id);
   const prevNoteData = (await getDoc(noteRef)).data() as Note;
@@ -68,6 +72,7 @@ async function setNote({
     subjectCode: subjectCode,
     favorites: prevNoteData.favorites,
     timestamp: Timestamp.fromDate(timestamp),
+    tag: tag,
   } as dbNote);
 
   if (subjectCode !== prevNoteData.subjectCode) {
@@ -108,6 +113,7 @@ async function createNote({ uid, subjectCode }: createNoteProps) {
     subjectCode: subjectCode,
     favorites: 0,
     timestamp: Timestamp.fromDate(new Date()),
+    tag: '', 
   } as dbNote);
   // Increment amount of notes in subject
   const subject = await getDocs(

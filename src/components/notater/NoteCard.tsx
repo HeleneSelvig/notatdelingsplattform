@@ -15,6 +15,7 @@ type notatCardProps = {
   favorite: boolean;
   favorites: number;
   rating: number;
+  tag: string;
 };
 
 function NoteCard({
@@ -24,6 +25,7 @@ function NoteCard({
   favorite,
   favorites,
   rating,
+  tag,
 }: notatCardProps) {
   const user = useUser();
 
@@ -43,6 +45,7 @@ function NoteCard({
           <div className='mt-1 flex items-center gap-1'>
             <span>Rating: {rating}</span>
           </div>
+          <span>{tag !== 'none' && <span>{tag}</span>}</span>
         </div>
       </Link>
       <div className='flex min-w-8 flex-col items-center justify-between'>

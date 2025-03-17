@@ -13,6 +13,9 @@ import {
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { SelectSubject } from './SelectSubject';
+import { SelectTag} from './SelectTag';
+import {Tag} from '@/lib/firebase/database/tags';
+
 
 type EditNoteProps = {
   id: string;
@@ -33,6 +36,7 @@ function EditNote({ id }: EditNoteProps) {
   const [content, setContent] = useState('');
   const [subjectCode, setSubjectCode] = useState('');
   const [timestamp, setTimestamp] = useState<Date | null>(null);
+  const [tag, setTag] = useState<Tag>('none');
 
   // Set fields to the newest version of the note
   useEffect(() => {
@@ -58,6 +62,7 @@ function EditNote({ id }: EditNoteProps) {
       setContent(note.content);
       setSubjectCode(note.subjectCode);
       setTimestamp(note.timestamp);
+      setTag(note.tag as Tag);
     }
   }, [id, timestamp, dbNote]);
 
@@ -77,9 +82,10 @@ function EditNote({ id }: EditNoteProps) {
         content: content,
         subjectCode: subjectCode,
         timestamp: timestamp,
+        tag: tag,
       } as Note),
     );
-  }, [id, dbNote, title, content, subjectCode]);
+  }, [id, dbNote, title, content, subjectCode, tag]);
 
   return (
     <div className='flex gap-5'>
@@ -113,6 +119,10 @@ function EditNote({ id }: EditNoteProps) {
               value={subjectCode}
               onValueChange={(value) => setSubjectCode(value)}
             />
+            <SelectTag
+              value={tag}
+              onValueChange={(value) => setTag(value as Tag)}
+            />
           </div>
           <span>
             Sist endret: {timestamp ? timestamp.toLocaleString() : '-'}
@@ -138,6 +148,7 @@ function EditNote({ id }: EditNoteProps) {
                   content: content,
                   subjectCode: subjectCode,
                   timestamp: timestamp,
+                  tag: tag,
                 });
             }}
           >

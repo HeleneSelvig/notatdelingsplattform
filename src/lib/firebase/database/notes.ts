@@ -26,6 +26,7 @@ async function getNotes({ subjectCode }: getNotesProps) {
       subjectCode: data.subjectCode,
       favorites: data.favorites,
       timestamp: data.timestamp.toDate(),
+      tag: data.tag
     });
   }
   return noteList;
