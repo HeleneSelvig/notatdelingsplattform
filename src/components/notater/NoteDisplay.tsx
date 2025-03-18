@@ -8,6 +8,8 @@ import { type User, getUserData } from '@/lib/firebase/database/user';
 import { useUser } from '@/lib/providers/UserContext';
 import { useEffect, useState } from 'react';
 import { NoteDisplaySkeleton } from './NoteDisplaySkeleton';
+import { SubjectComments } from './Comments';
+import { Separator } from '../ui/Separator';
 
 type NoteDisplayProps = {
   subjectCode: string;
@@ -117,6 +119,8 @@ function NoteDisplay({
       ) : (
         <NoteDisplaySkeleton />
       )}
+      <Separator className='my-3' />
+      <SubjectComments subjectCode={subjectCode} />
     </>
   );
 }
