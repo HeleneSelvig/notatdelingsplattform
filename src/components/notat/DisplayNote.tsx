@@ -10,11 +10,19 @@ import { ViewNote } from './ViewNote';
 
 type DisplayNoteProps = {
   id: string;
+  canEdit: boolean;
+  canDelete: boolean;
 };
 
 function DisplayNote({ id }: DisplayNoteProps) {
   const [dbNote, setDbNote] = useState<Note | null>(null);
   const user = useUser();
+  const canEdit = !!(user && dbNote && user.uid === dbNote.uid); // Owner
+  const canDelete = !!(
+    user &&
+    dbNote &&
+    (user.uid === dbNote.uid || user.role === 'admin')
+  ); // Owner OR admin
 
   // Fetch note from db
   useEffect(() => {
@@ -25,10 +33,14 @@ function DisplayNote({ id }: DisplayNoteProps) {
 
   return (
     <>
-      {user && user.uid === dbNote?.uid ? (
-        <EditNote id={id} />
-      ) : dbNote ? (
-        <ViewNote dbNote={dbNote} />
+      {dbNote ? (
+        canEdit || canDelete ? (
+          <EditNote id={id} canDelete={canDelete} canEdit={canEdit} />
+        ) : dbNote ? (
+          <ViewNote dbNote={dbNote} />
+        ) : (
+          <></>
+        )
       ) : (
         <></>
       )}
