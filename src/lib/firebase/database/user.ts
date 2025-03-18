@@ -3,6 +3,7 @@ import { doc, getDoc } from 'firebase/firestore';
 
 type User = {
   favoriteNotes: string[];
+  favoriteSubjects: string[];
 };
 
 type getUserDataProps = {

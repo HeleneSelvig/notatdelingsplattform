@@ -37,6 +37,7 @@ export const signupEmailPassword = async (email: string, password: string) => {
     const userDocRef = doc(db, 'users', user.uid);
     await setDoc(userDocRef, {
       favoriteNotes: [],
+      favoriteSubjects: [],
     });
 
     console.log(userCredentials.user);
