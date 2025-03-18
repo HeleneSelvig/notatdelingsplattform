@@ -27,7 +27,7 @@ type EditNoteProps = {
 function EditNote({ id, canDelete, canEdit }: EditNoteProps) {
   const router = useRouter();
   const [dbNote, setDbNote] = useState<Note | null>(null);
-
+  const [rating, setRating] = useState<number | null>(null);
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [subjectCode, setSubjectCode] = useState('');
@@ -44,12 +44,8 @@ function EditNote({ id, canDelete, canEdit }: EditNoteProps) {
   const user = useUser();
   const uid = user?.uid || 'Gjest';
 
-  const [title, setTitle] = useState('');
-  const [content, setContent] = useState('');
-  const [subjectCode, setSubjectCode] = useState('');
-  const [timestamp, setTimestamp] = useState<Date | null>(null);
 
-  const [rating, setRating] = useState<number | null>(null);
+
 
   // Set fields to the newest version of the note
   useEffect(() => {

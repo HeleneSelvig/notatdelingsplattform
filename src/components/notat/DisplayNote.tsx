@@ -8,8 +8,6 @@ import { ViewNote } from './ViewNote';
 
 type DisplayNoteProps = {
   id: string;
-  canEdit: boolean;
-  canDelete: boolean;
 };
 
 function DisplayNote({ id }: DisplayNoteProps) {
