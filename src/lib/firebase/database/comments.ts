@@ -46,11 +46,17 @@ async function deleteComment(id: string) {
   await deleteDoc(doc(db, 'comments', id));
 }
 
-async function createComment(username: string, comment: string, note: string) {
+async function createComment(
+  username: string,
+  comment: string,
+  note: string,
+  uid: string,
+) {
   await addDoc(collection(db, 'comments'), {
     note,
     username,
     comment,
+    uid,
   });
 }
 

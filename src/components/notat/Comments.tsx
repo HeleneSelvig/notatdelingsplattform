@@ -6,6 +6,7 @@ import {
   getComments,
   type noteComment,
 } from '@/lib/firebase/database/comments';
+import { type User, getUserData } from '@/lib/firebase/database/user';
 import { useUser } from '@/lib/providers/UserContext';
 import { TrashIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -23,6 +24,13 @@ function Comments({ id }: CommentsProps) {
   const [isWriting, setIsWriting] = useState(false);
   const [writtenComment, setWrittenComment] = useState('');
   const user = useUser();
+  const [userData, setUserData] = useState<User | null>(null);
+
+  useEffect(() => {
+    (async () => {
+      user && setUserData(await getUserData({ uid: user.uid }));
+    })();
+  }, [user]);
 
   // Fetch comments
   useEffect(() => {
@@ -47,7 +55,13 @@ function Comments({ id }: CommentsProps) {
               <div className='flex h-full flex-col justify-between'>
                 <Button
                   onClick={async () => {
-                    user && (await createComment(user.uid, writtenComment, id));
+                    user &&
+                      (await createComment(
+                        user.uid,
+                        writtenComment,
+                        id,
+                        user.uid,
+                      ));
                     setIsWriting(false);
                     setWrittenComment('');
                   }}
@@ -77,15 +91,17 @@ function Comments({ id }: CommentsProps) {
               <h2>{comment.username}</h2>
               <p>{comment.comment}</p>
             </div>
-            {user?.uid === comment.uid && (
-              <Button
-                variant='ghost'
-                size='icon'
-                onClick={() => deleteComment(comment.id)}
-              >
-                <TrashIcon className='text-destructive' />
-              </Button>
-            )}
+            {user &&
+              userData &&
+              (user.uid === comment.uid || userData.role === 'admin') && (
+                <Button
+                  variant='ghost'
+                  size='icon'
+                  onClick={() => deleteComment(comment.id)}
+                >
+                  <TrashIcon className='text-destructive' />
+                </Button>
+              )}
           </Card>
         ))}
       </div>

@@ -85,7 +85,6 @@ function NoteDisplay({
       {allNotes && notes && displayedNotes ? (
         <>
           <div className='mx-auto my-5 grid grid-cols-3 justify-between gap-3'>
-            {console.log(user?.email) ?? 'd'}
             {notes.length === 0 ? (
               <p className='col-span-3 text-center'>
                 {allNotes.length === 0
