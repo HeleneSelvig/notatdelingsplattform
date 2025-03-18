@@ -5,8 +5,8 @@ import { Card } from '@/components/ui/Card';
 import { Link } from '@/components/ui/Link';
 import { favoriteSubject } from '@/lib/firebase/database/subject';
 import { useUser } from '@/lib/providers/UserContext';
-import { StarIcon, StickyNoteIcon } from 'lucide-react';
 import { useState } from 'react';
+import { HeartIcon, StickyNoteIcon } from 'lucide-react';
 
 type SubejctCardProps = {
   code: string;
@@ -56,7 +56,7 @@ function SubjectCard({
             }
           }}
         >
-          <StarIcon fill={isFavorite ? 'yellow' : 'none'} />
+          <HeartIcon fill={isFavorite ? 'red' : 'none'} />
         </Button>
         <span>{amountFavorites}</span>
       </div>

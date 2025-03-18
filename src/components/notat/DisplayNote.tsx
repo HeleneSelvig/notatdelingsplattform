@@ -11,8 +11,6 @@ import { ViewNote } from './ViewNote';
 
 type DisplayNoteProps = {
   id: string;
-  canEdit: boolean;
-  canDelete: boolean;
 };
 
 function DisplayNote({ id }: DisplayNoteProps) {
@@ -36,10 +34,12 @@ function DisplayNote({ id }: DisplayNoteProps) {
 
   // Fetch note from db
   useEffect(() => {
-    (async () => {
-      setDbNote(await getNote({ id }));
-    })();
-  }, [id]);
+    if (user) {
+      (async () => {
+        setDbNote(await getNote({ id }));
+      })();
+    }
+  }, [id, user]);
 
   return (
     <>
@@ -47,7 +47,7 @@ function DisplayNote({ id }: DisplayNoteProps) {
         canEdit || canDelete ? (
           <EditNote id={id} canDelete={canDelete} canEdit={canEdit} />
         ) : dbNote ? (
-          <ViewNote dbNote={dbNote} />
+          <ViewNote dbNote={dbNote} id={id} uid={user?.uid ?? ''} />
         ) : (
           <></>
         )

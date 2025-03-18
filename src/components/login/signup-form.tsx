@@ -73,12 +73,6 @@ export function SignupForm({
               <Button type='submit' className='w-full'>
                 Sign up
               </Button>
-              <Button
-                type='button'
-                className='w-full border border-gray-300 text-gray-700 hover:bg-gray-100'
-              >
-                Login with Google
-              </Button>
             </div>
             <div className='mt-4 text-center text-sm'>
               Already have an account?{' '}
