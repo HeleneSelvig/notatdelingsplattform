@@ -42,11 +42,11 @@ function SortSubjectsBy({
       <SelectContent>
         <SelectGroup>
           <SelectItem value={SortCondition.None}>
-            {<span>Sorter etter ...</span>}
+            {<span className='text-popover-foreground'>Sorter etter ...</span>}
           </SelectItem>
           <SelectItem value={SortCondition.FavoritesDesc}>
             {
-              <div className='flex items-center gap-1'>
+              <div className='flex items-center gap-1 text-popover-foreground'>
                 <span>Favoritter</span>
                 <MoveDownIcon className='size-4' />
               </div>
@@ -54,7 +54,7 @@ function SortSubjectsBy({
           </SelectItem>
           <SelectItem value={SortCondition.FavoritesAsc}>
             {
-              <div className='flex items-center gap-1'>
+              <div className='flex items-center gap-1 text-popover-foreground'>
                 <span>Favoritter</span>
                 <MoveUpIcon className='size-4' />
               </div>
@@ -62,7 +62,7 @@ function SortSubjectsBy({
           </SelectItem>
           <SelectItem value={SortCondition.NotesDesc}>
             {
-              <div className='flex items-center gap-1'>
+              <div className='flex items-center gap-1 text-popover-foreground'>
                 <span>Notater</span>
                 <MoveDownIcon className='size-4' />
               </div>
@@ -70,17 +70,17 @@ function SortSubjectsBy({
           </SelectItem>
           <SelectItem value={SortCondition.NotesAsc}>
             {
-              <div className='flex items-center gap-1'>
+              <div className='flex items-center gap-1 text-popover-foreground'>
                 <span>Notater</span>
                 <MoveUpIcon className='size-4' />
               </div>
             }
           </SelectItem>
           <SelectItem value={SortCondition.AlphabeticalAsc}>
-            {<span>A ... Z</span>}
+            {<span className='text-popover-foreground'>A ... Z</span>}
           </SelectItem>
           <SelectItem value={SortCondition.AlphabeticalDesc}>
-            {<span>Z ... A</span>}
+            {<span className='text-popover-foreground'>Z ... A</span>}
           </SelectItem>
         </SelectGroup>
       </SelectContent>
