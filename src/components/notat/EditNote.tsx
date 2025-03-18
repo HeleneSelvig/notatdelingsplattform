@@ -8,8 +8,12 @@ import {
   type Note,
   deleteNote,
   getNote,
+  getUserRating,
+  newNoterating,
   setNote,
 } from '@/lib/firebase/database/note';
+import { useUser } from '@/lib/providers/UserContext';
+import { StarIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { SelectSubject } from './SelectSubject';
@@ -26,7 +30,7 @@ type EditNoteProps = {
 function EditNote({ id, canDelete, canEdit }: EditNoteProps) {
   const router = useRouter();
   const [dbNote, setDbNote] = useState<Note | null>(null);
-
+  const [rating, setRating] = useState<number | null>(null);
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [subjectCode, setSubjectCode] = useState('');
@@ -40,7 +44,14 @@ function EditNote({ id, canDelete, canEdit }: EditNoteProps) {
     })();
   }, [id]);
 
-  // Sync fields with the latest note version (local or db)
+  //Fetch user id for rating
+  const user = useUser();
+  const uid = user?.uid || 'Gjest';
+
+
+
+
+  // Set fields to the newest version of the note
   useEffect(() => {
     const localJsonNote = localStorage.getItem(`note-${id}`);
     const localNote = localJsonNote
@@ -65,13 +76,13 @@ function EditNote({ id, canDelete, canEdit }: EditNoteProps) {
       setSubjectCode(note.subjectCode);
       setTimestamp(note.timestamp);
       setTag(note.tag as Tag);
+      setRating(Number(note.rating) || 0);
     }
   }, [id, timestamp, dbNote]);
 
   // Auto-save changes to localStorage (only if canEdit)
   useEffect(() => {
     if (!dbNote || !canEdit) return;
-
     const timestamp = new Date();
     setTimestamp(timestamp);
     localStorage.setItem(
@@ -82,9 +93,10 @@ function EditNote({ id, canDelete, canEdit }: EditNoteProps) {
         subjectCode,
         timestamp,
         tag,
+        rating,
       } as Note),
     );
-  }, [id, dbNote, title, content, subjectCode, canEdit, tag]);
+  }, [id, dbNote, title, content, subjectCode, canEdit, tag, rating]);
 
   return (
     <div className='flex gap-5'>
@@ -156,6 +168,7 @@ function EditNote({ id, canDelete, canEdit }: EditNoteProps) {
           <span>
             Sist endret: {timestamp ? timestamp.toLocaleString() : '-'}
           </span>
+          <span>Vurdering: {rating ? rating : 'Ikke vurdert'}</span>
         </div>
 
         {/* Action Buttons */}
