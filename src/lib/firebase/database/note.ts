@@ -122,7 +122,7 @@ async function createNote({ uid, subjectCode }: createNoteProps) {
     subjectCode: subjectCode,
     favorites: 0,
     timestamp: Timestamp.fromDate(new Date()),
-    tag: '', 
+    tag: 'none', 
     rating: 0,
     ratings: [],
   } as dbNote);
