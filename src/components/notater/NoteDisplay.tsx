@@ -16,7 +16,7 @@ type NoteDisplayProps = {
   page: number;
   showFavorites: boolean;
   setPage: (page: number) => void;
-  tag: string;
+  
 };
 
 function NoteDisplay({
