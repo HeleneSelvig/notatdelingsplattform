@@ -24,7 +24,11 @@ export const loginEmailPassword = async (email: string, password: string) => {
   }
 };
 
-export const signupEmailPassword = async (email: string, password: string) => {
+export const signupEmailPassword = async (
+  email: string,
+  username: string,
+  password: string,
+) => {
   try {
     const userCredentials = await createUserWithEmailAndPassword(
       auth,
@@ -38,6 +42,7 @@ export const signupEmailPassword = async (email: string, password: string) => {
     await setDoc(userDocRef, {
       favoriteNotes: [],
       favoriteSubjects: [],
+      username: username,
       role: '', // Empty role by default
     });
   } catch (error) {

@@ -12,14 +12,13 @@ import {
   newNoterating,
   setNote,
 } from '@/lib/firebase/database/note';
+import type { Tag } from '@/lib/firebase/database/tags';
 import { useUser } from '@/lib/providers/UserContext';
 import { StarIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { SelectSubject } from './SelectSubject';
-import { SelectTag} from './SelectTag';
-import {Tag} from '@/lib/firebase/database/tags';
-
+import { SelectTag } from './SelectTag';
 
 type EditNoteProps = {
   id: string;
@@ -43,13 +42,6 @@ function EditNote({ id, canDelete, canEdit }: EditNoteProps) {
       setDbNote(await getNote({ id }));
     })();
   }, [id]);
-
-  //Fetch user id for rating
-  const user = useUser();
-  const uid = user?.uid || 'Gjest';
-
-
-
 
   // Set fields to the newest version of the note
   useEffect(() => {
@@ -143,29 +135,27 @@ function EditNote({ id, canDelete, canEdit }: EditNoteProps) {
           {/* Subject */}
           <div className='flex items-center gap-3'>
             <div className='flex flex-col gap-3'>
-            <span>Fag:</span>
-            <span>Tag:</span>
+              <span>Fag:</span>
+              <span>Tag:</span>
             </div>
             {canEdit ? (
               <div>
-              <SelectSubject
-                value={subjectCode}
-                onValueChange={(value) => setSubjectCode(value)}
-              />
-              
-              <SelectTag
-              value={tag}
-              onValueChange={(value) => setTag(value as Tag)}
-              />
+                <SelectSubject
+                  value={subjectCode}
+                  onValueChange={(value) => setSubjectCode(value)}
+                />
+
+                <SelectTag
+                  value={tag}
+                  onValueChange={(value) => setTag(value as Tag)}
+                />
               </div>
             ) : (
               <div>
-              <span className='font-medium'>{subjectCode || '-'}</span>
-              {tag !== 'none' && <span className='font-medium'>{tag}</span>}
+                <span className='font-medium'>{subjectCode || '-'}</span>
+                {tag !== 'none' && <span className='font-medium'>{tag}</span>}
               </div>
             )}
-            
-            
           </div>
 
           {/* Last Edited */}
@@ -205,6 +195,7 @@ function EditNote({ id, canDelete, canEdit }: EditNoteProps) {
                     timestamp,
                     tag,
                   });
+                router.push(`/notater/${subjectCode}`);
               }}
             >
               Lagre notat

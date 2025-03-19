@@ -8,9 +8,9 @@ import { type User, getUserData } from '@/lib/firebase/database/user';
 import { useUser } from '@/lib/providers/UserContext';
 import { Tag } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { NoteDisplaySkeleton } from './NoteDisplaySkeleton';
-import { SubjectComments } from './Comments';
 import { Separator } from '../ui/Separator';
+import { SubjectComments } from './Comments';
+import { NoteDisplaySkeleton } from './NoteDisplaySkeleton';
 import { TagCondition } from './SortNotesTag';
 
 type NoteDisplayProps = {
@@ -21,7 +21,6 @@ type NoteDisplayProps = {
   page: number;
   showFavorites: boolean;
   setPage: (page: number) => void;
-  
 };
 
 function NoteDisplay({

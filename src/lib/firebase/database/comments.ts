@@ -111,4 +111,13 @@ async function createSubjectComment(
   });
 }
 
-export { type noteComment, type subjectComment, getComments, getSubjectComments, deleteComment, deleteSubjectComment, createComment, createSubjectComment };
+export {
+  type noteComment,
+  type subjectComment,
+  getComments,
+  getSubjectComments,
+  deleteComment,
+  deleteSubjectComment,
+  createComment,
+  createSubjectComment,
+};

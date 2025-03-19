@@ -57,7 +57,7 @@ function SubjectComments({ subjectCode }: SubjectCommentsProps) {
                   onClick={async () => {
                     user &&
                       (await createSubjectComment(
-                        user.uid,
+                        userData?.username ?? 'anonymous',
                         writtenComment,
                         subjectCode,
                         user.uid,
@@ -88,7 +88,8 @@ function SubjectComments({ subjectCode }: SubjectCommentsProps) {
             className='flex w-fit min-w-72 max-w-prose justify-between gap-3 p-3'
           >
             <div>
-              <h2>{comment.username}</h2>
+              <span className='text-lg'>{comment.username}</span>
+              <Separator className='my-1 w-3/4' />
               <p>{comment.comment}</p>
             </div>
             {user &&

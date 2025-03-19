@@ -13,6 +13,7 @@ type SubjectDisplayProps = {
   searchTerm: string;
   sortBy: string;
   page: number;
+  showFavorites: boolean;
   setPage: (page: number) => void;
 };
 
@@ -20,6 +21,7 @@ function SubjectDisplay({
   searchTerm,
   sortBy,
   page,
+  showFavorites,
   setPage,
 }: SubjectDisplayProps) {
   const user = useUser();
@@ -44,6 +46,12 @@ function SubjectDisplay({
   function getSubjectList() {
     if (!allSubjects) return null;
     let subjects = allSubjects;
+    //Filter on favorites
+    if (showFavorites && userData) {
+      subjects = subjects.filter((subject) =>
+        userData.favoriteSubjects.includes(subject.code),
+      );
+    }
     // Filter out subjects not matcing search term
     subjects = subjects.filter((subject) => {
       return (

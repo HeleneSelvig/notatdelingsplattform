@@ -34,12 +34,10 @@ function DisplayNote({ id }: DisplayNoteProps) {
 
   // Fetch note from db
   useEffect(() => {
-    if (user) {
-      (async () => {
-        setDbNote(await getNote({ id }));
-      })();
-    }
-  }, [id, user]);
+    (async () => {
+      setDbNote(await getNote({ id }));
+    })();
+  }, [id]);
 
   return (
     <>
