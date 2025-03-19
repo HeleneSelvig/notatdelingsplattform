@@ -8,31 +8,44 @@ import {
   type Note,
   deleteNote,
   getNote,
+  getUserRating,
+  newNoterating,
   setNote,
 } from '@/lib/firebase/database/note';
+import { useUser } from '@/lib/providers/UserContext';
+import { StarIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { SelectSubject } from './SelectSubject';
 
 type EditNoteProps = {
   id: string;
+  canDelete: boolean;
+  canEdit: boolean;
 };
 
-function EditNote({ id }: EditNoteProps) {
+function EditNote({ id, canDelete, canEdit }: EditNoteProps) {
   const router = useRouter();
   const [dbNote, setDbNote] = useState<Note | null>(null);
+  const [rating, setRating] = useState<number | null>(null);
+  const [title, setTitle] = useState('');
+  const [content, setContent] = useState('');
+  const [subjectCode, setSubjectCode] = useState('');
+  const [timestamp, setTimestamp] = useState<Date | null>(null);
 
-  // Fetch note from db
+  // Fetch note from database
   useEffect(() => {
     (async () => {
       setDbNote(await getNote({ id }));
     })();
   }, [id]);
 
-  const [title, setTitle] = useState('');
-  const [content, setContent] = useState('');
-  const [subjectCode, setSubjectCode] = useState('');
-  const [timestamp, setTimestamp] = useState<Date | null>(null);
+  //Fetch user id for rating
+  const user = useUser();
+  const uid = user?.uid || 'Gjest';
+
+
+
 
   // Set fields to the newest version of the note
   useEffect(() => {
@@ -40,109 +53,137 @@ function EditNote({ id }: EditNoteProps) {
     const localNote = localJsonNote
       ? (JSON.parse(localJsonNote) as Note)
       : null;
-    // Correctly format date
+    // Correct timestamp parsing
     if (localNote) {
       localNote.timestamp = new Date(localNote.timestamp);
     }
 
-    // Sets note as newest of stored notes
+    // Choose latest version between local and db
     const note =
       localNote && dbNote
         ? localNote.timestamp > dbNote.timestamp
           ? localNote
           : dbNote
         : localNote || dbNote || null;
-    // Sets fields to note fields if note is newer than current fields
+    // Sync state if newer note is found
     if (note && (!timestamp || timestamp < note.timestamp)) {
       setTitle(note.title);
       setContent(note.content);
       setSubjectCode(note.subjectCode);
       setTimestamp(note.timestamp);
+      setRating(Number(note.rating) || 0);
     }
   }, [id, timestamp, dbNote]);
 
-  // Set timestamp and localNote on update
+  // Auto-save changes to localStorage (only if canEdit)
   useEffect(() => {
-    // Doesn't update if there's no note in db
-    if (!dbNote) {
-      return;
-    }
-
+    if (!dbNote || !canEdit) return;
     const timestamp = new Date();
     setTimestamp(timestamp);
     localStorage.setItem(
       `note-${id}`,
       JSON.stringify({
-        title: title,
-        content: content,
-        subjectCode: subjectCode,
-        timestamp: timestamp,
+        title,
+        content,
+        subjectCode,
+        timestamp,
+        rating,
       } as Note),
     );
-  }, [id, dbNote, title, content, subjectCode]);
+  }, [id, dbNote, title, content, subjectCode, rating, canEdit]);
 
   return (
     <div className='flex gap-5'>
       <div className='flex w-4/5 flex-col gap-3'>
+        {/* Title */}
         <div className='flex items-center gap-3'>
-          <Label htmlFor='title'>Tittel:</Label>
-          <Input
-            id='title'
-            className='w-1/3'
-            value={title}
-            onChange={(event) => {
-              setTitle(event.target.value);
-            }}
-          />
+          {canEdit ? (
+            // Show the label and input for users who can edit
+            <>
+              <Label htmlFor='title'>Tittel:</Label>
+              <Input
+                id='title'
+                className='w-1/3 text-2xl'  // Make the input text larger
+                value={title}
+                onChange={(event) => setTitle(event.target.value)}
+              />
+            </>
+          ) : (
+            // For non-editable users, show the title in a larger font
+            <h1 className='text-3xl font-semibold'>{title || 'Ingen tittel'}</h1>  // Bigger title for non-edit users
+          )}
         </div>
-        <Textarea
-          placeholder='Skriv notatet ditt her ...'
-          rows={20}
-          className='resize-none py-2'
-          value={content}
-          onChange={(event) => {
-            setContent(event.target.value);
-          }}
-        />
+
+        {/* Content */}
+        {canEdit ? (
+          <Textarea
+            placeholder='Skriv notatet ditt her ...'
+            rows={20}
+            className='resize-none py-2'
+            value={content}
+            onChange={(event) => setContent(event.target.value)}
+          />
+        ) : (
+          <p className='whitespace-pre-wrap leading-relaxed'>{content || 'Ingen innhold'}</p>
+        )}
       </div>
+
       <div className='flex flex-col justify-between'>
         <div className='flex flex-col gap-3'>
+          {/* Subject */}
           <div className='flex items-center gap-3'>
             <span>Fag:</span>
-            <SelectSubject
-              value={subjectCode}
-              onValueChange={(value) => setSubjectCode(value)}
-            />
+            {canEdit ? (
+              <SelectSubject
+                value={subjectCode}
+                onValueChange={(value) => setSubjectCode(value)}
+              />
+            ) : (
+              <span className='font-medium'>{subjectCode || '-'}</span>
+            )}
           </div>
+
+          {/* Last Edited */}
           <span>
             Sist endret: {timestamp ? timestamp.toLocaleString() : '-'}
           </span>
+          <span>Vurdering: {rating ? rating : 'Ikke vurdert'}</span>
         </div>
+
+        {/* Action Buttons */}
         <div className='flex flex-col gap-3'>
-          <Button
-            variant='destructive'
-            onClick={async () => {
-              await deleteNote({ id: id });
-              router.back();
-            }}
-          >
-            Slett notat
-          </Button>
-          <Button
-            onClick={() => {
-              timestamp &&
-                dbNote &&
-                setNote({
-                  id: id,
-                  title: title,
-                  content: content,
-                  subjectCode: subjectCode,
-                  timestamp: timestamp,
-                });
-            }}
-          >
-            Lagre notat
-          </Button>
+          {/* Delete Note */}
+          {canDelete && (
+            <Button
+              variant='destructive'
+              onClick={async () => {
+                await deleteNote({ id });
+                router.back();
+              }}
+              className="mt-10" // Adjust space between buttons
+            >
+              Slett notat
+            </Button>
+          )}
+
+          {/* Save Note */}
+          {canEdit && (
+            <Button
+              onClick={() => {
+                timestamp &&
+                  dbNote &&
+                  setNote({
+                    id,
+                    title,
+                    content,
+                    subjectCode,
+                    timestamp,
+                  });
+              }}
+            >
+              Lagre notat
+            </Button>
+          )}
         </div>
       </div>
     </div>

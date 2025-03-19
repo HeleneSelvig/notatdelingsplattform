@@ -1,5 +1,6 @@
 import { db } from '@/lib/firebase/database';
 import type { Subject } from '@/lib/firebase/database/subjects';
+import { useUser } from '@/lib/providers/UserContext';
 import {
   Timestamp,
   addDoc,
@@ -22,6 +23,8 @@ type Note = {
   subjectCode: string;
   favorites: number;
   timestamp: Date;
+  rating: number;
+  ratings: string[];
 };
 
 type dbNote = {
@@ -31,6 +34,8 @@ type dbNote = {
   subjectCode: string;
   favorites: number;
   timestamp: Timestamp;
+  rating: number;
+  ratings: string[];
 };
 
 async function getNote({ id }: { id: string }) {
@@ -43,10 +48,12 @@ async function getNote({ id }: { id: string }) {
     subjectCode: data.subjectCode,
     favorites: data.favorites,
     timestamp: data.timestamp.toDate(),
+    rating: data.rating,
+    ratings: data.ratings,
   } as Note;
 }
 
-type SetNoteProps = Omit<Note, 'favorites' | 'uid'> & {
+type SetNoteProps = Omit<Note, 'favorites' | 'rating' | 'ratings' | 'uid'> & {
   id: string;
 };
 
@@ -68,6 +75,8 @@ async function setNote({
     subjectCode: subjectCode,
     favorites: prevNoteData.favorites,
     timestamp: Timestamp.fromDate(timestamp),
+    rating: prevNoteData.rating,
+    ratings: prevNoteData.ratings,
   } as dbNote);
 
   if (subjectCode !== prevNoteData.subjectCode) {
@@ -108,6 +117,8 @@ async function createNote({ uid, subjectCode }: createNoteProps) {
     subjectCode: subjectCode,
     favorites: 0,
     timestamp: Timestamp.fromDate(new Date()),
+    rating: 0,
+    ratings: [],
   } as dbNote);
   // Increment amount of notes in subject
   const subject = await getDocs(
@@ -118,6 +129,82 @@ async function createNote({ uid, subjectCode }: createNoteProps) {
     await updateDoc(subject.docs[0].ref, { notes: data.notes + 1 });
   }
   return docRef.id;
+}
+
+type setNewRatingProps = {
+  id: string;
+  uid: string;
+  newRating: number;
+};
+
+async function newNoterating({ id, uid, newRating }: setNewRatingProps) {
+  //Fetch note from db
+  if (uid === '') {
+    return;
+  }
+  const noteRef = doc(db, 'notes', id);
+  const noteData = (await getDoc(noteRef)).data() as Note;
+
+  //Fetch all ratings from db
+  const userRatings = noteData.ratings;
+
+  // Check if the user already has a rating registered on the note
+  let ratingUpdated = false;
+
+  userRatings.forEach((rating, index) => {
+    const tempRating = rating.substring(0, rating.length - 1);
+    if (tempRating === uid) {
+      userRatings[index] = uid + newRating.toString();
+      ratingUpdated = true;
+    }
+  });
+
+  //Create new rating if no rating was found
+  if (!ratingUpdated) {
+    userRatings.push(uid + newRating.toString());
+  }
+
+  //Update db with new ratings
+  await updateDoc(noteRef, { ratings: userRatings });
+
+  //Updates avarage rating for note to nearest decimal
+  let totalRating = 0;
+  userRatings.forEach((rating) => {
+    const ratingValue = Number.parseInt(rating.charAt(rating.length - 1), 10);
+    totalRating += ratingValue;
+  });
+  let avarageRating: number;
+  avarageRating = totalRating / userRatings.length;
+  avarageRating = Math.round(avarageRating * 10) / 10;
+
+  await updateDoc(noteRef, { rating: avarageRating });
+
+  //Update timestamp for the change
+  const timestamp = Timestamp.fromDate(new Date());
+  await updateDoc(noteRef, { timestamp: timestamp });
+}
+type getUserRatingProps = {
+  id: string;
+  uid: string;
+};
+
+async function getUserRating({ id, uid }: getUserRatingProps) {
+  console.log('Started getUserRating function');
+  console.log('Id: ' + id);
+  console.log('uid: ' + uid);
+  //Iterate to find current rating, if it exists
+  const noteRef = doc(db, 'notes', id);
+  const noteData = (await getDoc(noteRef)).data() as Note;
+  const userRatings = noteData.ratings;
+  let userRating = 0;
+  console.log('Starting iteration');
+  userRatings.forEach((rating, index) => {
+    const tempRating = rating.substring(0, rating.length - 1);
+    if (tempRating === uid) {
+      userRating = Number(rating.slice(-1));
+    }
+  });
+  return userRating;
 }
 
 type deleteNoteProps = {
@@ -163,6 +250,9 @@ async function favoriteNote({ id, uid }: favoriteNoteProps) {
   await updateDoc(noteRef, {
     favorites: setFavorite ? noteData.favorites + 1 : noteData.favorites - 1,
   });
+  //Update timestamp for last change
+  const timestamp = new Date();
+  await updateDoc(noteRef, { timestamp: timestamp });
 
   await updateDoc(userRef, { favoriteNotes: favoriteNotes });
 }
@@ -170,9 +260,13 @@ async function favoriteNote({ id, uid }: favoriteNoteProps) {
 export {
   type Note,
   type dbNote,
+  type getUserRatingProps,
+  type setNewRatingProps,
   getNote,
   setNote,
   createNote,
-  deleteNote,
   favoriteNote,
+  newNoterating,
+  deleteNote,
+  getUserRating,
 };
