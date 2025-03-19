@@ -5,7 +5,7 @@ import { Card } from '@/components/ui/Card';
 import { Link } from '@/components/ui/Link';
 import { favoriteNote } from '@/lib/firebase/database/note';
 import { useUser } from '@/lib/providers/UserContext';
-import { StarIcon, UserIcon } from 'lucide-react';
+import { HeartIcon, StarIcon, UserIcon } from 'lucide-react';
 import { useState } from 'react';
 
 type notatCardProps = {
@@ -15,6 +15,7 @@ type notatCardProps = {
   favorite: boolean;
   favorites: number;
   rating: number;
+  tag: string;
 };
 
 function NoteCard({
@@ -24,10 +25,11 @@ function NoteCard({
   favorite,
   favorites,
   rating,
+  tag,
 }: notatCardProps) {
   const user = useUser();
-
   const [isFavorite, setIsFavorite] = useState(favorite);
+  console.log('Rating er: ', rating);
   const [amountFavorites, setAmountFavorites] = useState(favorites);
 
   return (
@@ -41,8 +43,9 @@ function NoteCard({
           <h2>{title}</h2>
           <h3>[Beskrivelse]</h3>
           <div className='mt-1 flex items-center gap-1'>
-            <span>Rating: {rating}</span>
+            <span>Vurdering: {rating ? rating : 'Ikke vurdert'}</span>
           </div>
+          <span>{tag !== 'none' && <span>{tag}</span>}</span>
         </div>
       </Link>
       <div className='flex min-w-8 flex-col items-center justify-between'>
@@ -61,7 +64,7 @@ function NoteCard({
               }
             }}
           >
-            <StarIcon fill={isFavorite ? 'yellow' : 'none'} />
+            <HeartIcon fill={isFavorite ? 'red' : 'none'} />
           </Button>
           <span>{amountFavorites}</span>
         </div>

@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Skeleton } from '@/components/ui/Skeleton';
-import { StarIcon, StickyNoteIcon } from 'lucide-react';
+import { HeartIcon, StickyNoteIcon } from 'lucide-react';
 
 function SubjectCardSkeleton() {
   return (
@@ -16,7 +16,7 @@ function SubjectCardSkeleton() {
       </div>
       <div className='flex min-w-8 flex-col items-center'>
         <Button variant='ghost' size='sm-icon'>
-          <StarIcon />
+          <HeartIcon />
         </Button>
         <Skeleton className='h-5 w-8' />
       </div>

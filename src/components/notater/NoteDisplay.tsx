@@ -19,6 +19,7 @@ type NoteDisplayProps = {
   page: number;
   showFavorites: boolean;
   setPage: (page: number) => void;
+  
 };
 
 function NoteDisplay({
@@ -125,7 +126,8 @@ function NoteDisplay({
                     (userData?.favoriteNotes ?? []).includes(note.id) || false
                   }
                   favorites={note.favorites}
-                  rating={0}
+                  rating={note.rating}
+                  tag={note.tag}
                 />
               ))
             )}
