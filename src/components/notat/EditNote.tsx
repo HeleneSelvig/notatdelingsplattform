@@ -17,6 +17,9 @@ import { StarIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { SelectSubject } from './SelectSubject';
+import { SelectTag} from './SelectTag';
+import {Tag} from '@/lib/firebase/database/tags';
+
 
 type EditNoteProps = {
   id: string;
@@ -32,6 +35,7 @@ function EditNote({ id, canDelete, canEdit }: EditNoteProps) {
   const [content, setContent] = useState('');
   const [subjectCode, setSubjectCode] = useState('');
   const [timestamp, setTimestamp] = useState<Date | null>(null);
+  const [tag, setTag] = useState<Tag>('none');
 
   // Fetch note from database
   useEffect(() => {
@@ -71,6 +75,7 @@ function EditNote({ id, canDelete, canEdit }: EditNoteProps) {
       setContent(note.content);
       setSubjectCode(note.subjectCode);
       setTimestamp(note.timestamp);
+      setTag(note.tag as Tag);
       setRating(Number(note.rating) || 0);
     }
   }, [id, timestamp, dbNote]);
@@ -87,10 +92,11 @@ function EditNote({ id, canDelete, canEdit }: EditNoteProps) {
         content,
         subjectCode,
         timestamp,
+        tag,
         rating,
       } as Note),
     );
-  }, [id, dbNote, title, content, subjectCode, rating, canEdit]);
+  }, [id, dbNote, title, content, subjectCode, canEdit, tag, rating]);
 
   return (
     <div className='flex gap-5'>
@@ -136,15 +142,30 @@ function EditNote({ id, canDelete, canEdit }: EditNoteProps) {
         <div className='flex flex-col gap-3'>
           {/* Subject */}
           <div className='flex items-center gap-3'>
+            <div className='flex flex-col gap-3'>
             <span>Fag:</span>
+            <span>Tag:</span>
+            </div>
             {canEdit ? (
+              <div>
               <SelectSubject
                 value={subjectCode}
                 onValueChange={(value) => setSubjectCode(value)}
               />
+              
+              <SelectTag
+              value={tag}
+              onValueChange={(value) => setTag(value as Tag)}
+              />
+              </div>
             ) : (
+              <div>
               <span className='font-medium'>{subjectCode || '-'}</span>
+              {tag !== 'none' && <span className='font-medium'>{tag}</span>}
+              </div>
             )}
+            
+            
           </div>
 
           {/* Last Edited */}
@@ -182,6 +203,7 @@ function EditNote({ id, canDelete, canEdit }: EditNoteProps) {
                     content,
                     subjectCode,
                     timestamp,
+                    tag,
                   });
               }}
             >

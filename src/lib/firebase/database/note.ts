@@ -23,6 +23,7 @@ type Note = {
   subjectCode: string;
   favorites: number;
   timestamp: Date;
+  tag: string;
   rating: number;
   ratings: string[];
 };
@@ -34,6 +35,7 @@ type dbNote = {
   subjectCode: string;
   favorites: number;
   timestamp: Timestamp;
+  tag: string;
   rating: number;
   ratings: string[];
 };
@@ -48,6 +50,7 @@ async function getNote({ id }: { id: string }) {
     subjectCode: data.subjectCode,
     favorites: data.favorites,
     timestamp: data.timestamp.toDate(),
+    tag: data.tag,
     rating: data.rating,
     ratings: data.ratings,
   } as Note;
@@ -63,6 +66,7 @@ async function setNote({
   content,
   subjectCode,
   timestamp,
+  tag,
 }: SetNoteProps) {
   const noteRef = doc(db, 'notes', id);
   const prevNoteData = (await getDoc(noteRef)).data() as Note;
@@ -75,6 +79,7 @@ async function setNote({
     subjectCode: subjectCode,
     favorites: prevNoteData.favorites,
     timestamp: Timestamp.fromDate(timestamp),
+    tag: tag,
     rating: prevNoteData.rating,
     ratings: prevNoteData.ratings,
   } as dbNote);
@@ -117,6 +122,7 @@ async function createNote({ uid, subjectCode }: createNoteProps) {
     subjectCode: subjectCode,
     favorites: 0,
     timestamp: Timestamp.fromDate(new Date()),
+    tag: 'none', 
     rating: 0,
     ratings: [],
   } as dbNote);
