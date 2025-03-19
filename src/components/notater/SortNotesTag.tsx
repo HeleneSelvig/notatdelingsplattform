@@ -56,7 +56,7 @@ function SortNotesTag({ value, onValueChange, ...props }: SortNotesByProps) {
           <SelectItem value={TagCondition.Forelesning}>
             {
               <div className='flex items-center gap-1'>
-                <span>Rating</span>
+                <span>Forelesning</span>
               </div>
             }
           </SelectItem>
