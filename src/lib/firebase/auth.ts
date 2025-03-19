@@ -37,6 +37,7 @@ export const signupEmailPassword = async (email: string, password: string) => {
     const userDocRef = doc(db, 'users', userCredentials.user.uid);
     await setDoc(userDocRef, {
       favoriteNotes: [],
+      role: '' // Empty role by default
     });
   } catch (error) {
     console.error('Signup failed:', error);
@@ -51,17 +52,12 @@ export const logout = async () => {
   }
 };
 
+// Optional global listener if needed in other places
 onAuthStateChanged(auth, (user) => {
   if (user) {
-    // User is signed in, see docs for a list of available properties
-    // https://firebase.google.com/docs/reference/js/auth.user
-    const email = user.email;
-    // The user's ID, unique to the Firebase project. Do NOT use
-    // this value to authenticate with your backend server, if
-    // you have one. Use User.getToken() instead.
-    const uid = user.uid;
+    console.log('User signed in:', user.email);
   } else {
-    // User is signed out
+    console.log('User is signed out');
   }
 });
 
