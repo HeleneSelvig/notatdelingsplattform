@@ -122,7 +122,7 @@ async function createNote({ uid, subjectCode }: createNoteProps) {
     subjectCode: subjectCode,
     favorites: 0,
     timestamp: Timestamp.fromDate(new Date()),
-    tag: 'none', 
+    tag: 'none',
     rating: 0,
     ratings: [],
   } as dbNote);
@@ -175,10 +175,10 @@ async function newNoterating({ id, uid, newRating }: setNewRatingProps) {
 
   //Updates avarage rating for note to nearest decimal
   let totalRating = 0;
-  userRatings.forEach((rating) => {
+  for (const rating of userRatings) {
     const ratingValue = Number.parseInt(rating.charAt(rating.length - 1), 10);
     totalRating += ratingValue;
-  });
+  }
   let avarageRating: number;
   avarageRating = totalRating / userRatings.length;
   avarageRating = Math.round(avarageRating * 10) / 10;
@@ -195,15 +195,11 @@ type getUserRatingProps = {
 };
 
 async function getUserRating({ id, uid }: getUserRatingProps) {
-  console.log('Started getUserRating function');
-  console.log('Id: ' + id);
-  console.log('uid: ' + uid);
   //Iterate to find current rating, if it exists
   const noteRef = doc(db, 'notes', id);
   const noteData = (await getDoc(noteRef)).data() as Note;
   const userRatings = noteData.ratings;
   let userRating = 0;
-  console.log('Starting iteration');
   userRatings.forEach((rating, index) => {
     const tempRating = rating.substring(0, rating.length - 1);
     if (tempRating === uid) {

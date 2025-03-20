@@ -8,6 +8,8 @@ import { type User, getUserData } from '@/lib/firebase/database/user';
 import { useUser } from '@/lib/providers/UserContext';
 import { Tag } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { Separator } from '../ui/Separator';
+import { SubjectComments } from './Comments';
 import { NoteDisplaySkeleton } from './NoteDisplaySkeleton';
 import { TagCondition } from './SortNotesTag';
 
@@ -19,7 +21,6 @@ type NoteDisplayProps = {
   page: number;
   showFavorites: boolean;
   setPage: (page: number) => void;
-  
 };
 
 function NoteDisplay({
@@ -142,6 +143,8 @@ function NoteDisplay({
       ) : (
         <NoteDisplaySkeleton />
       )}
+      <Separator className='my-3' />
+      <SubjectComments subjectCode={subjectCode} />
     </>
   );
 }

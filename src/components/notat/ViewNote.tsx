@@ -45,7 +45,7 @@ function ViewNote({ dbNote, uid, id }: ViewNoteProps) {
         : localNote || dbNote || null;
     // Sets rating field to note's rating in db
     setRating(Number(note.rating) || 0);
-  }, [dbNote]);
+  }, [dbNote, id]);
 
   return (
     <div className='flex gap-5'>
@@ -57,22 +57,24 @@ function ViewNote({ dbNote, uid, id }: ViewNoteProps) {
         <span>Fag: {dbNote.subjectCode}</span>
         <span>Sist endret: {dbNote.timestamp.toLocaleString()}</span>
         <span>Vurdering: {rating ? rating : 'Ikke vurdert'}</span>
-        <div className='flex flex-row'>
-          {[1, 2, 3, 4, 5].map((star) => (
-            <Button
-              key={star}
-              variant='ghost'
-              size='sm-icon'
-              onClick={() => setUserRating(star)}
-            >
-              <StarIcon
-                className={`${
-                  userRating >= star ? 'fill-yellow-400' : 'text-gray-400'
-                }`}
-              />
-            </Button>
-          ))}
-        </div>
+        {uid !== '' && (
+          <div className='flex flex-row'>
+            {[1, 2, 3, 4, 5].map((star) => (
+              <Button
+                key={star}
+                variant='ghost'
+                size='sm-icon'
+                onClick={() => setUserRating(star)}
+              >
+                <StarIcon
+                  className={`${
+                    userRating >= star ? 'fill-yellow-400' : 'text-gray-400'
+                  }`}
+                />
+              </Button>
+            ))}
+          </div>
+        )}
         <Button
           onClick={() => {
             newNoterating({ id, uid, newRating: userRating });

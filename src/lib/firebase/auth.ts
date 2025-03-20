@@ -24,7 +24,11 @@ export const loginEmailPassword = async (email: string, password: string) => {
   }
 };
 
-export const signupEmailPassword = async (email: string, password: string) => {
+export const signupEmailPassword = async (
+  email: string,
+  username: string,
+  password: string,
+) => {
   try {
     const userCredentials = await createUserWithEmailAndPassword(
       auth,
@@ -37,7 +41,9 @@ export const signupEmailPassword = async (email: string, password: string) => {
     const userDocRef = doc(db, 'users', userCredentials.user.uid);
     await setDoc(userDocRef, {
       favoriteNotes: [],
-      role: '' // Empty role by default
+      favoriteSubjects: [],
+      username: username,
+      role: '', // Empty role by default
     });
   } catch (error) {
     console.error('Logout failed:', error);

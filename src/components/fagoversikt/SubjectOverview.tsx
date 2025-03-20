@@ -7,11 +7,14 @@ import {
 import { SubjectDisplay } from '@/components/fagoversikt/SubjectDisplay';
 import { SearchBar } from '@/components/ui/SearchBar';
 import {
+  parseAsBoolean,
   parseAsInteger,
   parseAsString,
   parseAsStringEnum,
   useQueryState,
 } from 'nuqs';
+import { Label } from '../ui/Label';
+import { Switch } from '../ui/Switch';
 
 function SubjectOverview() {
   const [searchTerm, setSearchTerm] = useQueryState(
@@ -23,6 +26,10 @@ function SubjectOverview() {
     parseAsStringEnum<SortCondition>(Object.values(SortCondition)).withDefault(
       SortCondition.None,
     ),
+  );
+  const [showFavorites, setShowFavorites] = useQueryState(
+    'showFavorites',
+    parseAsBoolean.withDefault(false),
   );
   const [page, setPage] = useQueryState('side', parseAsInteger.withDefault(1));
 
@@ -42,11 +49,20 @@ function SubjectOverview() {
             setSortBy(value);
           }}
         />
+        <div>
+          <Switch
+            id='showFavorites'
+            checked={showFavorites}
+            onCheckedChange={setShowFavorites}
+          />
+          <Label htmlFor='showFavorites'>Vis favoritter</Label>
+        </div>
       </div>
       <SubjectDisplay
         searchTerm={searchTerm}
         sortBy={sortBy}
         page={page}
+        showFavorites={showFavorites}
         setPage={setPage}
       />
     </div>

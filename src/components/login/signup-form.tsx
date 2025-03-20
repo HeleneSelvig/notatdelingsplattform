@@ -20,13 +20,14 @@ export function SignupForm({
   ...props
 }: React.ComponentPropsWithoutRef<'div'>) {
   const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const router = useRouter();
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     try {
-      await signupEmailPassword(email, password);
+      await signupEmailPassword(email, username, password);
       // Handle successful login (e.g., redirect to another page)
       router.push('/');
     } catch (error) {
@@ -56,6 +57,16 @@ export function SignupForm({
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+              <div className='grid gap-2'>
+                <Label htmlFor='username'>Brukernavn</Label>
+                <Input
+                  id='username'
+                  type='text'
+                  required
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
                 />
               </div>
               <div className='grid gap-2'>
