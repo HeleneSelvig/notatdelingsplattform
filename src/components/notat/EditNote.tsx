@@ -196,6 +196,7 @@ function EditNote({ id, canDelete, canEdit }: EditNoteProps) {
                     tag,
                   });
                 router.push(`/notater/${subjectCode}`);
+                router.refresh();
               }}
             >
               Lagre notat

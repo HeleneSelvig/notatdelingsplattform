@@ -75,14 +75,14 @@ function ViewNote({ dbNote, uid, id }: ViewNoteProps) {
             ))}
           </div>
         )}
-        <Button
+        {uid !== '' && <Button
           onClick={() => {
             newNoterating({ id, uid, newRating: userRating });
             setIsRatingSaved('Vurdering er lagret!');
           }}
         >
           Lagre vurdering
-        </Button>
+        </Button>}
         <span className='mt-2 text-green-500'>{isRatingSaved}</span>
       </div>
     </div>
