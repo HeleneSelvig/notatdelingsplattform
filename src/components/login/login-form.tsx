@@ -73,15 +73,9 @@ export function LoginForm({
               <Button type='submit' className='w-full'>
                 Login
               </Button>
-              <Button
-                type='button'
-                className='w-full border border-gray-300 text-gray-700 hover:bg-gray-100'
-              >
-                Login with Google
-              </Button>
             </div>
             <div className='mt-4 text-center text-sm'>
-              Don&apos;t have an account?{' '}
+              Don't have an account?{' '}
               <a
                 href='http://localhost:3000/signup'
                 className='underline underline-offset-4'

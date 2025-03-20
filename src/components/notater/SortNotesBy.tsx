@@ -11,12 +11,12 @@ import type { ComponentPropsWithoutRef } from 'react';
 
 enum SortCondition {
   None = 'ingen',
-  FavoritesAsc = 'favoritter-økende',
-  FavoritesDesc = 'favoritter-synkende',
   AlphabeticalAsc = 'alfabetisk',
   AlphabeticalDesc = 'alfabetisk-omvendt',
   RatingAsc = 'rating-økende',
   RatingDesc = 'rating-synkende',
+  FavoritesAsc = 'favoritter-økende',
+  FavoritesDesc = 'favoritter-synkende'
 }
 
 type SortNotesByProps = {
@@ -40,22 +40,6 @@ function SortNotesBy({ value, onValueChange, ...props }: SortNotesByProps) {
           <SelectItem value={SortCondition.None}>
             {<span>Sorter etter ...</span>}
           </SelectItem>
-          <SelectItem value={SortCondition.FavoritesDesc}>
-            {
-              <div className='flex items-center gap-1'>
-                <span>Favoritter</span>
-                <MoveDownIcon className='size-4' />
-              </div>
-            }
-          </SelectItem>
-          <SelectItem value={SortCondition.FavoritesAsc}>
-            {
-              <div className='flex items-center gap-1'>
-                <span>Favoritter</span>
-                <MoveUpIcon className='size-4' />
-              </div>
-            }
-          </SelectItem>
           <SelectItem value={SortCondition.RatingDesc}>
             {
               <div className='flex items-center gap-1'>
@@ -72,7 +56,22 @@ function SortNotesBy({ value, onValueChange, ...props }: SortNotesByProps) {
               </div>
             }
           </SelectItem>
-
+          <SelectItem value={SortCondition.FavoritesDesc}>
+            {
+              <div className='flex items-center gap-1'>
+                <span>Favoritter</span>
+                <MoveDownIcon className='size-4' />
+              </div>
+            }
+          </SelectItem>
+          <SelectItem value={SortCondition.FavoritesAsc}>
+            {
+              <div className='flex items-center gap-1'>
+                <span>Favoritter</span>
+                <MoveUpIcon className='size-4' />
+              </div>
+            }
+          </SelectItem>
           <SelectItem value={SortCondition.AlphabeticalAsc}>
             {<span>A ... Z</span>}
           </SelectItem>

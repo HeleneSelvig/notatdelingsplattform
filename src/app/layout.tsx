@@ -1,4 +1,5 @@
 import { UserProvider } from '@/lib/providers/UserContext';
+import { ThemeProvider } from 'next-themes';
 import '@/lib/styles/globals.css';
 
 export default function RootLayout({
@@ -7,9 +8,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='no'>
+    <html lang='no' suppressHydrationWarning>
       <body className='bg-background text-foreground antialiased'>
-        <UserProvider>{children}</UserProvider>
+        <ThemeProvider attribute='class'>
+          <UserProvider>{children}</UserProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
