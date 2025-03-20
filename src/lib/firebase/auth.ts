@@ -46,7 +46,7 @@ export const signupEmailPassword = async (
       role: '', // Empty role by default
     });
   } catch (error) {
-    console.error('Logout failed:', error);
+    console.error('Signup failed:', error);
   }
 };
 

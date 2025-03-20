@@ -4,6 +4,7 @@ import tailwindAnimate from 'tailwindcss-animate';
 import { fontFamily } from 'tailwindcss/defaultTheme';
 
 const config: Config = {
+  darkMode: 'class',
   content: {
     files: ['./src/**/*.tsx'],
     extract,
