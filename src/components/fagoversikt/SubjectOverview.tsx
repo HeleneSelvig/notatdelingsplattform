@@ -15,8 +15,10 @@ import {
 } from 'nuqs';
 import { Label } from '../ui/Label';
 import { Switch } from '../ui/Switch';
+import { useUser } from '@/lib/providers/UserContext';
 
 function SubjectOverview() {
+  const user = useUser();
   const [searchTerm, setSearchTerm] = useQueryState(
     'søk',
     parseAsString.withDefault(''),
@@ -54,6 +56,7 @@ function SubjectOverview() {
             id='showFavorites'
             checked={showFavorites}
             onCheckedChange={setShowFavorites}
+            disabled={!user}
           />
           <Label htmlFor='showFavorites'>Vis favoritter</Label>
         </div>

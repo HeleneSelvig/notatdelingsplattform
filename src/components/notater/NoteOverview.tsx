@@ -77,6 +77,7 @@ function NoteOverview({ subjectCode }: NoteOverviewProps) {
             id='showFavorites'
             checked={showFavorites}
             onCheckedChange={setShowFavorites}
+            disabled={!user}
           />
           <Label htmlFor='showFavorites'>Vis favoritter</Label>
         </div>

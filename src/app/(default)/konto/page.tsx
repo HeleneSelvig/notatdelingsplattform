@@ -4,12 +4,22 @@ import { ChangePassword } from '@/components/konto/ChangePassword';
 import { DeleteUser } from '@/components/konto/DeleteUser';
 import { Card } from '@/components/ui/Card';
 import { Separator } from '@/components/ui/Separator';
+import { getUserData, User } from '@/lib/firebase/database/user';
 import { useUser } from '@/lib/providers/UserContext';
 import { redirect } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 export default function AccountPage() {
   const user = useUser();
   if (!user) return redirect('/login');
+
+  const [userData, setUserData] = useState<User | null>(null);
+
+  useEffect(() => {
+    (async () => {
+      user && setUserData(await getUserData({ uid: user.uid }));
+    })();
+  }, [user]);
 
   return (
     <div className='mx-auto flex max-w-prose flex-col gap-3'>
@@ -19,6 +29,8 @@ export default function AccountPage() {
       <div className='mt-2 grid grid-cols-2 justify-center gap-2 text-lg'>
         <span className='text-right'>Email:</span>
         <span>{user ? user.email : '[Email]'}</span>
+        <span className='text-right'>Brukernavn:</span>
+        <span>{userData ? userData.username : '[Brukernavn]'}</span>
       </div>
 
       <Separator className='my-8' />

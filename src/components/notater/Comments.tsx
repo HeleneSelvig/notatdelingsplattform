@@ -37,7 +37,7 @@ function SubjectComments({ subjectCode }: SubjectCommentsProps) {
     (async () => {
       setComments(await getSubjectComments(subjectCode));
     })();
-  }, [subjectCode]);
+  }, [subjectCode, isWriting]);
 
   return (
     <div className='flex w-full justify-between gap-5'>
