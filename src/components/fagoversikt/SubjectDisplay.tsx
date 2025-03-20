@@ -4,6 +4,8 @@ import { SortCondition } from '@/components/fagoversikt/SortSubjectsBy';
 import { SubjectCard } from '@/components/fagoversikt/SubjectCard';
 import { PaginationCarousel } from '@/components/ui/PaginationCarousel';
 import { type Subject, getSubjects } from '@/lib/firebase/database/subjects';
+import { type User, getUserData } from '@/lib/firebase/database/user';
+import { useUser } from '@/lib/providers/UserContext';
 import { useEffect, useState } from 'react';
 import { SubjectDisplaySkeleton } from './SubjectDisplaySkeleton';
 
@@ -11,6 +13,7 @@ type SubjectDisplayProps = {
   searchTerm: string;
   sortBy: string;
   page: number;
+  showFavorites: boolean;
   setPage: (page: number) => void;
 };
 
@@ -18,8 +21,18 @@ function SubjectDisplay({
   searchTerm,
   sortBy,
   page,
+  showFavorites,
   setPage,
 }: SubjectDisplayProps) {
+  const user = useUser();
+  const [userData, setUserData] = useState<User | null>(null);
+
+  useEffect(() => {
+    (async () => {
+      user && setUserData(await getUserData({ uid: user.uid }));
+    })();
+  }, [user]);
+
   const [allSubjects, setAllSubjects] = useState<Subject[] | null>(null);
 
   // Update list of subjects when database updates
@@ -33,6 +46,12 @@ function SubjectDisplay({
   function getSubjectList() {
     if (!allSubjects) return null;
     let subjects = allSubjects;
+    //Filter on favorites
+    if (showFavorites && userData) {
+      subjects = subjects.filter((subject) =>
+        userData.favoriteSubjects.includes(subject.code),
+      );
+    }
     // Filter out subjects not matcing search term
     subjects = subjects.filter((subject) => {
       return (
@@ -81,7 +100,10 @@ function SubjectDisplay({
                   key={subject.code}
                   code={subject.code}
                   title={subject.title}
-                  favorite={false}
+                  favorite={
+                    (userData?.favoriteSubjects ?? []).includes(subject.code) ||
+                    false
+                  }
                   notes={subject.notes}
                   favorites={subject.favorites}
                 />

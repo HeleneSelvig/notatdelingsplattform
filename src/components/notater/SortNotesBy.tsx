@@ -11,8 +11,6 @@ import type { ComponentPropsWithoutRef } from 'react';
 
 enum SortCondition {
   None = 'ingen',
-  FavoritesAsc = 'favoritter-økende',
-  FavoritesDesc = 'favoritter-synkende',
   AlphabeticalAsc = 'alfabetisk',
   AlphabeticalDesc = 'alfabetisk-omvendt',
   RatingAsc = 'rating-økende',
@@ -39,22 +37,6 @@ function SortNotesBy({ value, onValueChange, ...props }: SortNotesByProps) {
         <SelectGroup>
           <SelectItem value={SortCondition.None}>
             {<span>Sorter etter ...</span>}
-          </SelectItem>
-          <SelectItem value={SortCondition.FavoritesDesc}>
-            {
-              <div className='flex items-center gap-1'>
-                <span>Favoritter</span>
-                <MoveDownIcon className='size-4' />
-              </div>
-            }
-          </SelectItem>
-          <SelectItem value={SortCondition.FavoritesAsc}>
-            {
-              <div className='flex items-center gap-1'>
-                <span>Favoritter</span>
-                <MoveUpIcon className='size-4' />
-              </div>
-            }
           </SelectItem>
           <SelectItem value={SortCondition.RatingDesc}>
             {
