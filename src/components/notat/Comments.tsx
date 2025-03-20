@@ -37,7 +37,7 @@ function Comments({ id }: CommentsProps) {
     (async () => {
       setComments(await getComments(id));
     })();
-  }, [id]);
+  }, [id, isWriting]);
 
   return (
     <div className='flex w-full justify-between gap-5'>

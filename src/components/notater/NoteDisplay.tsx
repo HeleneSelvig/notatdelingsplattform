@@ -94,6 +94,10 @@ function NoteDisplay({
           return n1.rating - n2.rating;
         case SortCondition.RatingDesc:
           return n2.rating - n1.rating;
+        case SortCondition.FavoritesAsc:
+          return n1.favorites - n2.favorites;
+        case SortCondition.FavoritesDesc:
+          return n2.favorites - n1.favorites
         default:
           return 0;
       }
